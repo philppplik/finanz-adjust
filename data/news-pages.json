@@ -1,5 +1,101 @@
 [
   {
+    "title": "Rheinmetall-Aktie: Warum rührt sie sich jetzt nicht vom Fleck?",
+    "url": "https://www.finanznachrichten.de/nachrichten-2026-11/70254093-rheinmetall-aktie-warum-ruehrt-sie-sich-jetzt-nicht-vom-fleck-486.htm",
+    "ts": 1795993800.0,
+    "src": "FinanzNachrichten",
+    "sum": "",
+    "teaser": "",
+    "license_key": "fn",
+    "feed_url": "https://www.finanznachrichten.de/rss-aktien-nachrichten",
+    "captured_at": "2026-11-29T23:14:53.661372+00:00",
+    "rights_checked": "2026-10-28"
+  },
+  {
+    "title": "RWE besorgt über niedrige Gasspeicher-Füllstände",
+    "url": "https://www.finanznachrichten.de/nachrichten-2026-11/70254087-rwe-besorgt-ueber-niedrige-gasspeicher-fuellstaende-003.htm",
+    "ts": 1795993560.0,
+    "src": "FinanzNachrichten",
+    "sum": "",
+    "teaser": "",
+    "license_key": "fn",
+    "feed_url": "https://www.finanznachrichten.de/rss-aktien-nachrichten",
+    "captured_at": "2026-11-29T23:14:53.661420+00:00",
+    "rights_checked": "2026-10-28"
+  },
+  {
+    "title": "SPD-Fraktionsvize will Spritpreisdeckel noch vor Weihnachten",
+    "url": "https://www.finanznachrichten.de/nachrichten-2026-11/70254090-spd-fraktionsvize-will-spritpreisdeckel-noch-vor-weihnachten-003.htm",
+    "ts": 1795993560.0,
+    "src": "FinanzNachrichten",
+    "sum": "",
+    "teaser": "",
+    "license_key": "fn",
+    "feed_url": "https://www.finanznachrichten.de/rss-aktien-nachrichten",
+    "captured_at": "2026-11-29T23:14:53.661533+00:00",
+    "rights_checked": "2026-10-28"
+  },
+  {
+    "title": "Hot Stocks KW 48 / 2026: Basic Materials - Grundstoff- und Spezialwerte liefern wieder!",
+    "url": "https://www.finanznachrichten.de/nachrichten-2026-11/70253964-hot-stocks-kw-48-2026-basic-materials-grundstoff-und-spezialwerte-liefern-wieder-109.htm",
+    "ts": 1795990140.0,
+    "src": "FinanzNachrichten",
+    "sum": "",
+    "teaser": "",
+    "license_key": "fn",
+    "feed_url": "https://www.finanznachrichten.de/rss-aktien-nachrichten",
+    "captured_at": "2026-11-29T23:14:53.661992+00:00",
+    "rights_checked": "2026-10-28"
+  },
+  {
+    "title": "JEFFERIES stuft BOEING CO auf 'Buy'",
+    "url": "https://www.finanznachrichten.de/nachrichten-2026-11/70253960-jefferies-stuft-boeing-co-auf-buy-322.htm",
+    "ts": 1795989960.0,
+    "src": "FinanzNachrichten",
+    "sum": "",
+    "teaser": "",
+    "license_key": "fn",
+    "feed_url": "https://www.finanznachrichten.de/rss-aktien-nachrichten",
+    "captured_at": "2026-11-29T23:14:53.662027+00:00",
+    "rights_checked": "2026-10-28"
+  },
+  {
+    "title": "JEFFERIES stuft SpaceX auf 'Buy'",
+    "url": "https://www.finanznachrichten.de/nachrichten-2026-11/70253961-jefferies-stuft-spacex-auf-buy-322.htm",
+    "ts": 1795989960.0,
+    "src": "FinanzNachrichten",
+    "sum": "",
+    "teaser": "",
+    "license_key": "fn",
+    "feed_url": "https://www.finanznachrichten.de/rss-aktien-nachrichten",
+    "captured_at": "2026-11-29T23:14:53.662056+00:00",
+    "rights_checked": "2026-10-28"
+  },
+  {
+    "title": "Anlagedepot-Update: Bester DAX-Wert der Woche: Mein Einstieg bei Rheinmetall",
+    "url": "https://www.finanznachrichten.de/nachrichten-2026-11/70253639-anlagedepot-update-bester-dax-wert-der-woche-mein-einstieg-bei-rheinmetall-678.htm",
+    "ts": 1795976640.0,
+    "src": "FinanzNachrichten",
+    "sum": "",
+    "teaser": "",
+    "license_key": "fn",
+    "feed_url": "https://www.finanznachrichten.de/rss-nachrichten-aktien-europa",
+    "captured_at": "2026-11-29T23:14:55.087779+00:00",
+    "rights_checked": "2026-10-28"
+  },
+  {
+    "title": "JPMorgan: S&P 500 nächstes Jahr bei 8.200 Punkten - was KI-Skeptiker jetzt übersehen",
+    "url": "https://www.finanznachrichten.de/nachrichten-2026-11/70253334-jpmorgan-s-p-500-naechstes-jahr-bei-8-200-punkten-was-ki-skeptiker-jetzt-uebersehen-013.htm",
+    "ts": 1795965060.0,
+    "src": "FinanzNachrichten",
+    "sum": "",
+    "teaser": "",
+    "license_key": "fn",
+    "feed_url": "https://www.finanznachrichten.de/rss-nachrichten-aktien-europa",
+    "captured_at": "2026-11-29T23:14:55.087876+00:00",
+    "rights_checked": "2026-10-28"
+  },
+  {
     "title": "DAX-Verlierer: DAX-Verlierer im November: Diese fünf Aktien geraten massiv unter Druck",
     "url": "https://www.finanznachrichten.de/nachrichten-2026-11/70253261-dax-verlierer-dax-verlierer-im-november-diese-fuenf-aktien-geraten-massiv-unter-druck-049.htm",
     "ts": 1795962180.0,
@@ -7471,6 +7567,18 @@
     "license_key": "fn",
     "feed_url": "https://www.finanznachrichten.de/rss-nachrichten-aktien-europa",
     "captured_at": "2026-11-25T10:45:11.680868+00:00",
+    "rights_checked": "2026-10-28"
+  },
+  {
+    "title": "EQS-News: Rockwell Automation gibt bekannt, dass Booster Precision Components sich für Plex Elastic MES entschieden hat, um die Transparenz der Produktion, die Rückverfolgbarkeit und die SAP-Integration zu verbessern.",
+    "url": "https://www.finanznachrichten.de/nachrichten-2026-11/70224048-eqs-news-rockwell-automation-gibt-bekannt-dass-booster-precision-components-sich-fuer-plex-elastic-mes-entschieden-hat-um-die-transparenz-der-produk-022.htm",
+    "ts": 1795597740.0,
+    "src": "FinanzNachrichten",
+    "sum": "",
+    "teaser": "",
+    "license_key": "fn",
+    "feed_url": "https://www.finanznachrichten.de/rss-anleihen-nachrichten-101",
+    "captured_at": "2026-11-29T23:14:57.219076+00:00",
     "rights_checked": "2026-10-28"
   },
   {
