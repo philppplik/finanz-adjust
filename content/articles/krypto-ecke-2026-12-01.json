@@ -1,0 +1,29 @@
+{
+  "slug": "krypto-ecke-2026-12-01",
+  "title": "Krypto-Ecke: Bitcoin hält sich über 60.000 Dollar",
+  "description": "Bitcoin baut die Erholung aus und steht am Dienstagmorgen bei gut 60.300 Dollar. Der Krypto-Überblick mit Daten von CoinGecko.",
+  "section": "krypto",
+  "date": "2026-12-01T07:54:00+01:00",
+  "image": "/images/krypto-ecke-2026-12-01.jpg",
+  "body": "<p>Bitcoin hat den Dezember mit leichten Gewinnen begonnen: Am Dienstagmorgen kostete ein Bitcoin 60.363 US-Dollar (55.414 Euro), ein Plus von 0,6 Prozent innerhalb von 24 Stunden, gemessen am Dollarkurs (CoinGecko, Abruf am 1. Dezember gegen 07:50 Uhr). Ethereum stieg um 1,3 Prozent auf 1.693,69 Dollar, Solana um 1,4 Prozent auf 72,96 Dollar. Auch gegenüber dem Montagmorgen liegt Bitcoin im Plus.</p>\n\n<h2>Die Woche im Rückblick</h2>\n<p>Unsere täglichen Morgen-Abrufe bei CoinGecko zeigen die Berg- und Talfahrt der vergangenen Tage: Am Donnerstag stand Bitcoin bei 60.433 Dollar, am Freitag bei 61.631 Dollar. Zum Wochenende rutschte er ab - Samstag 59.814 Dollar (minus 2,9 Prozent), Sonntag 59.462 Dollar. Seit Montag geht es wieder aufwärts: erst 60.024 Dollar, nun 60.363 Dollar. Die 60.000-Dollar-Marke ist damit vorerst zurückerobert.</p>\n\n<h2>Die wichtigen Marken</h2>\n<p>Das jüngste Tief liegt nach Angaben von Bitcoin.com News bei 55.106 Dollar, erreicht an der Börse Coinbase in der Nacht zum 21. November - der tiefste Stand seit September 2024. Vom aktuellen Kurs aus liegt Bitcoin damit knapp zehn Prozent über diesem Tief. Vom Rekordhoch von 126.080 Dollar aus dem Oktober 2025 ist der Kurs dagegen noch mehr als 50 Prozent entfernt.</p>\n\n<h2>Einordnung für Einsteiger</h2>\n<p>Zwei Tage mit steigenden Morgenkursen nach einem heftigen Ausverkauf sind noch kein Trendwechsel. Ob die Erholung trägt, wird sich an den kommenden Wochen zeigen. Kryptowährungen bleiben hochspekulativ; dieser Überblick ordnet die Kurse ein und ersetzt keine Anlageberatung.</p>",
+  "sources": [
+    {
+      "title": "CoinGecko: Kryptowährungskurse (Abruf am 01.12.2026, 07:50 Uhr)",
+      "url": "https://www.coingecko.com/"
+    },
+    {
+      "title": "Bitcoin.com News: Bitcoin erholt sich von fast 55.000 auf 60.000 Dollar",
+      "url": "https://news.bitcoin.com/de/market-updates/bitcoin-erholt-sich-von-fast-55-000-auf-60-000-dollar-milliardenverluste-durch-verkaeufe/"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wo steht Bitcoin gerade?",
+      "a": "Am Dienstagmorgen, 1. Dezember 2026, notierte Bitcoin bei 60.363 US-Dollar, ein Plus von 0,6 Prozent in 24 Stunden (CoinGecko, Abruf 07:50 Uhr). Damit liegt er knapp zehn Prozent über dem November-Tief von 55.106 Dollar."
+    },
+    {
+      "q": "Wie tief war Bitcoin im November gefallen?",
+      "a": "Laut Bitcoin.com News fiel Bitcoin an der Börse Coinbase in der Nacht zum 21. November 2026 auf 55.106 US-Dollar - der tiefste Stand seit September 2024. Zum Vergleich: Das Rekordhoch aus dem Oktober 2025 liegt bei 126.080 Dollar."
+    }
+  ]
+}
