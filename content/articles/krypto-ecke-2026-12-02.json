@@ -1,0 +1,29 @@
+{
+  "slug": "krypto-ecke-2026-12-02",
+  "title": "Krypto-Ecke: Bitcoin rutscht wieder unter 60.000 Dollar",
+  "description": "Bitcoin notiert am Mittwochmorgen erstmals seit Sonntag wieder unter 60.000 Dollar. Ethereum und Solana geben ebenfalls nach. Die aktuellen Kurse und die Einordnung.",
+  "section": "krypto",
+  "date": "2026-12-02T07:55:00+01:00",
+  "image": "/images/krypto-ecke-2026-12-02.jpg",
+  "body": "<p>Nach zwei Tagen knapp über 60.000 Dollar hat Bitcoin am Mittwochmorgen wieder etwas nachgegeben. Zum Abrufzeitpunkt um 7:50 Uhr (Datenstand CoinGecko) notierte die älteste Kryptowährung bei 59.819 US-Dollar, das sind 1,0 Prozent weniger als 24 Stunden zuvor (24-Stunden-Veränderung auf US-Dollar-Basis). In Euro entspricht das 55.070. Damit liegt Bitcoin erstmals seit Sonntagmorgen wieder unter der Marke von 60.000 Dollar, gemessen an den morgendlichen Abrufen dieser Serie.</p>\n<h2>Auch Ethereum und Solana im Minus</h2>\n<p>Ethereum (ETH) verlor 1,7 Prozent auf 1.665,81 Dollar (1.533,58 Euro), Solana (SOL) gab 1,0 Prozent auf 72,28 Dollar (66,54 Euro) nach. Alle Angaben: CoinGecko, Abruf am 2. Dezember 2026 um 7:50 Uhr.</p>\n<h2>Einordnung: Erholung stockt</h2>\n<p>Der Rücksetzer bleibt vorerst moderat: Bitcoin notiert weiterhin gut acht Prozent über dem Tief von 55.106 Dollar, das in der Nacht zum 21. November an der Börse Coinbase markiert worden war - dem tiefsten Stand seit September 2024. Zum Rekordhoch von 126.080 Dollar aus dem Oktober 2025 fehlen allerdings weiterhin mehr als 50 Prozent.</p>\n<p>Der Wochenverlauf zeigt ein Hin und Her um die 60.000er Marke: Am Donnerstag hatte Bitcoin morgens noch bei 60.433 Dollar notiert, am Freitag bei 61.631, am Samstag bei 59.814, am Sonntag bei 59.462, am Montag bei 60.024 und am Dienstag bei 60.363 (jeweils morgendliche CoinGecko-Abrufe dieser Serie). Die kurzfristige Richtung ist damit offen - für Anfänger gilt wie immer: Kryptowährungen schwanken stark, und nur Geld, dessen Verlust du verschmerzen kannst, gehört in diese Anlageklasse.</p>",
+  "sources": [
+    {
+      "title": "CoinGecko: Aktuelle Kurse von Bitcoin, Ethereum und Solana",
+      "url": "https://www.coingecko.com/"
+    },
+    {
+      "title": "Bitcoin.com News: Bitcoin erholt sich von fast 55.000 auf 60.000 Dollar",
+      "url": "https://news.bitcoin.com/de/market-updates/bitcoin-erholt-sich-von-fast-55-000-auf-60-000-dollar-milliardenverluste-durch-verkaeufe/"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wo steht Bitcoin gerade?",
+      "a": "Am Mittwochmorgen (2. Dezember 2026, 7:50 Uhr, CoinGecko) notierte Bitcoin bei 59.819 US-Dollar beziehungsweise 55.070 Euro, 1,0 Prozent unter dem Stand von 24 Stunden zuvor."
+    },
+    {
+      "q": "Wie weit ist Bitcoin vom Rekordhoch entfernt?",
+      "a": "Das Rekordhoch von 126.080 Dollar stammt aus dem Oktober 2025. Vom aktuellen Kurs aus fehlen dorthin mehr als 50 Prozent."
+    }
+  ]
+}

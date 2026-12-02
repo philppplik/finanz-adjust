@@ -1,0 +1,33 @@
+{
+  "slug": "daten-mittwoch-2026-12-02",
+  "title": "Daten-Mittwoch: Arbeitslosenquote, ADP-Bericht und Salesforce-Zahlen",
+  "description": "Heute kommen die Arbeitslosenquote der Eurozone, der US-Privatarbeitsmarkt von ADP und Quartalszahlen von Salesforce. Der Überblick über die Termine am Mittwoch, 2. Dezember.",
+  "section": "einordnung",
+  "date": "2026-12-02T07:55:00+01:00",
+  "image": "/images/daten-mittwoch-2026-12-02.jpg",
+  "body": "<p>Nach dem Dienstag mit der überraschend deutlichen Entspannung bei der Eurozonen-Inflation (3,7 statt erwarteter 3,9 Prozent) steht der Mittwoch im Zeichen des Arbeitsmarkts. Hier die wichtigsten Termine im Überblick (Angaben aus dem Dow-Jones-Terminkalender):</p>\n<h2>Arbeitsmarkt im Fokus</h2>\n<p>Um 11:00 Uhr veröffentlicht Eurostat die Arbeitslosenquote der Eurozone für Oktober. Ökonomen erwarten einen unveränderten Wert von 6,5 Prozent. Um 14:15 Uhr folgt aus den USA der ADP-Arbeitsmarktbericht für November: Für den privaten Sektor werden 75.000 neue Stellen erwartet, nach 86.000 im Vormonat. Der ADP-Bericht gilt als Vorgeschmack auf den offiziellen US-Arbeitsmarktbericht, der am Freitag um 14:30 Uhr erscheint.</p>\n<h2>Zahlreiche Notenbanker im Einsatz</h2>\n<p>Gleich vier EZB-Vertreter treten auf: Präsidentin Christine Lagarde hält um 9:40 Uhr eine Keynote, Chefvolkswirt Philip Lane spricht um 16:00 Uhr an der Frankfurt School of Finance, Direktorin Isabel Schnabel nimmt um 17:30 Uhr an einem Panel teil und Vizepräsident Vujcic hält am Abend eine Rede zu Finanzstabilität. Zwei Wochen vor der Zinssitzung am 16. und 17. Dezember dürften die Äußerungen aufmerksam verfolgt werden - mehrere Bankvolkswirte erwarten nach dem Inflationsrückgang auf weiterhin hohem Niveau einen Zinsschritt im Dezember.</p>\n<h2>Konjunkturdaten und Zahlen</h2>\n<p>Am Morgen legt die Schweiz ihre November-Verbraucherpreise vor (8:30 Uhr, zuletzt plus 1,5 Prozent zum Vorjahr). Der spanische Modekonzern Inditex legt um 7:30 Uhr seine Neun-Monats-Zahlen vor. In den USA kommen um 16:30 Uhr die wöchentlichen Rohöllagerbestände der Energiebehörde EIA, am Abend nach Börsenschluss (22:00 Uhr) die Quartalszahlen des Softwarekonzerns Salesforce - nach den Marvell-Zahlen vom Dienstag der nächste Stimmungstest für den Technologie-Sektor.</p>",
+  "sources": [
+    {
+      "title": "Finanznachrichten.de (Dow Jones): Tagesvorschau Mittwoch, 2. Dezember",
+      "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70273558-tagesvorschau-mittwoch-2-dezember-vorlaeufige-fassung-015.htm"
+    },
+    {
+      "title": "tagesschau.de: Inflation im Euroraum fällt auf 3,7 Prozent",
+      "url": "https://www.tagesschau.de/wirtschaft/konjunktur/inflation-eurozone-november-100.html"
+    },
+    {
+      "title": "BLS: Veröffentlichungskalender Employment Situation",
+      "url": "https://www.bls.gov/schedule/news_release/empsit.htm"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist der ADP-Arbeitsmarktbericht?",
+      "a": "Der ADP-Bericht misst die Beschäftigungsentwicklung im privaten Sektor der USA. Er erscheint in dieser Woche am Mittwoch, zwei Tage vor dem offiziellen Arbeitsmarktbericht der US-Regierung am Freitag, und wird daher als Frühindikator gelesen."
+    },
+    {
+      "q": "Welche US-Daten stehen heute an?",
+      "a": "Um 14:15 Uhr der ADP-Arbeitsmarktbericht für November (Prognose: 75.000 neue Stellen), um 16:30 Uhr die wöchentlichen Rohöllagerbestände und um 22:00 Uhr die Quartalszahlen von Salesforce (Dow-Jones-Terminkalender)."
+    }
+  ]
+}
