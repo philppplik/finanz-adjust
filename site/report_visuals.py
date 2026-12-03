@@ -93,7 +93,7 @@ def breadth(stocks):
     seg = lambda c, k: '<i style="width:%.1f%%;background:%s"></i>' % (100.0 * k / n, c) if k else ''
     return ('<div class="breadth"><div class="bar">%s%s%s</div><div class="bl"><span class="up"><b>%d</b> im Plus</span>'
             '<span class="mut">%d unverändert</span><span class="dn"><b>%d</b> im Minus</span></div>'
-            '<p class="foot">Marktbreite der %d gelisteten Aktien. Reine Zählung der Tagesveränderung, keine Prognose.</p></div>') % (
+            '<p class="foot">Marktbreite der %d Aktien in dieser Gruppe. Reine Zählung der Tagesveränderung, keine Prognose.</p></div>') % (
         seg(UP, up), seg('#c9ceda', flat), seg(DN, dn), up, flat, dn, n)
 
 
@@ -191,7 +191,8 @@ def universe(Q):
         h = hist.get(t, {})
         out.append({'sym': t, 'name': s['name'], 'grp': 'US', 'cur': c.get('currency') or s.get('currency'),
                     'price': float(c['price']), 'chg': float(c.get('change') or 0), 'pct': float(c['percent_change']),
-                    'hist': h.get('hist'), 'src': c.get('source', 'Twelve Data'),
+                    'hist': h.get('hist'), 'src': c.get('source'),
+                    'exchange': c.get('exchange'), 'previous_close': c.get('previous_close'),
                     'timestamp': c.get('timestamp'), 'fetched_at': c.get('fetched_at')})
         seen.add(t)
     for q in Q:
