@@ -5,3 +5,40 @@
 .stock-tv[data-tv-widget="advanced-chart"] .tradingview-widget-container{height:472px;min-height:472px}
 .stock-tv[data-tv-widget="advanced-chart"] .tradingview-widget-copyright a{color:var(--ac);text-decoration:underline}
 .stock-tv button:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+
+/* Private Watchlist: same design tokens in Light and True Black. */
+.fa-watch-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0}
+.stock-entry{position:relative;min-width:0}
+.stock-entry .stock-card{grid-template-columns:42px minmax(0,1fr);height:100%;box-sizing:border-box;padding:16px 69px 16px 16px;min-height:77px;gap:12px}
+.stock-entry .stock-logo{width:42px;height:42px;object-fit:contain;justify-self:start}
+.stock-entry .fa-watch-toggle{position:absolute;right:13px;top:50%;transform:translateY(-50%)}
+.fa-watch-toggle,.fa-watch-remove{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;gap:8px;padding:8px 11px;background:var(--p,#fff);color:var(--fg,#172033);border:1px solid var(--b,#a8aec5);border-radius:11px;font:inherit;cursor:pointer}
+.fa-watch-toggle-full{padding-inline:13px;font-size:.95rem;font-weight:650}
+.fa-watch-toggle:hover,.fa-watch-remove:hover{border-color:var(--ac,#155fbe);color:var(--ac,#155fbe)}
+.fa-watch-toggle[aria-pressed=true]{color:var(--ac,#155fbe);border-color:currentColor}
+.fa-watch-toggle[aria-pressed=true] svg{fill:currentColor}
+.fa-watch-actions{margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fa-watch-actions a,.fa-watch-add,.fa-watch-empty a{color:var(--ac,#155fbe);text-underline-offset:3px;text-decoration:underline;font-weight:650}
+.fa-watch-warning{font-size:.875rem;line-height:1.55;border-left:3px solid var(--ac,#155fbe);padding:6px 12px;color:var(--fg,#172033)!important;margin:12px 0}
+.fa-watch-page{max-width:930px}
+.fa-watch-hero{box-sizing:border-box;margin:12px 0 25px;padding:clamp(22px,6vw,48px);border:1px solid var(--b,#a8aec5);border-radius:21px;background:var(--p,#fff);background:linear-gradient(120deg,var(--p,#fff) 44%,var(--p2,#ebf2fa));box-shadow:0 12px 28px rgba(0,0,0,.06)}
+.fa-watch-hero p{max-width:56ch;line-height:1.55}
+.fa-watch-eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--ac,#155fbe);font-size:.75rem;letter-spacing:.13em;font-weight:750}
+.fa-watch-badge{display:inline-block;border:1px solid var(--b,#a8aec5);border-radius:999px;background:var(--p,#fff);color:var(--fg,#172033);padding:6px 11px;font-size:.78rem}
+.fa-watch-panel{box-sizing:border-box;border:1px solid var(--b,#a8aec5);border-radius:16px;background:var(--p,#fff);padding:clamp(17px,4vw,27px)}
+.fa-watch-head{display:flex;flex-wrap:wrap;gap:8px 13px;align-items:center;margin-bottom:16px}
+.fa-watch-head h2{margin:0}
+.fa-watch-head [data-fa-watch-count]{background:var(--p2,#ebf2fa);border-radius:999px;padding:3px 8px;font-size:.78rem;color:var(--fg,#172033)}
+.fa-watch-add{margin-left:auto;display:inline-flex;align-items:center;min-height:44px}
+.fa-watch-empty{padding:clamp(17px,6vw,37px);background:var(--p2,#ebf2fa);border-radius:12px;line-height:1.55}
+.fa-watch-empty svg{color:var(--ac,#155fbe)}
+.fa-watch-empty h3{margin:8px 0 5px;color:var(--hd,#172033)}
+.fa-watch-empty p{margin:0 0 12px}
+.fa-watch-list{list-style:none;padding:0;margin:0}
+.fa-watch-row{display:flex;align-items:center;justify-content:space-between;gap:13px;border-top:1px solid var(--b,#a8aec5);padding:10px 0;min-width:0}
+.fa-watch-detail{display:flex;flex-direction:column;justify-content:center;min-height:45px;min-width:0;color:var(--fg,#172033);overflow-wrap:anywhere;line-height:1.35}
+.fa-watch-detail strong{text-decoration:underline;text-underline-offset:3px}
+.fa-watch-detail small{color:var(--mut,#516075);margin-top:4px}
+.fa-watch-remove{font-size:.875rem;flex:none}
+.fa-watch-note{font-size:.875rem;line-height:1.55;color:var(--mut,#516075)!important}
+@media (max-width:430px){.fa-watch-head{justify-content:flex-start}.fa-watch-add{margin-left:0}.fa-watch-remove{padding-inline:8px}.stock-entry .stock-card{padding-inline:11px 61px;gap:9px}.stock-entry .fa-watch-toggle{right:10px}}
