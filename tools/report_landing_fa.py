@@ -1,11 +1,10 @@
 """Extra rich-media sections for the finanz adjust /berichte/ landing page.
-Everything comes from the repository and the current build: real PDF pages, real quote data, real archive counts.
+The teaser uses the actual downloadable PDF and archive, never a separate market ranking.
 No tracking, no network, no invented audience numbers. Standard library, optional system pdftoppm/pdfinfo."""
 from pathlib import Path
-import html, json, re, shutil, subprocess, tempfile
+import html, re, shutil, subprocess, tempfile
 
 e = html.escape
-UP, DN = '#0b8a5e', '#c62828'
 de = lambda v, d=0: ('{:,.%df}' % d).format(v).replace(',', 'X').replace('.', ',').replace('X', '.')
 
 ICON = {
@@ -19,22 +18,11 @@ ICON = {
 BENEFITS = [
  ('free', 'Gratis', 'Kein Abo, kein Kauf, keine Bezahlschranke. Das PDF öffnest du direkt.'),
  ('lock', 'Ohne Anmeldung', 'Kein Konto, kein E-Mail-Feld, kein Newsletter-Zwang.'),
- ('chart', 'Märkte auf einen Blick', 'Indizes, Marktbreite, Gewinner, Verlierer und Devisen in einem Dokument.'),
+ ('chart', 'Märkte auf einen Blick', 'Indizes, Devisen und bei vergleichbaren Kursen eine Auswertung je Handelsplatz.'),
  ('link', 'Quellen dabei', 'Datenquellen, Stand und Redaktionsschluss stehen im PDF.'),
  ('print', 'Für Papier und Bildschirm', 'Helles A4-Layout zum Lesen, Speichern und Drucken.'),
  ('cal', 'Tagesarchiv', 'Pro Berliner Kalendertag bleibt die erste erfolgreich erstellte Ausgabe erhalten.'),
 ]
-
-def _json(p):
-    try: return json.loads(Path(p).read_text(encoding='utf-8'))
-    except (OSError, ValueError): return None
-
-def spark(hist, w=120, h=34, color=UP):
-    pts = [float(x) for x in (hist or []) if x is not None]
-    if len(pts) < 2: return ''
-    lo, hi = min(pts), max(pts); rng = (hi - lo) or 1.0
-    xy = ['%.1f,%.1f' % (1 + i * (w - 2) / (len(pts) - 1), h - 2 - (v - lo) / rng * (h - 4)) for i, v in enumerate(pts)]
-    return '<svg viewBox="0 0 %d %d" width="100%%" height="%d" preserveAspectRatio="none" aria-hidden="true"><polygon points="%s %d,%d 1,%d" fill="%s" fill-opacity=".12"/><polyline points="%s" fill="none" stroke="%s" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>' % (w, h, h, ' '.join(xy), w - 1, h, h, color, ' '.join(xy), color)
 
 def pdf_pages(pdf):
     if not (pdf.is_file() and shutil.which('pdfinfo')): return None
@@ -58,39 +46,22 @@ def page_thumbs(pdf, dest, limit=4):
             return names
     except (OSError, subprocess.TimeoutExpired): return []
 
-def stats(root, pdf, dates, stock_n):
+def stats(pdf, dates):
     items = [(str(len(dates)), 'Ausgaben im Archiv')] if dates else []
     n = pdf_pages(pdf)
     if n: items.append((str(n), 'Seiten im aktuellen PDF'))
-    if stock_n: items.append((str(stock_n), 'Aktien in der Marktbreite'))
-    if pdf.is_file(): items.append((de(pdf.stat().st_size / 1024) + ' KB', 'Dateigröße, schnell geladen'))
+    if pdf.is_file(): items.append((de(pdf.stat().st_size / 1024) + ' KB', 'Dateigröße'))
     if not items: return ''
     return '<ul class="rf-stats" aria-label="Zahlen zur Ausgabe">%s</ul><p class="rl-fine">Zahlen aus dem aktuellen Seitenbau und dem Archiv, keine Nutzer- oder Downloadzahlen.</p>' % ''.join('<li><b>%s</b><span>%s</span></li>' % (e(a), e(b)) for a, b in items)
 
-def market(root):
-    q = _json(Path(root) / 'data/quotes.json') or []
-    sq = _json(Path(root) / 'data/stock-quotes.json') or {}
-    idx = [x for x in q if x.get('grp') == 'Index' and x.get('hist')][:4]
-    rows = [(v.get('symbol') or k.upper(), v.get('percent_change')) for k, v in sq.items() if isinstance(v, dict) and isinstance(v.get('percent_change'), (int, float))]
-    return idx, rows
-
-def market_block(root, stamp):
-    idx, rows = market(root)
-    if not idx and not rows: return ''
-    cards = ''
-    for x in idx:
-        up = (x.get('pct') or 0) >= 0; col = UP if up else DN
-        cards += '<div class="rf-ix"><small>%s</small><b>%s</b><span style="color:%s">%s%s %%</span>%s</div>' % (e(x['name']), de(x['price'], 2), col, '+' if up else '', de(x.get('pct') or 0, 2), spark(x['hist'], color=col))
-    br = ''
-    if rows:
-        up = sum(1 for _, p in rows if p > 0); dn = sum(1 for _, p in rows if p < 0); n = len(rows); fl = n - up - dn
-        seg = lambda c, k: '<i style="width:%.1f%%;background:%s"></i>' % (100.0 * k / n, c) if k else ''
-        top = sorted(rows, key=lambda r: -r[1])
-        li = lambda L, c: ''.join('<li><span>%s</span><b style="color:%s">%s%s %%</b></li>' % (e(s), c, '+' if p > 0 else '', de(p, 2)) for s, p in L)
-        br = ('<div class="rf-br"><h3>Marktbreite der %d Aktien</h3><div class="rf-bar" role="img" aria-label="%d im Plus, %d im Minus">%s%s%s</div><p><span style="color:%s"><b>%d</b> im Plus</span> · <span style="color:%s"><b>%d</b> im Minus</span>%s</p>'
-              '<div class="rf-two"><div><h4>Größte Gewinner</h4><ul>%s</ul></div><div><h4>Größte Verlierer</h4><ul>%s</ul></div></div></div>') % (
-            n, up, dn, seg(UP, up), seg('#9aa3b2', fl), seg(DN, dn), UP, up, DN, dn, (' · <b>%d</b> unverändert' % fl) if fl else '', li(top[:3], UP), li(top[::-1][:3], DN))
-    return '<section class="rl-section"><p class="rl-tag">Ein Blick ins PDF</p><h2>So sieht dein Marktüberblick aus.</h2><div class="rf-ixs">%s</div>%s<p class="rl-fine">Datenstand des Seitenbaus (%s), Kurse ggf. verzögert. Reine Zählung der Tagesveränderung, keine Prognose, keine Anlageberatung.</p></section>' % (cards, br, e(stamp))
+MARKET_NOTE = (
+    '<section class="rl-section"><p class="rl-tag">Kursstände richtig lesen</p>'
+    '<h2>Ein PDF hält einen konkreten Stand fest.</h2><p>'
+    'Die Erstellungszeit ist keine Kurszeit. Neu erstellte Berichte vergleichen Aktien nur '
+    'innerhalb derselben Datenbasis je Handelsplatz. Fehlen vergleichbare Kurse, erscheint '
+    'keine Rangliste. Frühere Archiv-Ausgaben bleiben unverändert.</p>'
+    '<p><a href="/maerkte/">Zur Marktübersicht mit Kurszeiten</a></p></section>'
+)
 
 def thumbs_block(names):
     if not names: return ''
@@ -104,25 +75,33 @@ def benefits_block():
 CSS = '''
 .rf-stats{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:0;margin:0 0 6px}.rf-stats li{border:1px solid var(--rl-line);background:var(--rl-soft);border-radius:12px;padding:16px}.rf-stats b{display:block;font-size:30px;letter-spacing:-.03em;color:var(--rl-fg);font-variant-numeric:tabular-nums}.rf-stats span{font-size:13px;color:var(--rl-muted)}
 .rf-ben{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.rf-ben li{border:1px solid var(--rl-line);background:var(--rl-bg);border-radius:14px;padding:20px;line-height:1.5}.rf-ben svg{display:block;color:var(--rl-ac);background:var(--rl-soft);border-radius:10px;padding:8px;box-sizing:content-box;margin-bottom:12px}.rf-ben b{display:block;font-size:16px;margin-bottom:6px;color:var(--rl-fg)}.rf-ben span{color:var(--rl-muted);font-size:13.5px}
-.rf-ixs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.rf-ix{border:1px solid var(--rl-line);background:var(--rl-bg);border-radius:12px;padding:14px 16px;display:grid;gap:2px}.rf-ix small{color:var(--rl-muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:11px}.rf-ix b{font-size:22px;letter-spacing:-.02em;color:var(--rl-fg);font-variant-numeric:tabular-nums}.rf-ix span{font-size:13px;font-weight:700}.rf-ix svg{margin-top:6px;display:block}
-.rf-br{margin-top:22px;border:1px solid var(--rl-line);background:var(--rl-soft);border-radius:14px;padding:20px}.rf-br h3{margin:0 0 12px;font-size:16px;color:var(--rl-fg)}.rf-br h4{margin:0 0 6px;font-size:12px;color:var(--rl-muted);text-transform:uppercase;letter-spacing:.06em}.rf-bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--rl-line)}.rf-bar i{display:block}.rf-br p{margin:10px 0 0;font-size:13.5px}.rf-two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}.rf-two ul{list-style:none;margin:0;padding:0}.rf-two li{display:flex;justify-content:space-between;border-bottom:1px solid var(--rl-line);padding:7px 0;font-size:14px}
 .rf-pages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.rf-pages a{display:block;text-decoration:none;color:var(--rl-muted);font-size:12px;text-align:center}.rf-pages img{width:100%;height:auto;display:block;border:1px solid var(--rl-line);border-radius:4px;box-shadow:0 6px 18px #0002;margin-bottom:8px;background:#fff}
-@media(max-width:700px){.rf-ben{grid-template-columns:1fr}.rf-ixs{grid-template-columns:repeat(2,minmax(0,1fr))}.rf-two{grid-template-columns:1fr}.rf-pages{grid-template-columns:repeat(2,minmax(0,1fr))}.rf-stats b{font-size:26px}}
+@media(max-width:700px){.rf-ben{grid-template-columns:1fr}.rf-pages{grid-template-columns:repeat(2,minmax(0,1fr))}.rf-stats b{font-size:26px}}
 '''
 
 BEN_RX = re.compile(r'<section class="rl-section"><p class="rl-tag">Dein Überblick, ohne Umwege</p>.*?</section>', re.S)
 
 def enhance(landing, root, out, dates, pdf_name='aktuell.pdf', stamp=''):
-    """Return the landing HTML with real stats, benefits, market snapshot and PDF pages. Falls back to the input on any gap."""
-    root, out = Path(root), Path(out)
+    """Enhance only the FA fragment with actual PDF pages and truthful metadata.
+
+    root/stamp remain accepted for compatibility with the production builder.
+    """
+    out = Path(out)
+    # The FA page builder now provides the document's single main landmark.
+    # This markup is a fragment; the shared landing template stays untouched.
+    opener = '<main class="rlp" data-brand="fa">'
+    if opener in landing and landing.rstrip().endswith('</main>'):
+        landing = landing.rstrip()[:-len('</main>')] + '</div>'
+        landing = landing.replace(opener, '<div class="rlp" data-brand="fa">', 1)
+    landing = landing.replace('Indizes und Marktbreite','Indizes und Kurszeiten')
+    landing = landing.replace('Gewinner, Verlierer und Devisen','Devisen und vergleichbare Aktiengruppen, sofern verfügbar')
     pdf = out / 'berichte' / pdf_name; dest = out / 'assets' / 'report-preview'; dest.mkdir(parents=True, exist_ok=True)
     (dest / 'landing-fa.css').write_text(CSS)
-    sq = _json(root / 'data/stock-quotes.json') or {}
     names = page_thumbs(pdf, dest)
-    if not names: names = sorted(p.name for p in dest.glob('pdf-*.jpg'))[:4]
-    s = stats(root, pdf, dates, len(sq)) if sq or dates else ''
+    # Never label leftovers from an older PDF as current screenshots.
+    s = stats(pdf, dates)
     html_ = landing.replace('<link rel="stylesheet" href="/assets/report-preview/landing.css">', '<link rel="stylesheet" href="/assets/report-preview/landing.css"><link rel="stylesheet" href="/assets/report-preview/landing-fa.css">', 1)
     html_, n = BEN_RX.subn(lambda m: benefits_block() + (('<section class="rl-section"><p class="rl-tag">Die Ausgabe in Zahlen</p><h2>Echte Werte, keine Reichweitenversprechen.</h2>%s</section>' % s) if s else ''), html_, count=1)
     if not n: return landing
-    mk = market_block(root, stamp) + thumbs_block(names)
+    mk = MARKET_NOTE + thumbs_block(names)
     return html_.replace('<section class="rl-section rl-inside">', mk + '<section class="rl-section rl-inside">', 1)

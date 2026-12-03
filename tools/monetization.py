@@ -77,6 +77,7 @@ SITE = {'key': 'fa',
             'können den Eintrag jederzeit in den Website-Daten Ihres Browsers löschen.</p>\n'
             '<h2>Design-Wahl</h2><p>Wenn Sie zwischen hellem und dunklem Design wechseln, merkt sich Ihr Browser die Wahl lokal unter <strong>fa-theme</strong>. Der Eintrag wird nicht übertragen und '
             'dient nur der Darstellung.</p>\n'
+            '<h2>Meine Watchlist im Browser</h2><p>Wenn Sie einen Wert merken, speichert finanz adjust die Seitenkennung des betreffenden Werts im lokalen Browser-Speicher (<code>fa-watchlist-v1</code>). Die Merkliste wird nicht an FA übertragen, nicht mit einem Konto verbunden und nicht zwischen Geräten synchronisiert. Sie können Werte auf der <a href="/watchlist/">Watchlist</a> einzeln entfernen oder die gespeicherten Website-Daten in Ihrem Browser löschen.</p>'
             '<h2>Kursdaten</h2><p>Kurse und Nachrichten werden beim Erstellen der Seite serverseitig von den unter <a href="/quellen/">Quellen und Daten</a> genannten Anbietern abgerufen, nicht in '
             'Ihrem Browser. Dabei werden keine Daten von Besuchern an diese Anbieter übertragen.</p>\n'
             '<h2>TradingView-Widget auf Aktienseiten</h2><p>Auf Aktienseiten kann bei fehlenden Kursen ein TradingView-Widget freiwillig per Klick geladen werden. Diese Entscheidung gilt nur für die '

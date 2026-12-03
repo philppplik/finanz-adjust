@@ -341,3 +341,19 @@ def attach_fa_pillar_links(out):
         marker = "</main>" if "</main>" in text else "<footer"
         if marker in text:
             path.write_text(_with_css(text.replace(marker, block + marker, 1)), encoding="utf-8")
+
+    # Offer the worksheet only after readers can see the explanation or run their calculation.
+    for route in (ETF, "/rechner/etf-kosten/", "/rechner/sparplan/"):
+        path = Path(out) / route.strip("/") / "index.html"
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        if "data-fa-costcheck-related" in text:
+            continue
+        marker = "</main>" if "</main>" in text else "<footer"
+        if marker in text:
+            block = ('<aside class="fak-related" data-fa-costcheck-related aria-label="Kostencheck Arbeitsblatt">'
+                     '<p class="fak-kicker">Kostenloses Arbeitsblatt</p><p><strong>Zwei ETF-Angebote zur Hand?</strong> '
+                     'Fonds-, Broker- und Ausführungskosten auf einem Blatt erfassen. '
+                     '<a href="/etf-kostencheck/">ETF-Kostencheck öffnen</a> · Kein Konto, keine E-Mail.</p></aside>')
+            path.write_text(_with_css(text.replace(marker, block + marker, 1)), encoding="utf-8")
