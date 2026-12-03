@@ -42,3 +42,29 @@ footer .warn{max-width:none}
 @media(max-width:900px){footer .ft{grid-template-columns:1fr 1fr 1fr}footer .fb{grid-column:1/-1}}
 @media(max-width:560px){footer{padding:32px 16px 24px}footer .ft{grid-template-columns:1fr 1fr;gap:24px}footer .fc:last-child{grid-column:1/-1}}
 footer .warn a{margin:0}
+
+/* True Black: native FA surfaces follow the shared neutral palette.
+   Keep chart data colors and logo/image backing plates intact. */
+html[data-theme=dark]{background:var(--bg)}
+html[data-theme=dark] .stock-wrap{color:var(--fg)}
+html[data-theme=dark] .stock-wrap h1,
+html[data-theme=dark] .stock-wrap h2{color:var(--hd)}
+html[data-theme=dark] .stock-wrap p{color:var(--fg)}
+html[data-theme=dark] .stock-card,
+html[data-theme=dark] .stock-info,
+html[data-theme=dark] .stock-panel,
+html[data-theme=dark] .stock-quote{background:var(--p);border-color:var(--b)}
+html[data-theme=dark] .stock-card:hover{background:var(--p2);border-color:var(--ac)}
+html[data-theme=dark] .stock-monogram,
+html[data-theme=dark] .stock-tag{background:var(--p2);color:var(--ac);border-color:var(--b)}
+html[data-theme=dark] .stock-tabs,
+html[data-theme=dark] .stock-facts>div{border-color:var(--b)}
+html[data-theme=dark] .stock-search input,
+html[data-theme=dark] #stock-empty{border-color:var(--mut)}
+html[data-theme=dark] .stock-search input{background:var(--p2);color:var(--fg)}
+html[data-theme=dark] .stock-search input::placeholder,
+html[data-theme=dark] .stock-card small,
+html[data-theme=dark] .stock-wrap dt{color:var(--mut)}
+html[data-theme=dark] .stock-search button,
+html[data-theme=dark] .stock-tv button{background:#a2a2a2;color:#111}
+html[data-theme=dark] .stock-search input:focus-visible{border-color:var(--ac)}
