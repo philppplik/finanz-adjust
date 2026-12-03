@@ -1,9 +1,11 @@
 """FA digital product: an ungated workbook with an independent opt-in path."""
 import base64
+from html import escape
 from pathlib import Path
 
 ROUTE = '/etf-kostencheck/'
 PDF = '/downloads/fa-funnel-etf-kostencheck.pdf'
+SCENARIO = '/rechner/etf-kosten/?capital=10000&payment=0&rate=5&years=10&feeA=0.2&feeB=0.6'
 TITLE = 'ETF-Kostencheck: kostenloses Arbeitsblatt als PDF | finanz adjust'
 DESC = ('Zwei ETF-Angebote nachvollziehbar vergleichen: drei Kostenspuren, ein Rechenbeispiel '
         'und ein ausfüllbares A/B-Arbeitsblatt. Kostenlos und ohne Anmeldung.')
@@ -38,7 +40,7 @@ def landing(pdf=PDF, prefix=''):
     <p class="fk-tag">Drei Seiten, drei Aufgaben</p>
     <h2 id="fk-contents">Aus Prozenten werden Euro.</h2>
     <div class="fk-grid">{cards}</div>
-    <p style="margin-top:14px"><a class="fk-link" href="{prefix}/rechner/etf-kosten/">Eigene Annahmen im ETF-Kostenrechner prüfen →</a></p>
+    <p style="margin-top:14px"><a class="fk-link" href="{escape(prefix + SCENARIO)}">Beispiel im ETF-Kostenrechner öffnen →</a></p>
   </section>
   <section class="fk-briefing" aria-labelledby="fk-briefing">
     <div><p class="fk-tag">Optional · unabhängig vom Download</p><h2 id="fk-briefing">Lieber einmal pro Woche einordnen?</h2>

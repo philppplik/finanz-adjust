@@ -1,5 +1,7 @@
 """Generate the printable/fillable FA workbook; only this authoring step needs ReportLab."""
 import base64
+from decimal import Decimal
+from fa_funnel import SCENARIO
 from io import BytesIO
 from pathlib import Path
 from reportlab.pdfgen import canvas
@@ -23,6 +25,17 @@ can=canvas.Canvas(stream,pagesize=A4,invariant=1,pageCompression=1)
 can.setTitle('FA ETF-Kostencheck: Arbeitsblatt')
 can.setAuthor('finanz adjust')
 can.setSubject('Kosten zweier Angebote einordnen; Rechenbeispiel und ausfüllbarer Vergleich')
+
+
+def euro(amount):
+    return f'{amount:,.2f}'.replace(',', '_').replace('.', ',').replace('_', '.') + ' €'
+
+
+def example_end(fee):
+    return Decimal(10000) * (Decimal('1.05') * (1 - fee)) ** 10
+
+
+value_a, value_b = [example_end(Decimal(rate)) for rate in ('0.002', '0.006')]
 
 
 def write(text,x,y,size=11,weight='FASans',color=INK):
@@ -85,21 +98,21 @@ footer(1);can.showPage()
 
 header('02','Was macht der Unterschied?','Ein vereinfachtes Rechenbeispiel, keine Prognose.')
 paragraph('Zwei fiktive Varianten starten mit je 10.000 €. Beide haben im Modell 5 % jährliche Bruttorendite, zehn Jahre Laufzeit und keine weiteren Einzahlungen. Nur die laufenden jährlichen Kosten unterscheiden sich.',M,646)
-vals=[('VARIANTE A','0,20 %','15.981 €',M),('VARIANTE B','0,60 %','15.382 €',M+BW/2+7)]
+vals=[('VARIANTE A','0,20 %',euro(value_a),M),('VARIANTE B','0,60 %',euro(value_b),M+BW/2+7)]
 for name,fee,result,x in vals:
     block(x,467,BW/2-7,112,PALE)
     write(name,x+15,555,10,'FASans-Bold',BLUE)
     write(fee+' laufende Kosten p. a.',x+15,531,11,'FASans-Bold')
     write(result,x+15,493,29,'FASans-Bold')
 block(M,368,BW,80,NAVY)
-write('RUND 600 € MODELLUNTERSCHIED',M+15,418,16,'FASans-Bold',WHITE)
-paragraph('Die Differenz enthält auch entgangenen modellierten Zinseszinseffekt. Sie ist weder eine ausgewiesene Gebühr noch ein versprochener Sparbetrag.',M+15,397,BW-30,10,14,C('#DBE9FF'))
+write('RUND 630 € MODELLUNTERSCHIED',M+15,418,16,'FASans-Bold',WHITE)
+paragraph('Die Differenz von 628,50 € enthält auch entgangenen Zinseszinseffekt im Modell. Sie ist weder eine ausgewiesene Gebühr noch ein versprochener Sparbetrag.',M+15,397,BW-30,10,14,C('#DBE9FF'))
 write('So kommt die Zahl zustande',M,340,15,'FASans-Bold')
-write('Endwert = 10.000 € × (1 + 0,05 − laufender Kostensatz)^10',M,315,14,'FASans-Bold',BLUE)
-paragraph('Der Kostensatz wird in Dezimalschreibweise eingesetzt: 0,002 bei Variante A, 0,006 bei B. Die Modellrechnung berücksichtigt weder Steuern und Inflation noch Schwankungen, Spreads oder Brokerkosten. Im Markt kann ein ETF auch an Wert verlieren.',M,289)
+write('Endwert = 10.000 € × [(1 + 0,05) × (1 − Kostensatz)]^10',M,315,14,'FASans-Bold',BLUE)
+paragraph('Der Kostensatz ist 0,002 bei Variante A und 0,006 bei B. Wie im FA-ETF-Kostenrechner werden Rendite- und Kostenfaktor multipliziert; ohne Sparrate gilt dieselbe Formel auch bei monatlicher Rechnung. Steuern, Inflation, Kursschwankungen, Spreads und Brokerkosten bleiben außen vor.',M,289)
 write('Mini-Check: Eine feste Gebühr relativ zur Sparrate',M,222,15,'FASans-Bold')
 paragraph('1 € pro Ausführung entspricht bei einer Sparrate von 25 € rechnerisch 4 % dieser Zahlung, bei 100 € nur 1 %. Das ist keine jährliche Fondsgebühr und gehört nicht ungeprüft zur TER addiert.',M,200)
-source('Eigene Annahmen im FA-ETF-Kostenrechner prüfen','https://finanz-adjust.de/rechner/etf-kosten/',M,128)
+source('Dieses Beispiel im FA-ETF-Kostenrechner öffnen','https://finanz-adjust.de'+SCENARIO,M,128)
 footer(2);can.showPage()
 
 header('03','Dein Vergleich A/B','Digital ausfüllen oder ausdrucken. Keine Anmeldung nötig.')
