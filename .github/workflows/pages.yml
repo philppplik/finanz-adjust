@@ -91,7 +91,7 @@ jobs:
           urls = [u.strip() for u in open('indexnow-urls.txt') if u.strip()]
           if not urls:
               print('keine neuen URLs'); raise SystemExit(0)
-          key_url = 'https://finanz-adjust.de/%s.txt' % key
+          key_url = 'https://www.finanz-adjust.de/%s.txt' % key
           ok = False
           for attempt in range(6):
               try:
@@ -103,7 +103,7 @@ jobs:
               time.sleep(20)
           if not ok:
               print('Key-Datei noch nicht oeffentlich verifizierbar, Push beim naechsten Lauf'); raise SystemExit(0)
-          payload = json.dumps({"host": "finanz-adjust.de", "key": key,
+          payload = json.dumps({"host": "www.finanz-adjust.de", "key": key,
                                 "keyLocation": key_url, "urlList": urls}).encode()
           req = urllib.request.Request('https://api.indexnow.org/indexnow', data=payload,
                                        headers={'Content-Type': 'application/json; charset=utf-8'})
@@ -137,7 +137,7 @@ jobs:
               try:
                   a = json.load(open(f))
                   if a.get('slug'):
-                      arts['https://finanz-adjust.de/artikel/%s/' % a['slug']] = _mdate(a)
+                      arts['https://www.finanz-adjust.de/artikel/%s/' % a['slug']] = _mdate(a)
               except Exception:
                   pass
           for u in urls:
