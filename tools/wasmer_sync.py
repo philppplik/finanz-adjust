@@ -27,7 +27,7 @@ for root, _, files in os.walk(out):
 tmp = tempfile.mkdtemp()
 old = {}
 r = rc('copyto', remote + '/.manifest.json', tmp + '/old.json', check=False)
-if r.returncode == 0:
+if r.returncode == 0 and os.path.exists(tmp + '/old.json'):
     old = json.load(open(tmp + '/old.json'))
 changed = sorted(k for k, v in new.items() if old.get(k) != v)
 deleted = sorted(k for k in old if k not in new)
