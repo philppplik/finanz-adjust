@@ -1,6 +1,7 @@
 # PDF-Tagesbericht (A4, helles Theme, druckfreundlich). Wird von build.py aufgerufen.
 # Aufbau: 1 Titel+Kurse | 2 Märkte | 3 Letzte 6 Artikel | 4 Schlagzeilen | letzte Seite: Impressum & Redaktionsschluss
-import html, re
+import base64, html, re
+from zoneinfo import ZoneInfo
 import report_visuals as V
 import quote_time as QT
 import fa_snapshot as FS
@@ -8,24 +9,22 @@ import fa_snapshot as FS
 DAYS = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']
 
 CSS = '''
-@page{size:A4;margin:16mm 15mm 18mm 15mm;
- @bottom-left{content:"finanz adjust · Tagesbericht %(date)s";font:8pt "Helvetica Neue",Helvetica,Arial,sans-serif;color:#8a90a2}
- @bottom-right{content:"Seite " counter(page) " von " counter(pages);font:8pt "Helvetica Neue",Helvetica,Arial,sans-serif;color:#8a90a2}}
-@page:first{margin-top:0;margin-left:0;margin-right:0;
- @bottom-left{content:"finanz adjust · Tagesbericht %(date)s";font:8pt "Helvetica Neue",Helvetica,Arial,sans-serif;color:#8a90a2;margin-left:15mm}
- @bottom-right{content:"Seite " counter(page) " von " counter(pages);font:8pt "Helvetica Neue",Helvetica,Arial,sans-serif;color:#8a90a2;margin-right:15mm}}
+@page{size:A4;margin:22mm 15mm 18mm;
+ @top-left{content:"finanzadjust";box-sizing:border-box;width:90mm;padding-left:6.5mm;text-align:left;vertical-align:middle;border-bottom:.35pt solid #c7d4e5;background-image:url("data:image/svg+xml;base64,%(logo)s");background-repeat:no-repeat;background-size:4mm 5.3mm;background-position:left center;print-color-adjust:exact;color:#0b2a55;font:700 11pt/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif}
+ @top-right{content:"Ausgabe Nr. %(issue)s · %(date)s";box-sizing:border-box;width:90mm;text-align:right;vertical-align:middle;border-bottom:.35pt solid #c7d4e5;color:#465675;font:8.5pt/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif}
+ @bottom-left{content:"© %(year)s, finanzadjust Media Group";box-sizing:border-box;width:90mm;text-align:left;vertical-align:middle;border-top:.35pt solid #c7d4e5;color:#465675;font:8pt/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif}
+ @bottom-right{content:"Seite " counter(page) " von " counter(pages);box-sizing:border-box;width:90mm;text-align:right;vertical-align:middle;border-top:.35pt solid #c7d4e5;color:#465675;font:8pt/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif}}
 *{box-sizing:border-box}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;font:9.6pt/1.5 "Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;color:#1a1d29}
 a{color:#1A6ACD;text-decoration:none}
 .pg{break-after:page}.pg:last-child{break-after:auto}
-.cover{background:linear-gradient(120deg,#0b3a7a 0%%,#1A6ACD 55%%,#00A7F8 100%%);color:#fff;padding:14mm 15mm 11mm;margin-bottom:8mm}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15pt;letter-spacing:-.01em}
-.brand svg{height:30px;width:auto}
-.brand .wm b{font-weight:800;color:#bfe6ff}
-.cover h1{margin:12mm 0 2mm;font-size:27pt;line-height:1.1;letter-spacing:-.02em}
+.cover{background:linear-gradient(120deg,#0b3a7a 0%%,#1458a9 67%%,#1677bd 100%%);color:#fff;padding:9mm 10mm 8mm;margin:4mm 0 7mm;border-radius:4mm;break-inside:avoid}
+.cover h1{margin:2mm 0 2mm;font-size:27pt;line-height:1.1;letter-spacing:-.02em}
 .cover p{margin:0;font-size:10.5pt;color:#dcecff}
-.wrap{padding:0 15mm}
+.wrap{padding:0}
+.cover .cover-kicker{font-size:8pt;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#fff}
+.last{break-inside:avoid}
 .kpis{display:flex;gap:4mm;margin:0 0 6mm}
 .kpi{flex:1;border:1px solid #dfe3ee;border-radius:4px;padding:3mm 3.5mm;background:#f7f9fd}
 .kpi .n{font-size:8pt;color:#6b7080;text-transform:uppercase;letter-spacing:.05em}
@@ -72,9 +71,15 @@ def build(Q, ARTS, fx, N, NOW, num, sg, cls, esc, srcs_plain, LOGO, adate):
         url = next((u for k, u in SRCURLS.items() if k in name), None)
         return '<a href="%s">%s</a>' % (esc(url), esc(name)) if url else esc(name)
     srcs_html = ', '.join(srclink(x) for x in srcs_plain.split(', '))
-    day = DAYS[NOW.weekday()] + ', ' + NOW.strftime('%d.%m.%Y')
-    stamp = NOW.strftime('%d.%m.%Y, %H:%M') + ' Uhr'
+    # Daily issue IDs use the publication's Berlin calendar day, not a fictional sequence.
+    berlin = ZoneInfo('Europe/Berlin')
+    edition = NOW.astimezone(berlin) if NOW.tzinfo else NOW.replace(tzinfo=berlin)
+    day = DAYS[edition.weekday()] + ', ' + edition.strftime('%d.%m.%Y')
+    stamp = edition.strftime('%d.%m.%Y, %H:%M Uhr (%Z)')
+    issue = 'FA-' + edition.strftime('%Y%m%d')
     icon = re.sub(r'<svg[^>]*>', '<svg viewBox="0 0 98 129" xmlns="http://www.w3.org/2000/svg">', LOGO, count=1)
+
+    logo_b64 = base64.b64encode(icon.encode("utf-8")).decode("ascii")
 
     def rows(L, cur=True):
         return ''.join('<tr><td>%s</td><td>%s</td><td class="%s">%s</td><td class="%s">%s %%</td><td class="spc">%s</td></tr>' % (
@@ -107,13 +112,13 @@ def build(Q, ARTS, fx, N, NOW, num, sg, cls, esc, srcs_plain, LOGO, adate):
 
     news = V.news_rows(N, 22)
 
-    page1 = '''<div class="pg"><div class="cover"><div class="brand">%s<span class="wm">finanz<b>adjust</b></span></div>
+    page1 = '''<div class="pg"><div class="cover"><p class="cover-kicker">Marktdaten &amp; Redaktion</p>
 <h1>Tagesbericht</h1><p>%s · Märkte, Artikel und Schlagzeilen im Überblick · FA Redaktion</p></div>
 <div class="wrap"><div class="kpis">%s</div>
 <h2>Indizes <small>%s</small></h2>%s
 <h2>Devisen <small>EZB-Referenzkurse</small></h2><div class="fx">%s</div>
 <div class="note"><b>Hinweis:</b> Dieser Bericht dient ausschließlich der Information und ist keine Anlageberatung, Anlageempfehlung oder Kauf- bzw. Verkaufsempfehlung.</div></div></div>''' % (
-        icon, esc(day), kp, esc(QT.summary(idx)), tbl(idx, 'Index'), fxs)
+        esc(day), kp, esc(QT.summary(idx)), tbl(idx, 'Index'), fxs)
 
     def ranking_table(values, empty):
         if not values:
@@ -165,17 +170,17 @@ def build(Q, ARTS, fx, N, NOW, num, sg, cls, esc, srcs_plain, LOGO, adate):
     page4 = '<div class="pg"><h2>Aktuelle Schlagzeilen <small>nur Überschriften, Rechte bei den Quellen</small></h2>%s<ul class="nw">%s</ul><p class="foot">Quellenzeichen (Favicons) dienen nur der Kennzeichnung der verlinkten Quelle; Rechte liegen bei den jeweiligen Anbietern.</p></div>' % (V.source_strip(N), news or '<li class="mut">Aktuell keine Schlagzeilen.</li>')
 
     last = '''<div class="pg last"><h2>Impressum &amp; Redaktionsschluss</h2>
-<div class="imp"><div><h3>Anbieter nach § 5 DDG</h3><p>Philipp Paulik<br>Mozartstraße 1<br>53819 Neunkirchen-Seelscheid<br>Nordrhein-Westfalen</p>
-<h3>Kontakt</h3><p>E-Mail: philipp.l.paulik@gmail.com<br>Web: finanz-adjust.de</p></div>
-<div><h3>Verantwortlich nach § 18 Abs. 2 MStV</h3><p>Philipp Paulik, Anschrift wie links</p>
+<div class="imp"><div><h3>Herausgeber und Anbieter (§ 5 DDG)</h3><p>Philipp Paulik<br>Mozartstraße 1<br>53819 Neunkirchen-Seelscheid<br>Nordrhein-Westfalen</p>
+<h3>Kontakt</h3><p><a href="mailto:philipp.l.paulik@gmail.com">philipp.l.paulik@gmail.com</a><br><a href="https://finanz-adjust.de/impressum/">finanz-adjust.de/impressum/</a></p></div>
+<div><h3>Inhaltlich verantwortlich (§ 18 Abs. 2 MStV)</h3><p>Philipp Paulik<br>Mozartstraße 1<br>53819 Neunkirchen-Seelscheid</p>
 <h3>Redaktion</h3><p>Die Inhalte erscheinen unter der Redaktionsbezeichnung „FA Redaktion“.</p></div></div>
-<h3>Redaktionsschluss</h3><p>Dieser Bericht wurde am %s automatisch erstellt. Später veröffentlichte Kurse und Meldungen sind nicht berücksichtigt.</p>
+<h3>Redaktionsschluss und Ausgabenstand</h3><p>Ausgabe Nr. %s · Stand der automatischen Zusammenstellung: %s. Die angegebene Uhrzeit ist keine Kurszeit und keine Zusage, dass alle bis dahin erschienenen Meldungen enthalten sind. Soweit vorhanden, steht die Kurszeit am jeweiligen Wert.</p>
 <h3>Hinweis zu KI</h3><p>Die Inhalte werden mit Unterstützung von KI erstellt. Artikel enthalten Quellenangaben zum Quellenabgleich. Fehler können nicht ausgeschlossen werden.</p>
 <h3>Risikohinweis</h3><p>Alle Inhalte dienen ausschließlich der Information und sind keine Anlageberatung, Anlageempfehlung oder Kauf- bzw. Verkaufsempfehlung. Der Handel mit Finanzinstrumenten ist mit Verlustrisiken bis zum Totalverlust verbunden. Vergangene Wertentwicklung ist kein verlässlicher Indikator für künftige Ergebnisse.</p>
 <h3>Datenquellen</h3><p>Kursdaten: %s (ggf. verzögert, ohne Gewähr). Wechselkurse: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.de.html">Europäische Zentralbank</a> (Referenzkurse). Schlagzeilen: FinanzNachrichten, Destatis, EZB und über GDELT gefundene Originalquellen (Kennzeichnung und Link bei jeder Meldung).</p>
 <h3>Haftung</h3><p>Fremde Inhalte stammen von den genannten Quellen. Für Inhalte verlinkter Seiten ist der jeweilige Anbieter verantwortlich.</p>
-<p class="foot">© %d finanz adjust · Redaktion: FA Redaktion · Stand %s</p></div>''' % (
-        esc(stamp), srcs_html, NOW.year, esc(stamp))
+<h3>Korrekturen und weitere Angaben</h3><p>Fehlerhinweise bitte an die Redaktion, mit Ausgabenummer und Seite. <a href="https://finanz-adjust.de/korrekturen/">Korrekturhinweise</a> · <a href="https://finanz-adjust.de/quellen/">Quellen und Methodik</a> · <a href="https://finanz-adjust.de/impressum/">Online-Impressum</a></p></div>''' % (
+        esc(issue), esc(stamp), srcs_html)
 
     return '<!doctype html><html lang="de"><head><meta charset="utf-8"><title>finanz adjust Tagesbericht %s</title><style>%s</style></head><body>%s%s%s%s%s</body></html>' % (
-        esc(day), CSS % {'date': NOW.strftime('%d.%m.%Y')}, page1, page2, page3, page4, last)
+        esc(day), CSS % {'date': edition.strftime('%d.%m.%Y'), 'year': edition.year, 'issue': issue, 'logo': logo_b64}, page1, page2, page3, page4, last)

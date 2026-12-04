@@ -26,7 +26,7 @@ def landing(pdf=PDF, prefix=''):
       <h1 id="fk-title">Zwei ETFs. <span>Ein fairer Kostencheck.</span></h1>
       <p class="fk-lede">Vergleiche, was du für den Fonds, deinen Broker und die Ausführung zahlst. Mit einem Rechenbeispiel, klaren Quellen und Platz für zwei Angebote.</p>
       <div class="fk-actions"><a class="fk-button" href="{pdf}" download="FA-ETF-Kostencheck.pdf">Arbeitsblatt herunterladen <span aria-hidden="true">↓</span></a><a class="fk-link" href="#arbeitsblatt">Was ist drin?</a></div>
-      <span class="fk-trust">Gratis · 3 Seiten · PDF · Ohne E-Mail oder Konto</span>
+      <span class="fk-trust">Gratis · 4 Seiten · PDF · Ohne E-Mail oder Konto</span>
     </div>
     <figure class="fk-art" role="img" aria-label="Illustration des FA-Arbeitsblatts. Eine vereinfachte Beispielrechnung steht im PDF.">
       <div class="fk-book" aria-hidden="true"><div>finanz adjust <span> / 01</span></div><div class="fk-book-title">ETF-<span>Kostencheck</span></div>
@@ -37,7 +37,7 @@ def landing(pdf=PDF, prefix=''):
     </figure>
   </section>
   <section class="fk-contents" id="arbeitsblatt" aria-labelledby="fk-contents">
-    <p class="fk-tag">Drei Seiten, drei Aufgaben</p>
+    <p class="fk-tag">Drei Aufgaben und Quellenhinweise</p>
     <h2 id="fk-contents">Aus Prozenten werden Euro.</h2>
     <div class="fk-grid">{cards}</div>
     <p style="margin-top:14px"><a class="fk-link" href="{escape(prefix + SCENARIO)}">Beispiel im ETF-Kostenrechner öffnen →</a></p>

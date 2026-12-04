@@ -19,12 +19,16 @@ for label, filename in (('FASans', 'LiberationSans-Regular.ttf'), ('FASans-Bold'
 C = colors.HexColor
 INK=C('#141F35'); SUB=C('#4B5B73'); BLUE=C('#164FAE'); NAVY=C('#13264A')
 PALE=C('#ECF3FF'); EDGE=C('#C9D8F0'); WHITE=C('#FFFFFF')
-W,H=A4; M=45; BW=W-2*M
+W,H=A4; M=42.5; BW=W-2*M
+ISSUE = '01'
+REVISION = '04.12.2026'
+TOTAL_PAGES = 4
+IMPRINT = 'https://finanz-adjust.de/impressum/'
 stream=BytesIO()
 can=canvas.Canvas(stream,pagesize=A4,invariant=1,pageCompression=1)
 can.setTitle('FA ETF-Kostencheck: Arbeitsblatt')
 can.setAuthor('finanz adjust')
-can.setSubject('Kosten zweier Angebote einordnen; Rechenbeispiel und ausfüllbarer Vergleich')
+can.setSubject('Kosten zweier Angebote einordnen; Rechenbeispiel und ausfüllbarer Vergleich. Ausgabe 01, Stand 04.12.2026.')
 
 
 def euro(amount):
@@ -55,17 +59,49 @@ def block(x,y,w,h,fill=PALE,stroke=None,r=12):
     can.roundRect(x,y,w,h,r,fill=1,stroke=int(bool(stroke)))
 
 
+def brand_mark(x,y):
+    # The three original paths from finanz-adjust.de/logo.svg; native PDF vectors.
+    can.saveState()
+    can.translate(x,y)
+    can.scale(.125,-.125)
+    for fill,start,segments in (
+        ('#00A7F8',(20.7486,99.5475),(
+            (0,110),(0.428488,49.0228),(0.467307,43.4986,3.53937,38.4429,8.42457,35.8635),
+            (29,25),(29,86.1513),(29,91.8166,25.8081,96.9986,20.7486,99.5475))),
+        ('#1A6ACD',(89.5674,92.4971),(
+            (68,103),(68.4423,42.162),(68.4829,36.5645,71.637,31.4553,76.6229,28.9106),
+            (98,18),(98,79.0112),(98,84.7494,94.7264,89.9848,89.5674,92.4971))),
+        ('#0086F5',(54.7189,118.62),(
+            (34,129),(34.3966,36.9829),(34.4526,23.991),
+            (34.4766,18.4399,37.5643,13.3558,42.4791,10.7751),(63,0),(63,105.209),
+            (63,110.886,59.7948,116.077,54.7189,118.62))),
+    ):
+        q=can.beginPath(); q.moveTo(*start)
+        for seg in segments:
+            (q.lineTo if len(seg)==2 else q.curveTo)(*seg)
+        q.close(); can.setFillColor(C(fill)); can.drawPath(q,stroke=0,fill=1)
+    can.restoreState()
+
+
 def header(step,title,kicker):
-    block(37,678,W-74,127,NAVY,r=14)
-    write(f'FINANZ ADJUST   /   ARBEITSBLATT 01   /   {step}',53,782,9,'FASans-Bold',C('#B9D2FF'))
-    write(title,53,737,30,'FASans-Bold',WHITE)
-    write(kicker,53,705,11,color=C('#D2E4FF'))
+    brand_mark(M,H-25)
+    can.setStrokeColor(EDGE); can.setLineWidth(.6); can.line(M,H-51,W-M,H-51)
+    word='finanz'
+    write(word,M+19,H-37,12,'FASans-Bold')
+    write('adjust',M+19+can.stringWidth(word,'FASans-Bold',12),H-37,12,'FASans-Bold',BLUE)
+    can.setFont('FASans-Bold',8.5); can.setFillColor(SUB)
+    can.drawRightString(W-M,H-36,f'ETF-KOSTENCHECK   /   AUSGABE {ISSUE}   /   STAND {REVISION}')
+    block(M,678,BW,94,NAVY,r=12)
+    write(f'ARBEITSBLATT   /   {step}',M+16,753,8.5,'FASans-Bold',C('#B9D2FF'))
+    write(title,M+16,723,28,'FASans-Bold',WHITE)
+    write(kicker,M+16,697,10.5,color=C('#D2E4FF'))
 
 
 def footer(page):
-    can.setStrokeColor(EDGE); can.line(M,49,W-M,49)
-    write('FINANZ ADJUST   /   ETF-KOSTENCHECK   /   VERSION 1.0',M,31,8,'FASans-Bold',SUB)
-    can.setFont('FASans-Bold',8); can.setFillColor(BLUE); can.drawRightString(W-M,31,f'{page} / 3')
+    can.setStrokeColor(EDGE); can.setLineWidth(.6); can.line(M,52,W-M,52)
+    write('© 2026, finanzadjust Media Group',M,37,8.5,'FASans-Bold',SUB)
+    can.setFont('FASans-Bold',8.5); can.setFillColor(BLUE)
+    can.drawRightString(W-M,37,f'{page} / {TOTAL_PAGES}')
 
 
 def source(label,url,x,y):
@@ -142,6 +178,29 @@ write('Letzter Blick vor dem Vergleich',M,208,15,'FASans-Bold')
 paragraph('Vergleiche gleichartige Produkte und dieselbe Handelsweise? Sind einmalige und laufende Kosten getrennt? Hast du unklare Beträge offengelassen? Speichere nach dem Ausfüllen eine Kopie.',M,186)
 source('FA: Depotkosten und Handelsstil einordnen','https://finanz-adjust.de/vergleiche/depot/',M,130)
 paragraph('Nur zur Information; keine Anlageberatung, Empfehlung oder Renditeprognose.',M,102,size=9)
-footer(3);can.showPage();can.save()
+footer(3);can.showPage()
+
+header('04','Impressum & Hinweise','Herausgabe, redaktioneller Stand und Grenzen des Arbeitsblatts.')
+block(M,497,BW,150,PALE)
+write('Herausgeber und Kontakt',M+15,621,15,'FASans-Bold')
+for label,y in [('Philipp Paulik',598),('Mozartstraße 1',581),
+                ('53819 Neunkirchen-Seelscheid, Deutschland',564)]:
+    write(label,M+15,y,11,color=INK)
+source('philipp.l.paulik@gmail.com','mailto:philipp.l.paulik@gmail.com',M+15,544)
+source('Vollständiges Impressum auf finanz-adjust.de',IMPRINT,M+15,519)
+
+write('Redaktion und Stand',M,461,15,'FASans-Bold')
+paragraph('Redaktion: FA Redaktion. Verantwortlich für den Inhalt gemäß § 18 Abs. 2 MStV: Philipp Paulik, Anschrift wie oben. Diese Ausgabe ist mit dem dokumentierten Redaktionsstand 04.12.2026 gekennzeichnet.',M,439)
+
+write('Keine Anlage- oder Steuerberatung',M,365,15,'FASans-Bold')
+paragraph('Das Arbeitsblatt dient zur allgemeinen Information. Die Varianten sind fiktiv; Modellwerte sind keine Prognosen oder Zusagen. Das PDF bewertet keine konkreten Produkte und prüft nicht, ob eine Anlage zu dir passt. Renditen, Kosten und Konditionen können sich ändern; Verluste sind möglich.',M,343)
+
+write('Formular und Daten',M,246,15,'FASans-Bold')
+paragraph('Das PDF hat kein Versandformular. Speichere ausgefüllte Felder in einer Kopie auf deinem Gerät. Beim Öffnen externer Links gilt die Datenschutzerklärung der jeweils aufgerufenen Website.',M,224)
+
+source('Risikohinweis','https://finanz-adjust.de/risikohinweis/',M,133)
+source('Datenschutzerklärung','https://finanz-adjust.de/datenschutz/',M,114)
+source('Korrekturhinweise','https://finanz-adjust.de/korrekturen/',M,95)
+footer(4);can.showPage();can.save()
 out=Path(__file__).with_name('fa-funnel-etf-kostencheck.b64')
 out.write_bytes(base64.b64encode(stream.getvalue())+b'\n')
