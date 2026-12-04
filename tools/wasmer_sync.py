@@ -35,7 +35,7 @@ print(f'files {len(new)}, changed/new {len(changed)}, deleted {len(deleted)}', f
 if dry: sys.exit(0)
 if changed:
     open(tmp + '/list.txt', 'w').write('\n'.join(changed) + '\n')
-    rc('copy', out, remote, '--files-from', tmp + '/list.txt', '--ignore-times', '--no-traverse', '--transfers', '8', '--checkers', '8')
+    rc('copy', out, remote, '--files-from', tmp + '/list.txt', ('--size-only' if not old else '--ignore-times'), '--no-traverse', '--transfers', '8', '--checkers', '8')
 if deleted:
     open(tmp + '/del.txt', 'w').write('\n'.join(deleted) + '\n')
     rc('delete', remote, '--files-from', tmp + '/del.txt', '--transfers', '8', check=False)
