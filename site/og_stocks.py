@@ -54,10 +54,11 @@ def og_stock_html(logo_svg, s):
 
 
 def build_stock_ogs(out, chrome, logo_svg, stocks=None):
-    """Schreibt out/og/aktien/<slug>-logo.png fuer jeden Titel mit logo. Ohne chrome: uebersprungen."""
+    """Schreibt out/og/aktien/<slug>-logo.jpg (JPEG q80) fuer jeden Titel mit logo. Ohne chrome: uebersprungen."""
     if not chrome:
         print('no chrome, skip stock og images')
         return
+    from img_opt import png_to_jpg
     if stocks is None:
         stocks = json.loads((ROOT / 'stocks.json').read_text())
     os.makedirs(os.path.join(out, 'og', 'aktien'), exist_ok=True)
@@ -66,9 +67,11 @@ def build_stock_ogs(out, chrome, logo_svg, stocks=None):
         if not s.get('logo'):
             continue
         tmp.write_text(og_stock_html(logo_svg, s), encoding='utf-8')
+        jpg = os.path.join(out, 'og', 'aktien', '%s-logo.jpg' % s['slug'])
         subprocess.run([chrome, '--headless', '--no-sandbox', '--disable-gpu', '--hide-scrollbars',
-                        '--window-size=1200,630', '--screenshot=' + os.path.abspath(os.path.join(out, 'og', 'aktien', '%s-logo.png' % s['slug'])),
+                        '--window-size=1200,630', '--screenshot=' + os.path.abspath(jpg + '.png'),
                         'file://' + str(tmp)], capture_output=True)
+        png_to_jpg(jpg + '.png', jpg)
 
 
 if __name__ == '__main__':

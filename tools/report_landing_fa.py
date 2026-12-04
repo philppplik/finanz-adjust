@@ -95,6 +95,9 @@ def enhance(landing, root, out, dates, pdf_name='aktuell.pdf', stamp=''):
         landing = landing.replace(opener, '<div class="rlp" data-brand="fa">', 1)
     landing = landing.replace('Indizes und Marktbreite','Indizes und Kurszeiten')
     landing = landing.replace('Gewinner, Verlierer und Devisen','Devisen und vergleichbare Aktiengruppen, sofern verfügbar')
+    # Online steht nur ein 14-Tage-Fenster (Hosting-Limit); das Vollarchiv bleibt im Repository.
+    landing = landing.replace('Ein PDF pro Tag, dauerhaft auffindbar. Neueste Ausgabe zuerst.','Ein PDF pro Tag, neueste zuerst. Online stehen die Ausgaben der letzten 14 Tage; das vollständige Archiv bleibt dauerhaft im <a href="https://github.com/philppplik/finanz-adjust/tree/main/report-archive" rel="noopener">offenen Repository</a> erhalten.')
+    landing = landing.replace('Ein PDF pro Tag, dauerhaft auffindbar.','Ein PDF pro Tag. Online stehen die letzten 14 Tage.')
     pdf = out / 'berichte' / pdf_name; dest = out / 'assets' / 'report-preview'; dest.mkdir(parents=True, exist_ok=True)
     (dest / 'landing-fa.css').write_text(CSS)
     names = page_thumbs(pdf, dest)

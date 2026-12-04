@@ -36,4 +36,13 @@ class ArchiveTests(unittest.TestCase):
    self.assertFalse(valid_pdf(out/'missing.pdf'))
    dates=sync(root,out,'latest.pdf','report-',datetime.datetime(2026,10,19,tzinfo=datetime.timezone.utc))
    self.assertEqual(dates,['2026-10-18'])
+ def test_site_days_window_limits_copied_pdfs_but_keeps_full_archive(self):
+  with tempfile.TemporaryDirectory() as t:
+   root=Path(t);out=root/'out';out.mkdir();store=root/'report-archive';store.mkdir()
+   for date in ['2026-10-01','2026-10-13','2026-10-19']:(store/(date+'.pdf')).write_bytes(PDF)
+   dates=sync(root,out,'latest.pdf','report-',datetime.datetime(2026,10,19,tzinfo=datetime.timezone.utc),site_days=7)
+   self.assertEqual(dates,['2026-10-19','2026-10-13','2026-10-01'])
+   self.assertFalse((out/'report-2026-10-01.pdf').exists())
+   self.assertTrue((out/'report-2026-10-13.pdf').exists())
+   self.assertTrue((store/'2026-10-01.pdf').exists())
 if __name__=='__main__':unittest.main()

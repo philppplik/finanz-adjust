@@ -18,7 +18,9 @@ def mhref(q):
     if h: return h
     return '/maerkte/#devisen' if q['grp']=='FX' else '/maerkte/#%s'%mid(q)
 OUT='out'; shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT+'/berichte')
-if os.path.isdir('../images'): shutil.copytree('../images',OUT+'/images',dirs_exist_ok=True)
+if os.path.isdir('../images'):
+    from img_opt import copy_images_optimized
+    copy_images_optimized('../images',OUT+'/images')
 from zoneinfo import ZoneInfo
 BASE='https://finanz-adjust.de'; NOW=datetime.datetime.now(ZoneInfo('Europe/Berlin'))
 Q=json.load(open('../data/quotes.json')); N=permitted_news(json.load(open('../data/fin_archive.json')))
@@ -134,7 +136,7 @@ def page(path,title,desc,body,ld=None,act='',otype='website',crumbs=None,og=None
     nav=''.join('<a class="l%s" href="%s"%s>%s</a>'%(
         ' act' if current==h else '',h,' aria-current="page"' if path==h else '',t) for h,t in NAV)
     ldj='<script type="application/ld+json">%s</script>'%json.dumps(ld,ensure_ascii=False) if ld else ''
-    ogurl=BASE+(og or '/og/default.png')
+    ogurl=BASE+(og or '/og/default.jpg')
     cb=''
     if crumbs:
         cb='<div class="crumbs">'+' › '.join('<a href="%s">%s</a>'%(h,esc(t)) for h,t in crumbs)+'</div>'
@@ -207,7 +209,7 @@ org={'@context':'https://schema.org','@type':'NewsMediaOrganization','name':'fin
 site_ld={'@context':'https://schema.org','@type':'WebSite','name':'finanz adjust','url':BASE,'inLanguage':'de-DE'}
 arturls=[]
 for a in ARTS:
-    arturls.append(page('/artikel/%s/'%a['slug'],'%s | finanz adjust'%a['title'],a.get('description',a['title']),art_body(a),art_ld(a),act='/artikel/',otype='article',crumbs=[('/artikel/','Artikel'),('/artikel/%s/'%a['slug'],a['title'])],og='/og/%s.png'%a['slug']))
+    arturls.append(page('/artikel/%s/'%a['slug'],'%s | finanz adjust'%a['title'],a.get('description',a['title']),art_body(a),art_ld(a),act='/artikel/',otype='article',crumbs=[('/artikel/','Artikel'),('/artikel/%s/'%a['slug'],a['title'])],og='/og/%s.jpg'%a['slug']))
 def artarchiv():
     monate=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']
     gruppen={}
@@ -302,22 +304,28 @@ else: print('no chrome, skip pdf')
 os.makedirs(OUT+'/og',exist_ok=True)
 def og_html(title,kicker,meta):
     return '''<!doctype html><html><head><meta charset="utf-8"><style>*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;font-family:Helvetica,Arial,sans-serif;background:#f6f8fc;color:#131722;display:flex;flex-direction:column}.top{background:linear-gradient(120deg,#131722,#1A6ACD);padding:30px 48px;display:flex;align-items:center;gap:16px}.top svg{height:44px;width:auto}.wm{color:#fff;font-weight:800;font-size:26px;letter-spacing:-.01em}.wm b{color:#7cc4ff}.mid{flex:1;padding:48px 48px 0}.k{color:#0086F5;font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px}h1{font-size:46px;line-height:1.15;letter-spacing:-.02em;max-width:1040px}.m{margin-top:20px;color:#5a6070;font-size:20px}.ft{padding:0 48px 30px;color:#8a90a0;font-size:18px;display:flex;justify-content:space-between}.ft b{color:#0086F5}</style></head><body><div class="top">%s<span class="wm">finanz<b>adjust</b></span></div><div class="mid"><div class="k">%s</div><h1>%s</h1><div class="m">%s</div></div><div class="ft"><span>finanz-adjust.de</span><span><b>FA Redaktion</b> · Kurse · News · Einordnungen</span></div></body></html>'''%(LOGO,esc(kicker),esc(title),esc(meta))
-def og_png(png,title,kicker,meta):
+def og_jpg(jpg,title,kicker,meta):
     if not chrome: return
     open('_og.html','w').write(og_html(title,kicker,meta))
-    subprocess.run([chrome,'--headless','--no-sandbox','--disable-gpu','--hide-scrollbars','--window-size=1200,630','--screenshot='+os.path.abspath(png),'file://'+os.path.abspath('_og.html')],capture_output=True)
-og_png(OUT+'/og/default.png','Märkte verstehen. Selbst nachrechnen.','finanz adjust','DAX · S&P 500 · Nasdaq · Aktien · Gold · Bitcoin · Devisen')
-for a in ARTS: og_png(OUT+'/og/%s.png'%a['slug'],a['title'],a.get('section','Artikel'),'FA Redaktion · '+adate(a).strftime('%d.%m.%Y'))
+    subprocess.run([chrome,'--headless','--no-sandbox','--disable-gpu','--hide-scrollbars','--window-size=1200,630','--screenshot='+os.path.abspath(jpg+'.png'),'file://'+os.path.abspath('_og.html')],capture_output=True)
+    from img_opt import png_to_jpg
+    png_to_jpg(jpg+'.png',jpg)
+og_jpg(OUT+'/og/default.jpg','Märkte verstehen. Selbst nachrechnen.','finanz adjust','DAX · S&P 500 · Nasdaq · Aktien · Gold · Bitcoin · Devisen')
+for a in ARTS: og_jpg(OUT+'/og/%s.jpg'%a['slug'],a['title'],a.get('section','Artikel'),'FA Redaktion · '+adate(a).strftime('%d.%m.%Y'))
 
 from og_stocks import build_stock_ogs
 build_stock_ogs(OUT, chrome, LOGO)
 import sys
 sys.path.insert(0,os.path.abspath('../tools'))
 from daily_archive import sync, archive_html
-archive_dates=sync('..',OUT+'/berichte','aktuell.pdf','tagesbericht-',NOW,archive_today=report_ok)
+# Online nur die letzten SITE_REPORT_DAYS Tage als PDF ausliefern (Package-Groesse);
+# das vollstaendige Archiv bleibt in report-archive/ im Repository erhalten.
+SITE_REPORT_DAYS=14
+archive_dates=sync('..',OUT+'/berichte','aktuell.pdf','tagesbericht-',NOW,archive_today=report_ok,site_days=SITE_REPORT_DAYS)
+site_dates=[d for d in archive_dates if d>=(NOW.date()-datetime.timedelta(days=SITE_REPORT_DAYS-1)).isoformat()]
 reps=sorted([r for r in os.listdir(OUT+'/berichte') if r.startswith('tagesbericht-')],reverse=True)
 from report_landing import build as report_landing
-urls.append(page('/berichte/','Tagesbericht gratis als PDF und Tagesarchiv | finanz adjust','Marktüberblick als kostenloses PDF: ohne Anmeldung und E-Mail. Mit Quellen, Druckansicht und täglichen Archiv-Ausgaben.',__import__('report_landing_fa').enhance(report_landing('..',OUT,'fa',archive_dates,'aktuell.pdf','tagesbericht-'),'..',OUT,archive_dates,'aktuell.pdf',NOW.strftime('%d.%m.%Y, %H:%M Uhr')),act='/berichte/',crumbs=[('/berichte/','Berichte')]))
+urls.append(page('/berichte/','Tagesbericht gratis als PDF und Tagesarchiv | finanz adjust','Marktüberblick als kostenloses PDF: ohne Anmeldung und E-Mail. Mit Quellen, Druckansicht und täglichen Archiv-Ausgaben.',__import__('report_landing_fa').enhance(report_landing('..',OUT,'fa',site_dates,'aktuell.pdf','tagesbericht-'),'..',OUT,site_dates,'aktuell.pdf',NOW.strftime('%d.%m.%Y, %H:%M Uhr')),act='/berichte/',crumbs=[('/berichte/','Berichte')]))
 # ---------- Recht & Transparenz ----------
 imp='''<div class="pg"><h1>Impressum</h1><h2>Angaben gemäß § 5 DDG</h2><p>Philipp Paulik<br>Mozartstraße 1<br>53819 Neunkirchen-Seelscheid<br>Nordrhein-Westfalen</p><h2>Kontakt</h2><p>E-Mail: philipp.l.paulik@gmail.com</p><h2>Redaktion</h2><p>Die Inhalte dieser Seite erscheinen unter der Redaktionsbezeichnung "FA Redaktion".</p><h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2><p>Philipp Paulik, Anschrift wie oben</p><h2>Haftung für Inhalte</h2><p>Als Diensteanbieter sind wir für eigene Inhalte nach den allgemeinen Gesetzen verantwortlich. Fremde Inhalte (Kursdaten, Nachrichten-Überschriften) stammen von den genannten Quellen. Bei Bekanntwerden von Rechtsverletzungen entfernen wir Inhalte umgehend.</p><h2>Haftung für Links</h2><p>Für Inhalte verlinkter externer Seiten ist stets der jeweilige Anbieter verantwortlich.</p><h2>Keine Anlageberatung</h2><p>Siehe <a href="/risikohinweis/" style="text-decoration:underline">Risikohinweis</a>.</p></div>'''
 urls.append(page('/impressum/','Impressum | finanz adjust','Impressum',imp,crumbs=[('/impressum/','Impressum')]))
@@ -334,7 +342,7 @@ urls.append(page('/kontakt/','Kontakt | finanz adjust','Kontakt zur FA Redaktion
 from stocks import build_stock_pages
 build_stock_pages(page,urls,ARTS,OUT,BASE)
 from crypto import build_crypto_pages
-build_crypto_pages(page,urls,ARTS,OUT,BASE,og_png,NOW.strftime('%d.%m.%Y %H:%M'))
+build_crypto_pages(page,urls,ARTS,OUT,BASE,og_jpg,NOW.strftime('%d.%m.%Y %H:%M'))
 from broker import build_broker
 build_broker(page,urls,OUT,BASE)
 attach_fa_pillar_links(OUT)
@@ -355,7 +363,7 @@ try:
     _sm_stocks=json.loads(open('stocks.json').read())
 except Exception:
     _sm_stocks=[]
-_sm_img={'%s/aktien/%s/'%(BASE,s['slug']):('%s/og/aktien/%s-logo.png'%(BASE,s['slug']),s['name']+' Logo auf finanz adjust') for s in _sm_stocks if s.get('logo')}
+_sm_img={'%s/aktien/%s/'%(BASE,s['slug']):('%s/og/aktien/%s-logo.jpg'%(BASE,s['slug']),s['name']+' Logo auf finanz adjust') for s in _sm_stocks if s.get('logo')}
 # lastmod nur wo wahr (vgl. developers.google.com/search/blog/2023/06/sitemaps-lastmod-ping):
 # - Artikel: 'modified'-Feld falls gepflegt, sonst Publikationsdatum
 # - / und /artikel/ aendern sich nachweislich mit jedem neuen Artikel: Datum des neuesten Artikels
@@ -374,7 +382,7 @@ def _article_image(a):
     image=a.get('image','')
     if image.startswith('/images/') and os.path.isfile('..'+image):
         return esc(BASE+image)
-    return esc('%s/og/%s.png'%(BASE,a['slug']))
+    return esc('%s/og/%s.jpg'%(BASE,a['slug']))
 recent=[a for a in ARTS if (NOW-adate(a).astimezone()).total_seconds()<172800]
 news_sm='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'+''.join('<url><loc>%s/artikel/%s/</loc><news:news><news:publication><news:name>finanz adjust</news:name><news:language>de</news:language></news:publication><news:publication_date>%s</news:publication_date><news:title>%s</news:title></news:news><image:image><image:loc>%s</image:loc><image:title>%s</image:title></image:image></url>'%(BASE,a['slug'],pubdate(a),esc(a['title']),_article_image(a),esc(a['title'])) for a in recent)+'</urlset>'
 open(OUT+'/news-sitemap.xml','w').write(news_sm)

@@ -53,7 +53,7 @@ def _tv_panel(c):
             '<p class="stock-note">Falls für dieses Symbol keine Widgetdaten verfügbar sind, bleibt der Chart leer. Keine geschätzten Werte.</p></section>'
             % (e(c['tv_symbol'], quote=True), e(c['tv_symbol'])))
 
-def build_crypto_pages(page, urls, articles, out, base, og_png=None, now=None):
+def build_crypto_pages(page, urls, articles, out, base, og_jpg=None, now=None):
     if now is None:
         now = datetime.now(ZoneInfo('Europe/Berlin')).strftime('%d.%m.%Y %H:%M')
     coins = json.loads((ROOT/'crypto.json').read_text())
@@ -89,7 +89,7 @@ def build_crypto_pages(page, urls, articles, out, base, og_png=None, now=None):
     urls.append(page('/krypto/', 'Bitcoin und Ethereum: Kurse und Einordnung | finanz adjust',
                      'Die gelisteten Kryptowerte mit aktuellem Kurs, Verlauf und sachlicher Einordnung der FA Redaktion.',
                      body, act='/maerkte/', crumbs=[('/maerkte/', 'Märkte'), ('/krypto/', 'Kryptowerte')]))
-    if og_png: og_png(out + '/og/krypto.png', 'Bitcoin · Ethereum: Kurse und Einordnung', 'Kryptowerte', 'Kurs, Verlauf und Einordnung · finanz-adjust.de')
+    if og_jpg: og_jpg(out + '/og/krypto.jpg', 'Bitcoin · Ethereum: Kurse und Einordnung', 'Kryptowerte', 'Kurs, Verlauf und Einordnung · finanz-adjust.de')
 
     for c in coins:
         q = quotes.get(c['sym'])
@@ -122,5 +122,5 @@ def build_crypto_pages(page, urls, articles, out, base, og_png=None, now=None):
         urls.append(page(path, '%s (%s): Kurs, Verlauf und Einordnung | finanz adjust' % (c['name'], c['unit']),
                          '%s aktuell: Kurs in USD, 3-Monats-Verlauf und sachliche Einordnung der FA Redaktion.' % c['name'],
                          body, act='/maerkte/', crumbs=[('/maerkte/', 'Märkte'), ('/krypto/', 'Kryptowerte'), (path, c['name'])],
-                         og='/og/krypto-%s.png' % c['slug'] if og_png else None))
-        if og_png: og_png(out + '/og/krypto-%s.png' % c['slug'], '%s (%s): Kurs und Einordnung' % (c['name'], c['unit']), 'Kryptowerte', 'Kurs, Verlauf und Einordnung · finanz-adjust.de')
+                         og='/og/krypto-%s.jpg' % c['slug'] if og_jpg else None))
+        if og_jpg: og_jpg(out + '/og/krypto-%s.jpg' % c['slug'], '%s (%s): Kurs und Einordnung' % (c['name'], c['unit']), 'Kryptowerte', 'Kurs, Verlauf und Einordnung · finanz-adjust.de')

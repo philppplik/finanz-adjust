@@ -1,6 +1,8 @@
 """Immutable daily PDF snapshots. Standard library only; no deletion policy.
 One first successful PDF per Europe/Berlin date. Persist report-archive/ in git.
 Latest may update intraday; dated snapshots never overwrite an existing valid PDF.
+site_days begrenzt nur die in den Build kopierten Tage (Package-Groesse);
+das Archiv im Repository bleibt immer vollstaendig.
 """
 from pathlib import Path
 import datetime
@@ -23,11 +25,14 @@ def atomic_copy(source, target):
     tmp=target.with_name(target.name+'.tmp')
     shutil.copyfile(source,tmp);os.replace(tmp,target)
 
-def sync(root, output, current, prefix, now=None, seed_only=False, archive_today=True):
+def sync(root, output, current, prefix, now=None, seed_only=False, archive_today=True, site_days=None):
     root=Path(root);output=Path(output);output.mkdir(parents=True,exist_ok=True)
     store=root/'report-archive';store.mkdir(exist_ok=True)
     now=now or datetime.datetime.now(ZoneInfo('Europe/Berlin'))
     if now.tzinfo is None:raise ValueError('Archive timestamp must include timezone')
+    cutoff=None
+    if site_days:
+        cutoff=(now.astimezone(ZoneInfo('Europe/Berlin')).date()-datetime.timedelta(days=site_days-1)).isoformat()
     day=now.astimezone(ZoneInfo('Europe/Berlin')).date().isoformat()
     snapshot=store/(day+'.pdf');latest=output/current
     # Existing dated PDFs can seed the archive, without inventing past reports.
@@ -43,7 +48,8 @@ def sync(root, output, current, prefix, now=None, seed_only=False, archive_today
         try:datetime.date.fromisoformat(p.stem)
         except ValueError:continue
         if valid_pdf(p):
-            dates.append(p.stem);atomic_copy(p,output/(prefix+p.name))
+            dates.append(p.stem)
+            if cutoff is None or p.stem>=cutoff:atomic_copy(p,output/(prefix+p.name))
     if not seed_only and not valid_pdf(latest) and dates:
         atomic_copy(store/(dates[0]+'.pdf'),latest)
         print('::warning::PDF generation failed or unavailable; keeping last valid archived report from '+dates[0])
