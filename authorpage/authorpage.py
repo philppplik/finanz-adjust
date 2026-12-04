@@ -151,7 +151,7 @@ def body_html(S, url, img_rel):
     facts += f'<dt>{E(L["role_h"])}</dt><dd>{E(L["role"])}, {E(name)}</dd>'
     proj = '<ul>' + ''.join(f'<li><a href="{u}">{E(n)}</a>: {E(d)}</li>' for n, u, d in L['projects']) + '</ul>'
     also = '<ul class="ap-links">' + ''.join(f'<li><a href="{u}">{E(n)}</a></li>' for n, u in others) + '</ul>'
-    return (f'{S["open"]}{css}{crumbs}<p class="ap-kicker">{E(L["kicker"].format(site=name))}</p><h1>Philipp Paulik</h1>'
+    return (f'{S["open"]}{css}{crumbs}<h1>Philipp Paulik</h1>'
             f'<div class="ap-grid">{img}<div><p>{E(L["bio1"])}</p><p>{E(S["p2"])}</p>'
             f'<p><a rel="me" href="{PORTFOLIO}">philipp-paulik.de</a></p></div></div>'
             f'<h2>{E(L["h_facts"])}</h2><dl>{facts}</dl><h2>{E(L["h_proj"])}</h2>{proj}'

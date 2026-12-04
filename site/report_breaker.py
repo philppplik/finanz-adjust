@@ -45,7 +45,7 @@ def box():
     name, w, h = PREVIEW
     return ('<aside class="report-breaker" aria-label="Kostenloser Tagesbericht">'
        '<div class="rb-text">'
-       '<span class="rb-label">finanz adjust · Tagesbericht</span>'
+       ''
        '<strong class="rb-title">Mehr Überblick. Auch offline.</strong>'
        '<p class="rb-copy">Marktüberblick zum Mitnehmen: Kurse, Devisen und Schlagzeilen im PDF.</p>'
        '<a class="rb-button" href="'+PDF+'">Tagesbericht gratis herunterladen <span aria-hidden="true">↓</span></a>'

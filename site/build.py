@@ -1,5 +1,6 @@
 import json,os,re,shutil,subprocess,glob
 import newsletter_fa
+from fa_presentation import clean_output
 import fa_home as FH
 import fa_snapshot as FS
 import quote_time as QT
@@ -439,6 +440,7 @@ subprocess.check_call([sys.executable,'../tools/monetization.py',OUT])
 # Static in-article daily-report CTA, after all article renderers and consent passes.
 from report_breaker import main as add_report_breakers
 add_report_breakers(OUT)
+clean_output(OUT)
 # Fail before creating the Pages artifact if a core public journey is broken.
 from fa_release_smoke import verify as verify_release
 verify_release(__import__('pathlib').Path(OUT))

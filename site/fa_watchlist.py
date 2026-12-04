@@ -37,7 +37,7 @@ def build_watchlist(page, urls, stocks):
     encoded = json.dumps(catalog, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     body = ('<link rel="stylesheet" href="/stocks.css">'+SCRIPT+
             '<main class="stock-wrap fa-watch-page">'
-            '<div class="fa-watch-hero"><span class="fa-watch-eyebrow">'+MARK+' FA WERKZEUGE</span>'
+            '<div class="fa-watch-hero">'
             '<h1>Meine Watchlist</h1><p>Die Aktien, die dich interessieren, an einem Ort. Öffne eine Aktie für den zuletzt '
             'verfügbaren Kurs, den Datenstand und passende Artikel.</p>'
             '<span class="fa-watch-badge">Ohne Konto · Nur in diesem Browser</span></div>'

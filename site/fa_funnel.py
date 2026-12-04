@@ -18,11 +18,11 @@ CARD_TEXT = (
 
 
 def landing(pdf=PDF, prefix=''):
-    cards = ''.join(f'<article class="fk-card"><small>{num}</small><h3>{headline}</h3><p>{copy}</p></article>'
-                    for num, headline, copy in CARD_TEXT)
+    cards = ''.join(f'<article class="fk-card"><h3>{headline}</h3><p>{copy}</p></article>'
+                    for _, headline, copy in CARD_TEXT)
     return f'''<div class="fack">
   <section class="fk-hero" aria-labelledby="fk-title">
-    <div><p class="fk-tag"><span class="fk-dot" aria-hidden="true"></span> FA Arbeitsblatt 01 · ETF-Kosten</p>
+    <div>
       <h1 id="fk-title">Zwei ETFs. <span>Ein fairer Kostencheck.</span></h1>
       <p class="fk-lede">Vergleiche, was du für den Fonds, deinen Broker und die Ausführung zahlst. Mit einem Rechenbeispiel, klaren Quellen und Platz für zwei Angebote.</p>
       <div class="fk-actions"><a class="fk-button" href="{pdf}" download="FA-ETF-Kostencheck.pdf">Arbeitsblatt herunterladen <span aria-hidden="true">↓</span></a><a class="fk-link" href="#arbeitsblatt">Was ist drin?</a></div>
@@ -37,13 +37,12 @@ def landing(pdf=PDF, prefix=''):
     </figure>
   </section>
   <section class="fk-contents" id="arbeitsblatt" aria-labelledby="fk-contents">
-    <p class="fk-tag">Drei Aufgaben und Quellenhinweise</p>
     <h2 id="fk-contents">Aus Prozenten werden Euro.</h2>
     <div class="fk-grid">{cards}</div>
     <p style="margin-top:14px"><a class="fk-link" href="{escape(prefix + SCENARIO)}">Beispiel im ETF-Kostenrechner öffnen →</a></p>
   </section>
   <section class="fk-briefing" aria-labelledby="fk-briefing">
-    <div><p class="fk-tag">Optional · unabhängig vom Download</p><h2 id="fk-briefing">Lieber einmal pro Woche einordnen?</h2>
+    <div><h2 id="fk-briefing">Lieber einmal pro Woche einordnen?</h2>
       <p>Im kostenlosen FA-Wochenbriefing bekommst du wichtige Marktbewegungen und die FA-Lesetipps zusammengefasst. Das Arbeitsblatt bleibt auch ohne Anmeldung frei.</p></div>
     <a class="fk-link" href="{prefix}/newsletter/">Wochenbriefing ansehen →</a>
   </section>
