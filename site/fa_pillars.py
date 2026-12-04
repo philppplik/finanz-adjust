@@ -35,8 +35,7 @@ def a(href, label, cls=""):
 
 def cards(paths):
     return '<div class="fak-cards">' + "".join(
-        '<a class="fak-card" href="' + path + '"><span class="fak-num" aria-hidden="true">' + CARDS[path][0]
-        + '</span><span class="fak-kicker">' + escape(CARDS[path][1]) + '</span><strong>'
+        '<a class="fak-card" href="' + path + '"><strong>'
         + escape(CARDS[path][2]) + '</strong><span>' + escape(CARDS[path][3])
         + '</span><span class="fak-more">Zum Ratgeber <span aria-hidden="true">→</span></span></a>'
         for path in paths

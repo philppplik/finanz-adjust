@@ -68,3 +68,6 @@ html[data-theme=dark] .stock-wrap dt{color:var(--mut)}
 html[data-theme=dark] .stock-search button,
 html[data-theme=dark] .stock-tv button{background:#a2a2a2;color:#111}
 html[data-theme=dark] .stock-search input:focus-visible{border-color:var(--ac)}
+
+/* Keep the main dark-mode header flush with the page; light mode is unchanged. */
+html[data-theme=dark] body > header{border-bottom:0}
