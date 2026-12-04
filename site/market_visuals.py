@@ -98,7 +98,7 @@ def heatmap_page(stocks, stamp):
     body = ('<div class="w">%s<div class="hero" style="grid-template-columns:1fr"><div class="hl"><h1>Aktien-Heatmap</h1>'
             '<p>Tagesveränderung von %d Aktien auf einen Blick. %s. Kursdaten von Twelve Data und Yahoo Finance, ggf. verzögert, ohne Gewähr.</p></div></div>'
             '<div class="pn">%s%s<p class="mv-note">Farbe zeigt die Tagesveränderung, die Sättigung steigt bis ±4 %%. Die Kacheln sind nach Veränderung sortiert, '
-            'nicht nach Börsenwert. Keine Anlageberatung. <a href="/risikohinweis/">Risiken verstehen</a></p></div></div>') % (LINK, len(stocks), e(QT.summary(stocks)), breadth(stocks), heat_tiles(stocks))
+            'nicht nach Börsenwert.</p></div></div>') % (LINK, len(stocks), e(QT.summary(stocks)), breadth(stocks), heat_tiles(stocks))
     return body
 
 

@@ -5,6 +5,26 @@ from urllib.parse import quote
 
 CSS = '<link rel="stylesheet" href="/fa-home.css">'
 
+# Decorative vector aurora: no shader runtime, raster or external request.
+AURORA = '''<svg class="fah-aurora" viewBox="0 0 760 500" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<defs>
+  <linearGradient id="fa-aurora-ink" x1="0%" y1="31%" x2="100%" y2="62%">
+    <stop stop-color="#65dcff"/><stop offset=".27" stop-color="#03b7f4"/>
+    <stop offset=".51" stop-color="#1166ff"/><stop offset=".72" stop-color="#087dfa"/><stop offset="1" stop-color="#18d5fb"/>
+  </linearGradient>
+  <radialGradient id="fa-aurora-foam">
+    <stop stop-color="#a1f2ff" stop-opacity=".85"/><stop offset="1" stop-color="#02c4ff" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="fa-aurora-soft" x="-14%" y="-20%" width="128%" height="140%" color-interpolation-filters="sRGB">
+    <feGaussianBlur stdDeviation="17"/>
+  </filter>
+</defs>
+<g filter="url(#fa-aurora-soft)">
+  <path fill="url(#fa-aurora-ink)" d="M66 188C72 117 123 61 199 73C227 79 250 105 273 103C298 101 332 37 404 43C471 48 484 94 517 93C551 91 580 52 635 56C694 60 714 112 716 167C719 215 678 239 687 284C696 339 697 381 650 415C592 457 538 431 504 432C476 433 442 470 389 467C339 465 319 435 284 430C245 425 213 456 160 440C102 424 92 390 88 346C84 300 48 284 48 239C48 217 59 203 66 188Z"/>
+  <ellipse cx="149" cy="301" rx="155" ry="155" fill="url(#fa-aurora-foam)"/>
+  <ellipse cx="650" cy="135" rx="123" ry="110" fill="url(#fa-aurora-foam)"/>
+</g></svg>'''
+
 def _a(url, label, cls=''):
     return '<a href="%s"%s>%s</a>' % (e(url, quote=True), (' class="%s"' % cls) if cls else '', e(label))
 
@@ -43,14 +63,13 @@ def render(articles, adate, indexes, label, number, pct, href, *, campaign=False
     campaign_markup = '''<div><h2>ETF-Kosten selbst prüfen.</h2><p>Ein Arbeitsblatt für klare Fragen zu Produktkosten, Sparplangebühr und Spread.</p><a class="fah-button fah-secondary" href="/etf-kostencheck/">Kostencheck öffnen</a></div>''' if campaign else '''<div><h2>Der Marktüberblick als PDF.</h2><p>Indizes, Aktien, Devisen und Schlagzeilen für später. Ohne Anmeldung.</p><a class="fah-button fah-secondary" href="/berichte/">Berichte ansehen</a></div>'''
     return CSS + '''<div class="fah">
 <section class="fah-hero" aria-labelledby="fah-title"><div class="fah-lead">
-<h1 id="fah-title">Versteh, was die<br class="fah-break"> Märkte bewegt.</h1>
-<p>Was ist an der Börse passiert? Was bedeuten Sparrate, Kosten und Rendite für dein Rechenbeispiel? Bei FA findest du beides: Markt-Einordnungen mit Quellen und Finanzrechner ohne Anmeldung.</p>
+<h1 id="fah-title">Versteh, was die Märkte bewegt.</h1>
+<p>Marktbewegungen mit Quellen einordnen. Sparrate, ETF-Kosten und Rendite mit eigenen Zahlen durchrechnen. Ohne Anmeldung.</p>
 <div class="fah-actions">'''+hero_cta+'''<a href="/rechner/" class="fah-button fah-secondary">Finanzrechner öffnen <span class="fah-arrow-icon" aria-hidden="true"></span></a></div>
-<aside class="fah-terminal" aria-label="Letzte verfügbare Indexstände">
-<div class="fah-terminal-top"><span class="fah-badge">Kein Echtzeitfeed</span></div>
+</div><div class="fah-market-stage">'''+AURORA+'''<aside class="fah-terminal" aria-label="Letzte verfügbare Indexstände">
 <h2>Die wichtigsten Indizes</h2>'''+quotes+'''
 <div class="fah-terminal-end"><span>Kurszeit je Index · Werte in Punkten</span><a href="/maerkte/">Alle Märkte <span class="fah-arrow-icon" aria-hidden="true"></span></a></div>
-</aside></section>
+</aside></div></section>
 <section class="fah-section" id="marktbriefing" aria-labelledby="fah-news">
 <div class="fah-section-title"><div><h2 id="fah-news">Das Marktbriefing.</h2></div><a class="fah-link" href="/artikel/">Alle Einordnungen <span class="fah-arrow-icon" aria-hidden="true"></span></a></div>
 <p class="fah-muted">Die jüngste verfügbare Ausgabe der FA Redaktion und frühere Briefings. Ursachen sind nicht immer eindeutig; die Artikel verlinken die Quellen.</p>'''+articles_markup+'''</section>

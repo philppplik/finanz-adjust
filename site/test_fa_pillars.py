@@ -74,7 +74,7 @@ class PillarTests(unittest.TestCase):
                     self.assertTrue(set(pillars.CARDS).issubset(doc.hrefs))
                 else:
                     self.assertIn('/redaktion/', doc.hrefs)
-                    self.assertIn('/transparenz/', doc.hrefs)
+                    self.assertNotIn('/transparenz/', doc.hrefs)
                     self.assertTrue(any(ref.startswith('https://') for ref in doc.hrefs))
 
     def test_reciprocal_patch_idempotent(self):

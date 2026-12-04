@@ -17,6 +17,15 @@ class FrontDoorTests(unittest.TestCase):
         self.assertNotIn('invalid',out)
         for link in ['#marktbriefing','/rechner/sparplan/','/etf-kostencheck/','/berichte/','/newsletter/','/watchlist/']:
             self.assertIn(f'href="{link}"',out)
+    def test_hero_keeps_copy_and_indices_in_separate_grid_cells(self):
+        out = render([], lambda a: None, [], str, str, str, str)
+        self.assertRegex(out, r'</a></div>\s*</div><div class="fah-market-stage">')
+        self.assertIn('class="fah-aurora" viewBox=', out)
+        self.assertIn('aria-hidden="true" focusable="false"', out)
+        self.assertIn('</g></svg><aside class="fah-terminal"', out)
+        self.assertIn('Versteh, was die Märkte bewegt.</h1>', out)
+        self.assertNotIn('Kein Echtzeitfeed', out)
+
     def test_news_page_navigation_and_single_archive(self):
         self.assertEqual(news_path(1),'/nachrichten/')
         self.assertEqual(news_path(2),'/nachrichten/seite-2/')
