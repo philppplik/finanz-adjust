@@ -80,14 +80,14 @@ def build_crypto_pages(page, urls, articles, out, base, og_png=None, now=None):
                 % (c['slug'], e(c['logo'], quote=True), e(c['name'], quote=True), e(c['name']), e(c['unit']), e(c['sym']), price))
 
     body = (assets + '<main class="stock-wrap"><div class="stock-hero"><p class="stock-kicker">FA MARKTDATEN</p>'
-            '<h1>Kryptowerte einordnen.</h1><p>Die auf finanz adjust gelisteten Kryptowerte mit Kurs, Verlauf und redaktioneller Einordnung. Keine Anlageberatung.</p></div>'
+            '<h1>Kryptowerte einordnen.</h1><p>Die auf finanz adjust gelisteten Kryptowerte mit Kurs, Verlauf und redaktioneller Einordnung.</p></div>'
             '<section aria-labelledby="crypto-title"><div class="stock-heading"><h2 id="crypto-title">Gelistete Kryptowerte</h2><span>%d Werte</span></div>'
             '<div class="stock-grid crypto-grid">%s</div></section>'
             '<aside class="stock-info"><h2>Was du hier findest</h2><p>Jeder gelistete Kryptowert hat eine eigene Seite mit Kursdaten, Verlauf und Einordnung der FA Redaktion. Kursdaten kommen nach Verfügbarkeit vom genannten Anbieter; ein interaktiver Chart kann optional per Klick von TradingView geladen werden.</p>'
             '<p>Keine Kaufempfehlungen, keine Kursziele. <a href="/risikohinweis/">Zum Risikohinweis</a></p></aside></main>'
             % (len(coins), ''.join(card(c) for c in coins)))
     urls.append(page('/krypto/', 'Bitcoin und Ethereum: Kurse und Einordnung | finanz adjust',
-                     'Die gelisteten Kryptowerte mit aktuellem Kurs, Verlauf und sachlicher Einordnung der FA Redaktion. Keine Anlageberatung.',
+                     'Die gelisteten Kryptowerte mit aktuellem Kurs, Verlauf und sachlicher Einordnung der FA Redaktion.',
                      body, act='/maerkte/', crumbs=[('/maerkte/', 'Märkte'), ('/krypto/', 'Kryptowerte')]))
     if og_png: og_png(out + '/og/krypto.png', 'Bitcoin · Ethereum: Kurse und Einordnung', 'Kryptowerte', 'Kurs, Verlauf und Einordnung · finanz-adjust.de')
 
@@ -120,7 +120,7 @@ def build_crypto_pages(page, urls, articles, out, base, og_png=None, now=None):
                    ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(k), e(v)) for k, v in facts),
                    e(c['logo_source'], quote=True), news, ein, quel))
         urls.append(page(path, '%s (%s): Kurs, Verlauf und Einordnung | finanz adjust' % (c['name'], c['unit']),
-                         '%s aktuell: Kurs in USD, 3-Monats-Verlauf und sachliche Einordnung der FA Redaktion. Keine Anlageberatung.' % c['name'],
+                         '%s aktuell: Kurs in USD, 3-Monats-Verlauf und sachliche Einordnung der FA Redaktion.' % c['name'],
                          body, act='/maerkte/', crumbs=[('/maerkte/', 'Märkte'), ('/krypto/', 'Kryptowerte'), (path, c['name'])],
                          og='/og/krypto-%s.png' % c['slug'] if og_png else None))
         if og_png: og_png(out + '/og/krypto-%s.png' % c['slug'], '%s (%s): Kurs und Einordnung' % (c['name'], c['unit']), 'Kryptowerte', 'Kurs, Verlauf und Einordnung · finanz-adjust.de')

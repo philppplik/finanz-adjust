@@ -43,11 +43,10 @@ def render(articles, adate, indexes, label, number, pct, href, *, campaign=False
     campaign_markup = '''<div><h2>ETF-Kosten selbst prüfen.</h2><p>Ein Arbeitsblatt für klare Fragen zu Produktkosten, Sparplangebühr und Spread.</p><a class="fah-button fah-secondary" href="/etf-kostencheck/">Kostencheck öffnen</a></div>''' if campaign else '''<div><h2>Der Marktüberblick als PDF.</h2><p>Indizes, Aktien, Devisen und Schlagzeilen für später. Ohne Anmeldung.</p><a class="fah-button fah-secondary" href="/berichte/">Berichte ansehen</a></div>'''
     return CSS + '''<div class="fah">
 <section class="fah-hero" aria-labelledby="fah-title"><div class="fah-lead">
-<h1 id="fah-title">Versteh, was die<br class="fah-break"> Märkte bewegt.</h1>
-<p>Was ist an der Börse passiert? Was bedeuten Sparrate, Kosten und Rendite für dein Rechenbeispiel? Bei FA findest du beides: Markt-Einordnungen mit Quellen und Finanzrechner ohne Anmeldung.</p>
+<h1 id="fah-title">Versteh, was die Märkte bewegt.</h1>
+<p>Marktbewegungen mit Quellen einordnen. Sparrate, ETF-Kosten und Rendite mit eigenen Zahlen durchrechnen. Ohne Anmeldung.</p>
 <div class="fah-actions">'''+hero_cta+'''<a href="/rechner/" class="fah-button fah-secondary">Finanzrechner öffnen <span class="fah-arrow-icon" aria-hidden="true"></span></a></div>
-<aside class="fah-terminal" aria-label="Letzte verfügbare Indexstände">
-<div class="fah-terminal-top"><span class="fah-badge">Kein Echtzeitfeed</span></div>
+</div><aside class="fah-terminal" aria-label="Letzte verfügbare Indexstände">
 <h2>Die wichtigsten Indizes</h2>'''+quotes+'''
 <div class="fah-terminal-end"><span>Kurszeit je Index · Werte in Punkten</span><a href="/maerkte/">Alle Märkte <span class="fah-arrow-icon" aria-hidden="true"></span></a></div>
 </aside></section>

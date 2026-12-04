@@ -218,8 +218,7 @@ def movers_html(rows, now=None, *, stocks=None):
 
 def heatmap_html(rows, now=None, *, stocks=None):
     return ('<div class="w"><div class="hero" style="grid-template-columns:1fr"><div class="hl">'
-            '<h1>Aktien-Heatmap</h1><p>Tagesveränderungen je vergleichbarem Handelsplatz. '
-            'Keine Echtzeitdaten.</p></div></div>' + _render(rows, now, stocks, heatmap=True) + '</div>')
+            '<h1>Aktien-Heatmap</h1><p>Tagesveränderungen je vergleichbarem Handelsplatz.</p></div></div>' + _render(rows, now, stocks, heatmap=True) + '</div>')
 
 
 def browser_freshness_script():

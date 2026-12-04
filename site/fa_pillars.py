@@ -62,7 +62,7 @@ def src(href):
 def sources(hrefs):
     return ('<section class="fak-sources" aria-labelledby="fak-quellen"><h2 id="fak-quellen">Quellen und Redaktion</h2><ul>'
             + "".join('<li>' + src(h) + '</li>' for h in hrefs)
-            + '</ul><p><a href="/redaktion/">FA Redaktion</a> · <a href="/transparenz/">Mit KI-Unterstützung erstellt</a>'
+            + '</ul><p><a href="/redaktion/">FA Redaktion</a>'
               ' · <a href="/korrekturen/">Fehler melden</a></p></section>')
 
 def faq(items):
@@ -117,8 +117,7 @@ def intro_hub():
               '<div class="fak-actions">' + a("/lernpfade/", "Lernpfade öffnen", "fak-secondary") +
               a("/glossar/", "Begriff nachschlagen", "fak-secondary") + '</div></section></main>')
 
-BASIS = ('<a href="/redaktion/">FA Redaktion</a> · <a href="/transparenz/">Mit KI-Unterstützung erstellt</a> · '
-         'Beispiele, keine Anlageberatung')
+BASIS = '<a href="/redaktion/">FA Redaktion</a>'
 
 def etf():
     topics = (("beispiel", "100 € im Monat"), ("pruefen", "Was du vorab prüfst"),

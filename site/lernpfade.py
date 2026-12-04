@@ -120,7 +120,7 @@ def build_lernpfade(page, urls, OUT, BASE):
         prog = '<div class="lp-js" hidden><progress class="lp-prog" value="0" max="%d" aria-label="Fortschritt im Pfad %s"></progress> <span class="lp-prog-t" aria-live="polite"></span> <button type="button" class="lp-reset" hidden>Zurücksetzen</button><p class="lp-hint">Dein Fortschritt bleibt nur auf diesem Gerät gespeichert (localStorage), nicht auf einem Server.</p></div>' % (len(p['steps']), esc(p['name']))
         body = (css + '<main class="lp-wrap"><section class="lp-path" data-id="%s"><p class="lp-kicker">FA WISSEN / LERNPFAD</p><h1>%s</h1><div class="lp-pmeta">%s<span>%s</span></div><p class="lp-q">%s</p><p class="lp-lead">%s</p><dl class="lp-facts">%s</dl>%s'
                 '<h2 id="schritte">Schritte</h2>%s<ol class="lp-steps">%s</ol>%s%s%s'
-                '<p class="lp-disc">Allgemeine Information, keine Anlageberatung. <a href="/risikohinweis/">Risikohinweis</a></p><p class="lp-top"><a href="/lernpfade/">Alle Lernpfade</a></p></section></main><script>%s</script>') % (
+                '<p class="lp-top"><a href="/lernpfade/">Alle Lernpfade</a></p></section></main><script>%s</script>') % (
             esc(p['id']), esc(p['name']), badge(p), esc(meta(p)), esc(p['frage']), esc(p['intro']), facts, toc, prog, ''.join(lis),
             ('<h2 id="begriffe">Begriffe auf diesem Weg</h2><p class="lp-terms">%s</p>' % chips) if chips else '', ch, nxt_h, PROGRESS_JS)
         lr = {'@type': 'LearningResource', '@id': BASE + url + '#path', 'url': BASE + url, 'name': p['name'], 'description': p.get('lernziel') or p['frage'], 'inLanguage': 'de-DE',
@@ -142,7 +142,7 @@ def build_lernpfade(page, urls, OUT, BASE):
         filt = '<div class="lp-filter" role="group" aria-label="Pfade nach Level filtern" hidden><button type="button" data-v="" aria-pressed="true">Alle</button>%s<p id="lp-count" class="lp-count" role="status" aria-live="polite"></p></div>' % ''.join('<button type="button" data-v="%s" aria-pressed="false">%s</button>' % (esc(l), esc(l)) for l in levels)
     intro = 'Lernpfade führen dich Schritt für Schritt durch Artikel, Glossar und Rechner von finanz adjust: in sinnvoller Reihenfolge, mit Abschluss-Check und Fortschritt auf deinem Gerät.'
     body = (css + '<main class="lp-wrap"><p class="lp-kicker">FA WISSEN / LERNPFADE</p><h1>Finanzwissen in %d Lernpfaden</h1><p class="lp-lead">%s</p>%s<div class="lp-cards">%s</div>'
-            '<p class="lp-disc">Allgemeine Information, keine Anlageberatung. <a href="/risikohinweis/">Risikohinweis</a> · Nachschlagen im <a href="/glossar/">Glossar</a>. Dein Fortschritt wird nur lokal in deinem Browser gespeichert.</p></main><script>%s</script>') % (len(paths), intro, filt, cards, PROGRESS_JS)
+            '<p class="lp-disc">Nachschlagen im <a href="/glossar/">Glossar</a>. Dein Fortschritt wird nur lokal in deinem Browser gespeichert.</p></main><script>%s</script>') % (len(paths), intro, filt, cards, PROGRESS_JS)
     ld = [{'@type': 'CollectionPage', '@id': BASE + '/lernpfade/#page', 'url': BASE + '/lernpfade/', 'name': 'Lernpfade', 'inLanguage': 'de-DE', 'description': intro,
            'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': p['name'], 'url': '%s/lernpfade/%s/' % (BASE, p['slug'])} for i, p in enumerate(paths)]}}]
     urls.append(page('/lernpfade/', 'Lernpfade: Finanzwissen Schritt für Schritt | finanz adjust', intro, body, ld=ld, act='/lernpfade/', crumbs=[('/lernpfade/', 'Lernpfade')]))

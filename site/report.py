@@ -117,7 +117,7 @@ def build(Q, ARTS, fx, N, NOW, num, sg, cls, esc, srcs_plain, LOGO, adate):
 <div class="wrap"><div class="kpis">%s</div>
 <h2>Indizes <small>%s</small></h2>%s
 <h2>Devisen <small>EZB-Referenzkurse</small></h2><div class="fx">%s</div>
-<div class="note"><b>Hinweis:</b> Dieser Bericht dient ausschließlich der Information und ist keine Anlageberatung, Anlageempfehlung oder Kauf- bzw. Verkaufsempfehlung.</div></div></div>''' % (
+</div></div>''' % (
         esc(day), kp, esc(QT.summary(idx)), tbl(idx, 'Index'), fxs)
 
     def ranking_table(values, empty):
