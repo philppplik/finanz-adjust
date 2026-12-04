@@ -75,7 +75,12 @@ html[data-theme=dark] body > header{border-bottom:0}
 /* Quiet page surfaces. Keep input borders, focus indicators, chart lines and table separators. */
 body > footer{padding-top:32px}
 footer .ft{padding-bottom:18px;margin-bottom:14px}
+footer .fa-footer-base{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 footer .fa-footer-copy{margin:0;color:var(--mut);font-size:12px}
+footer .fa-theme-switch{display:inline-flex;width:auto;height:auto;min-height:44px;
+ align-items:center;gap:8px;padding:8px 12px;font:inherit;white-space:nowrap}
+footer .fa-theme-switch .tt-ic{font-size:16px}
+footer .fa-theme-switch .tt-txt{display:inline}
 #inhalt :is(.pn,.ic,.kpi,.gc,.note,.stock-card,.stock-info,.stock-panel,.stock-quote,
  .stock-title,.fa-watch-hero,.fa-watch-panel,.mv-card,.mv-breadth,
  .about-stat,.about-tool,.about-note,.about-data article,.about-contact-note,
