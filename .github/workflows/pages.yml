@@ -49,6 +49,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/out
+      - name: Deploy delta to Wasmer volume
+        continue-on-error: true
+        # Parallel to GitHub Pages until DNS points to Wasmer; only changed files are uploaded.
+        env:
+          WASMER_S3_ACCESS_KEY: ${{ secrets.WASMER_S3_ACCESS_KEY }}
+          WASMER_S3_SECRET: ${{ secrets.WASMER_S3_SECRET }}
+          WASMER_S3_ENDPOINT: ${{ secrets.WASMER_S3_ENDPOINT }}
+          WASMER_S3_BUCKET: ${{ secrets.WASMER_S3_BUCKET }}
+        run: |
+          if [ -z "$WASMER_S3_ACCESS_KEY" ]; then echo "Wasmer secrets not set, skipped"; exit 0; fi
+          curl -fsSL https://downloads.rclone.org/rclone-current-linux-amd64.zip -o /tmp/rc.zip
+          unzip -oq /tmp/rc.zip -d /tmp && sudo install /tmp/rclone-*-linux-amd64/rclone /usr/local/bin/rclone
+          python3 tools/wasmer_sync.py site/out
   deploy:
     needs: build
     runs-on: ubuntu-latest
