@@ -19,7 +19,10 @@ class FrontDoorTests(unittest.TestCase):
             self.assertIn(f'href="{link}"',out)
     def test_hero_keeps_copy_and_indices_in_separate_grid_cells(self):
         out = render([], lambda a: None, [], str, str, str, str)
-        self.assertRegex(out, r'</a></div>\s*</div><aside class="fah-terminal"')
+        self.assertRegex(out, r'</a></div>\s*</div><div class="fah-market-stage">')
+        self.assertIn('class="fah-aurora" viewBox=', out)
+        self.assertIn('aria-hidden="true" focusable="false"', out)
+        self.assertIn('</g></svg><aside class="fah-terminal"', out)
         self.assertIn('Versteh, was die Märkte bewegt.</h1>', out)
         self.assertNotIn('Kein Echtzeitfeed', out)
 
