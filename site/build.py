@@ -22,7 +22,7 @@ if os.path.isdir('../images'):
     from img_opt import copy_images_optimized
     copy_images_optimized('../images',OUT+'/images')
 from zoneinfo import ZoneInfo
-BASE='https://finanz-adjust.de'; NOW=datetime.datetime.now(ZoneInfo('Europe/Berlin'))
+BASE='https://www.finanz-adjust.de'; NOW=datetime.datetime.now(ZoneInfo('Europe/Berlin'))
 Q=json.load(open('../data/quotes.json')); N=permitted_news(json.load(open('../data/fin_archive.json')))
 import sys
 sys.path.insert(0,str(__import__('pathlib').Path(__file__).resolve().parent.parent/'tools'))

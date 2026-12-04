@@ -105,7 +105,7 @@ def build(Q, ARTS, fx, N, NOW, num, sg, cls, esc, srcs_plain, LOGO, adate):
         d = re.sub(r'\s+', ' ', html.unescape(d)).strip()
         if len(d) > 230:
             d = d[:227].rsplit(' ', 1)[0] + '…'
-        arts += '<div class="art"><div class="m">%s · %s</div><div class="t">%s</div><div class="d">%s</div><div class="u"><a href="https://finanz-adjust.de/artikel/%s/">finanz-adjust.de/artikel/%s/</a></div></div>' % (
+        arts += '<div class="art"><div class="m">%s · %s</div><div class="t">%s</div><div class="d">%s</div><div class="u"><a href="https://www.finanz-adjust.de/artikel/%s/">finanz-adjust.de/artikel/%s/</a></div></div>' % (
             esc(a.get('section', 'Artikel')), adate(a).strftime('%d.%m.%Y'), esc(a['title']), esc(d), esc(a['slug']), esc(a['slug']))
     if not arts:
         arts = '<p class="mut">Die ersten Artikel der FA Redaktion erscheinen in Kürze.</p>'
@@ -133,7 +133,7 @@ def build(Q, ARTS, fx, N, NOW, num, sg, cls, esc, srcs_plain, LOGO, adate):
     methodology = ('Verglichen werden nur Kurse desselben Handelsplatzes, Anbieters und derselben Währung '
                    'am lokalen Börsendatum. Maximal 90 Minuten Abstand zur jüngsten verfügbaren Kurszeit '
                    'am jeweiligen Handelsplatz. Keine Echtzeitdaten.')
-    market_link = '<a href="https://finanz-adjust.de/maerkte/">Marktübersicht auf finanz-adjust.de</a>'
+    market_link = '<a href="https://www.finanz-adjust.de/maerkte/">Marktübersicht auf finanz-adjust.de</a>'
     pages = []
     for cohort in cohorts:
         ranked = sorted(cohort.rows, key=lambda q: (-q['pct'], q['sym']))
@@ -165,13 +165,13 @@ def build(Q, ARTS, fx, N, NOW, num, sg, cls, esc, srcs_plain, LOGO, adate):
                      tbl(other, 'Wert'))
     page2 = ''.join(pages)
 
-    page3 = '<div class="pg"><h2>Die letzten 6 Artikel der FA Redaktion</h2>%s<p class="foot">Alle Artikel mit Quellenangaben auf <a href="https://finanz-adjust.de/artikel/">finanz-adjust.de/artikel/</a></p></div>' % arts
+    page3 = '<div class="pg"><h2>Die letzten 6 Artikel der FA Redaktion</h2>%s<p class="foot">Alle Artikel mit Quellenangaben auf <a href="https://www.finanz-adjust.de/artikel/">finanz-adjust.de/artikel/</a></p></div>' % arts
 
     page4 = '<div class="pg"><h2>Aktuelle Schlagzeilen <small>nur Überschriften, Rechte bei den Quellen</small></h2>%s<ul class="nw">%s</ul><p class="foot">Quellenzeichen (Favicons) dienen nur der Kennzeichnung der verlinkten Quelle; Rechte liegen bei den jeweiligen Anbietern.</p></div>' % (V.source_strip(N), news or '<li class="mut">Aktuell keine Schlagzeilen.</li>')
 
     last = '''<div class="pg last"><h2>Impressum &amp; Redaktionsschluss</h2>
 <div class="imp"><div><h3>Herausgeber und Anbieter (§ 5 DDG)</h3><p>Philipp Paulik<br>Mozartstraße 1<br>53819 Neunkirchen-Seelscheid<br>Nordrhein-Westfalen</p>
-<h3>Kontakt</h3><p><a href="mailto:philipp.l.paulik@gmail.com">philipp.l.paulik@gmail.com</a><br><a href="https://finanz-adjust.de/impressum/">finanz-adjust.de/impressum/</a></p></div>
+<h3>Kontakt</h3><p><a href="mailto:philipp.l.paulik@gmail.com">philipp.l.paulik@gmail.com</a><br><a href="https://www.finanz-adjust.de/impressum/">finanz-adjust.de/impressum/</a></p></div>
 <div><h3>Inhaltlich verantwortlich (§ 18 Abs. 2 MStV)</h3><p>Philipp Paulik<br>Mozartstraße 1<br>53819 Neunkirchen-Seelscheid</p>
 <h3>Redaktion</h3><p>Die Inhalte erscheinen unter der Redaktionsbezeichnung „FA Redaktion“.</p></div></div>
 <h3>Redaktionsschluss und Ausgabenstand</h3><p>Ausgabe Nr. %s · Stand der automatischen Zusammenstellung: %s. Die angegebene Uhrzeit ist keine Kurszeit und keine Zusage, dass alle bis dahin erschienenen Meldungen enthalten sind. Soweit vorhanden, steht die Kurszeit am jeweiligen Wert.</p>
@@ -179,7 +179,7 @@ def build(Q, ARTS, fx, N, NOW, num, sg, cls, esc, srcs_plain, LOGO, adate):
 <h3>Risikohinweis</h3><p>Alle Inhalte dienen ausschließlich der Information und sind keine Anlageberatung, Anlageempfehlung oder Kauf- bzw. Verkaufsempfehlung. Der Handel mit Finanzinstrumenten ist mit Verlustrisiken bis zum Totalverlust verbunden. Vergangene Wertentwicklung ist kein verlässlicher Indikator für künftige Ergebnisse.</p>
 <h3>Datenquellen</h3><p>Kursdaten: %s (ggf. verzögert, ohne Gewähr). Wechselkurse: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.de.html">Europäische Zentralbank</a> (Referenzkurse). Schlagzeilen: FinanzNachrichten, Destatis, EZB und über GDELT gefundene Originalquellen (Kennzeichnung und Link bei jeder Meldung).</p>
 <h3>Haftung</h3><p>Fremde Inhalte stammen von den genannten Quellen. Für Inhalte verlinkter Seiten ist der jeweilige Anbieter verantwortlich.</p>
-<h3>Korrekturen und weitere Angaben</h3><p>Fehlerhinweise bitte an die Redaktion, mit Ausgabenummer und Seite. <a href="https://finanz-adjust.de/korrekturen/">Korrekturhinweise</a> · <a href="https://finanz-adjust.de/quellen/">Quellen und Methodik</a> · <a href="https://finanz-adjust.de/impressum/">Online-Impressum</a></p></div>''' % (
+<h3>Korrekturen und weitere Angaben</h3><p>Fehlerhinweise bitte an die Redaktion, mit Ausgabenummer und Seite. <a href="https://www.finanz-adjust.de/korrekturen/">Korrekturhinweise</a> · <a href="https://www.finanz-adjust.de/quellen/">Quellen und Methodik</a> · <a href="https://www.finanz-adjust.de/impressum/">Online-Impressum</a></p></div>''' % (
         esc(issue), esc(stamp), srcs_html)
 
     return '<!doctype html><html lang="de"><head><meta charset="utf-8"><title>finanz adjust Tagesbericht %s</title><style>%s</style></head><body>%s%s%s%s%s</body></html>' % (

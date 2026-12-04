@@ -8,7 +8,7 @@ E = lambda text: html.escape(str(text), quote=True)
 SITE = {'key': 'fa',
  'p': 'fa',
  'name': 'finanz adjust',
- 'base': 'https://finanz-adjust.de',
+ 'base': 'https://www.finanz-adjust.de',
  'urls': {'werben': '/werben/', 'werbung': '/werbung/', 'cookies': '/cookies/', 'datenschutz': '/datenschutz/', 'impressum': '/impressum/'},
  'files': {'werben': 'werben/index.html', 'werbung': 'werbung/index.html', 'cookies': 'cookies/index.html', 'datenschutz': 'datenschutz/index.html', 'impressum': 'impressum/index.html'},
  'body_start': '<div class="pg">',

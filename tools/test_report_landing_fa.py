@@ -44,7 +44,7 @@ class FaLandingTests(unittest.TestCase):
             self.assertNotIn('href="/assets/report-preview/pdf-1.jpg"', s)
 
     def test_share_block(self):
-        s = share.share_block('https://finanz-adjust.de/artikel/x/', 'T & "Q"', 'fa', True)
+        s = share.share_block('https://www.finanz-adjust.de/artikel/x/', 'T & "Q"', 'fa', True)
         self.assertIn('share-top', s); self.assertIn('wa.me', s); self.assertNotIn('<img', s)
         self.assertEqual(s.count('noopener noreferrer nofollow'), 6)
         self.assertEqual(s.count('class="sh-label"'), 8)

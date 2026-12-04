@@ -9,7 +9,7 @@ from pathlib import Path
 import unittest
 import xml.etree.ElementTree as ET
 
-BASE='https://finanz-adjust.de'
+BASE='https://www.finanz-adjust.de'
 
 class RssRightsTests(unittest.TestCase):
     @classmethod

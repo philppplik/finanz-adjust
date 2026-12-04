@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 import xml.etree.ElementTree as ET
 
-BASE = "https://finanz-adjust.de"
+BASE = "https://www.finanz-adjust.de"
 REQUIRED = {
     "/": ("main", "inhalt"),
     "/maerkte/": ("main", "inhalt"),

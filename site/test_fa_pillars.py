@@ -8,7 +8,7 @@ import unittest
 
 import fa_pillars as pillars
 
-BASE = "https://finanz-adjust.de"
+BASE = "https://www.finanz-adjust.de"
 
 class Sketch(HTMLParser):
     def __init__(self):

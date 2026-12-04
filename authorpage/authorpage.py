@@ -24,7 +24,7 @@ SAMEAS = [
 AUTHOR_PAGES = {
     'iw': ('Intelligenz Welt', 'https://intelligenz-welt.de/redakteur/philipp-paulik/'),
     'kfb': ('KI Fachblatt', 'https://kifachblatt.de/redakteur/philipp-paulik'),
-    'fa': ('finanz adjust', 'https://finanz-adjust.de/redakteur/philipp-paulik/'),
+    'fa': ('finanz adjust', 'https://www.finanz-adjust.de/redakteur/philipp-paulik/'),
     'hob': ('Daily Hob', 'https://hob.philipp-paulik.de/redakteur/'),
     'somnia': ('Somnia', 'https://somnia.philipp-paulik.de/entwickler/philipp-paulik/'),
 }
@@ -70,7 +70,7 @@ SITES = {
     desc='Philipp Paulik, Betreiber und Redakteur von Intelligenz Welt: KI-Pionier, Webdesigner, UI/UX-Designer, Software Engineer und Autor. Biografie, Projekte und Profile.',
     p2='Er betreibt Intelligenz Welt (siehe Impressum) und ist für die Inhalte verantwortlich. KI-News, Modell-Radar und Analysen erscheinen hier auf Deutsch; die News werden automatisch aus öffentlichen RSS-Feeds und APIs aggregiert.',
     articles=['artikel/*/index.html'], sitemaps=['sitemap.xml'], crumb_root='Intelligenz Welt'),
- 'fa': dict(L=DE, name='finanz adjust', base='https://finanz-adjust.de', page='redakteur/philipp-paulik/', layout='dir', template='impressum/index.html',
+ 'fa': dict(L=DE, name='finanz adjust', base='https://www.finanz-adjust.de', page='redakteur/philipp-paulik/', layout='dir', template='impressum/index.html',
     open='<div class="pg ap">', close='</div>', slash=True, start=r'<div class="pg">',
     desc='Philipp Paulik, Betreiber und Redakteur von finanz adjust: KI-Pionier, Webdesigner, UI/UX-Designer, Software Engineer und Autor. Biografie, Projekte und Profile.',
     p2='Er betreibt finanz adjust (siehe Impressum) und ist für die Inhalte verantwortlich. Kurse, Finanznachrichten und Tagesberichte dienen ausschließlich der Information und sind keine Anlageberatung.',

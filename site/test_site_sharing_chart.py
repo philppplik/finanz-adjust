@@ -12,9 +12,9 @@ from lernpfade import build_lernpfade
 class FeatureTests(unittest.TestCase):
     def test_passive_canonical_sharing(self):
         for path in ['/broker/','/broker/comdirect/','/aktien/','/aktien/ttwo/','/lernpfade/','/lernpfade/test/']:
-            h=add_page_sharing(path,'Title & test | finanz adjust','<main><h1>Title</h1><p>Intro</p></main>','https://finanz-adjust.de')
+            h=add_page_sharing(path,'Title & test | finanz adjust','<main><h1>Title</h1><p>Intro</p></main>','https://www.finanz-adjust.de')
             self.assertEqual(h.count('aria-label="Seite teilen"'),1)
-            self.assertIn('data-copy="https://finanz-adjust.de'+path+'"',h)
+            self.assertIn('data-copy="https://www.finanz-adjust.de'+path+'"',h)
             self.assertNotIn('<iframe',h);self.assertNotIn('src="https:',h)
             self.assertIn('rel="noopener noreferrer nofollow"',h)
         self.assertEqual(add_page_sharing('/artikel/x/','x','<h1>x</h1>','https://a'),'<h1>x</h1>')
@@ -30,7 +30,7 @@ class FeatureTests(unittest.TestCase):
     def test_broker_links_only_details(self):
         pages={}
         def page(path,title,desc,body,*a,**kw):pages[path]=body;return path
-        with tempfile.TemporaryDirectory() as d:build_broker(page,[],d,'https://finanz-adjust.de')
+        with tempfile.TemporaryDirectory() as d:build_broker(page,[],d,'https://www.finanz-adjust.de')
         from html.parser import HTMLParser
         class Links(HTMLParser):
             def __init__(self):super().__init__();self.hrefs=[]
@@ -59,7 +59,7 @@ class FeatureTests(unittest.TestCase):
         pages={}
         def page(path,title,desc,body,*a,**kw):pages[path]=body;return path
         with tempfile.TemporaryDirectory() as d, patch('stock_data.refresh',return_value={'ttwo':{'x':1}}),patch('stock_data.render_quote',return_value='<section id="kurs">Sourced valid quote</section>'):
-            build_stock_pages(page,[],[],d,'https://finanz-adjust.de')
+            build_stock_pages(page,[],[],d,'https://www.finanz-adjust.de')
         self.assertIn('Sourced valid quote',pages['/aktien/ttwo/'])
         self.assertIn('data-tv-widget="advanced-chart"',pages['/aktien/ttwo/'])
         self.assertIn('NASDAQ:TTWO',pages['/aktien/ttwo/'])

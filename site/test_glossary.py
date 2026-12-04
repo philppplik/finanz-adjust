@@ -15,7 +15,7 @@ class GlossaryTest(unittest.TestCase):
             self.assertEqual(normalize(a),normalize(b))
     def test_schema_matches_visible_faq_and_sources(self):
         for g in load_entries():
-            term,web,faq=schemas(g,'https://finanz-adjust.de')
+            term,web,faq=schemas(g,'https://www.finanz-adjust.de')
             self.assertEqual(term['description'],g['short'])
             self.assertEqual(web['author']['name'],'FA Redaktion')
             self.assertEqual(web['citation'],[s['url'] for s in g['sources']])
@@ -30,8 +30,8 @@ class GlossaryTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             pages={};urls=[]
             def page(path,title,desc,body,ld=None,**kwargs):
-                pages[path]=(body,ld);return 'https://finanz-adjust.de'+path
-            build_glossary(page,urls,[],d,'https://finanz-adjust.de')
+                pages[path]=(body,ld);return 'https://www.finanz-adjust.de'+path
+            build_glossary(page,urls,[],d,'https://www.finanz-adjust.de')
             self.assertEqual(len(pages),len(load_entries())+1)
             self.assertIn('DefinedTermSet',json.dumps(pages['/glossar/'][1]))
             self.assertIn('58 Begriffe',pages['/glossar/'][0])

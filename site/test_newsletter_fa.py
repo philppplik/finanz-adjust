@@ -24,8 +24,8 @@ class TestNewsletterBuild(unittest.TestCase):
                 path.parent.mkdir(parents=True)
                 path.write_text('<meta name="robots" content="index,follow,max-image-preview:large">' + body,
                                 encoding="utf-8")
-                return "https://finanz-adjust.de" + url
-            self.assertEqual(briefing.build(page, out), ["https://finanz-adjust.de/newsletter/"])
+                return "https://www.finanz-adjust.de" + url
+            self.assertEqual(briefing.build(page, out), ["https://www.finanz-adjust.de/newsletter/"])
             self.assertIn('content="index,follow,max-image-preview:large"',
                           (out / "newsletter/index.html").read_text())
             for slug in ("newsletter-bestaetigt", "abmelden"):

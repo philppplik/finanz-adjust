@@ -5,8 +5,8 @@ class CalculatorsTests(unittest.TestCase):
  def test_static_pages(self):
   with tempfile.TemporaryDirectory() as d:
    pages={};urls=[]
-   def page(path,title,desc,body,*a,**kw):pages[path]=body;return 'https://finanz-adjust.de'+path
-   build_calculators(page,urls,d,'https://finanz-adjust.de')
+   def page(path,title,desc,body,*a,**kw):pages[path]=body;return 'https://www.finanz-adjust.de'+path
+   build_calculators(page,urls,d,'https://www.finanz-adjust.de')
    self.assertEqual(len(pages),9);self.assertEqual(len(urls),9)
    for tool in TOOLS:
     html=pages['/rechner/'+tool['slug']+'/']

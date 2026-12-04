@@ -5,7 +5,7 @@ import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 
-BASE = "https://finanz-adjust.de"
+BASE = "https://www.finanz-adjust.de"
 MARKS = {
     "/": ("Versteh, was die", "fa-home.css", '/watchlist/', '/etf-kostencheck/'),
     "/wissen/": ("/wissen/etf-sparplan/", "/wissen/depotkosten/", "/wissen/maerkte-verstehen/"),

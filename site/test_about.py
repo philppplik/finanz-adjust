@@ -5,9 +5,9 @@ class AboutTest(unittest.TestCase):
     def test_render_and_source_counts(self):
         captured=[]
         def page(path,title,desc,body,ld,**kwargs):
-            captured.append((path,body,ld));return 'https://finanz-adjust.de'+path
+            captured.append((path,body,ld));return 'https://www.finanz-adjust.de'+path
         with tempfile.TemporaryDirectory() as d:
-            urls=[];build_about(page,urls,[{},{}],[{}, {}, {}],d,'https://finanz-adjust.de')
+            urls=[];build_about(page,urls,[{},{}],[{}, {}, {}],d,'https://www.finanz-adjust.de')
             path,body,ld=captured[0]
             self.assertEqual(path,'/ueber-uns/')
             self.assertIn('<strong>3</strong><h3>Glossarbegriffe',body)

@@ -17,7 +17,7 @@ class MasterPageTest(unittest.TestCase):
                        'finanzadjust', 'Ausgabe Nr. FA-20270101 · 01.01.2027',
                        '© 2027, finanzadjust Media Group', 'counter(page)', 'counter(pages)',
                        '01.01.2027, 00:08 Uhr (CET)', 'Inhaltlich verantwortlich',
-                       'https://finanz-adjust.de/impressum/'):
+                       'https://www.finanz-adjust.de/impressum/'):
             self.assertIn(marker, html)
         self.assertIn(b'<path', base64.b64decode(re.search(r'data:image/svg\+xml;base64,([^"]+)', html)[1]))
         self.assertEqual(html.count('class="pg last"'), 1)

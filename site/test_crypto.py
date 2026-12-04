@@ -29,7 +29,7 @@ class CryptoTest(unittest.TestCase):
         urls = []
         def page(path, title, desc, body, ld=None, act='', otype='website', crumbs=None, og=None):
             return (path, body)
-        crypto.build_crypto_pages(page, urls, [], 'out-test', 'https://finanz-adjust.de')
+        crypto.build_crypto_pages(page, urls, [], 'out-test', 'https://www.finanz-adjust.de')
         paths = [u[0] for u in urls]
         self.assertIn('/krypto/', paths)
         for c in self.coins:

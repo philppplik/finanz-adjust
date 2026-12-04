@@ -17,8 +17,8 @@ class ComparisonTests(unittest.TestCase):
  def test_pages(self):
   with tempfile.TemporaryDirectory() as d:
    pages={};urls=[]
-   def page(path,title,desc,body,*args,**kwargs):pages[path]=body;return 'https://finanz-adjust.de'+path
-   build_comparisons(page,urls,d,'https://finanz-adjust.de');self.assertEqual(len(urls),4)
+   def page(path,title,desc,body,*args,**kwargs):pages[path]=body;return 'https://www.finanz-adjust.de'+path
+   build_comparisons(page,urls,d,'https://www.finanz-adjust.de');self.assertEqual(len(urls),4)
    for path,body in pages.items():
     self.assertIn('EZB-Statistiken' if 'zinsmonitor' in path else 'CC BY 4.0',body)
     if 'zinsmonitor' not in path:self.assertIn('keine Affiliate',body)

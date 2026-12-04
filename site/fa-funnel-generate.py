@@ -23,7 +23,7 @@ W,H=A4; M=42.5; BW=W-2*M
 ISSUE = '01'
 REVISION = '04.12.2026'
 TOTAL_PAGES = 4
-IMPRINT = 'https://finanz-adjust.de/impressum/'
+IMPRINT = 'https://www.finanz-adjust.de/impressum/'
 stream=BytesIO()
 can=canvas.Canvas(stream,pagesize=A4,invariant=1,pageCompression=1)
 can.setTitle('FA ETF-Kostencheck: Arbeitsblatt')
@@ -148,7 +148,7 @@ write('Endwert = 10.000 € × [(1 + 0,05) × (1 − Kostensatz)]^10',M,315,14,'
 paragraph('Der Kostensatz ist 0,002 bei Variante A und 0,006 bei B. Wie im FA-ETF-Kostenrechner werden Rendite- und Kostenfaktor multipliziert; ohne Sparrate gilt dieselbe Formel auch bei monatlicher Rechnung. Steuern, Inflation, Kursschwankungen, Spreads und Brokerkosten bleiben außen vor.',M,289)
 write('Mini-Check: Eine feste Gebühr relativ zur Sparrate',M,222,15,'FASans-Bold')
 paragraph('1 € pro Ausführung entspricht bei einer Sparrate von 25 € rechnerisch 4 % dieser Zahlung, bei 100 € nur 1 %. Das ist keine jährliche Fondsgebühr und gehört nicht ungeprüft zur TER addiert.',M,200)
-source('Dieses Beispiel im FA-ETF-Kostenrechner öffnen','https://finanz-adjust.de'+SCENARIO,M,128)
+source('Dieses Beispiel im FA-ETF-Kostenrechner öffnen','https://www.finanz-adjust.de'+SCENARIO,M,128)
 footer(2);can.showPage()
 
 header('03','Dein Vergleich A/B','Digital ausfüllen oder ausdrucken. Keine Anmeldung nötig.')
@@ -176,7 +176,7 @@ for i,(label,tip) in enumerate(rows):
             borderColor=EDGE,borderWidth=.8,forceBorder=True,annotationFlags='print')
 write('Letzter Blick vor dem Vergleich',M,208,15,'FASans-Bold')
 paragraph('Vergleiche gleichartige Produkte und dieselbe Handelsweise? Sind einmalige und laufende Kosten getrennt? Hast du unklare Beträge offengelassen? Speichere nach dem Ausfüllen eine Kopie.',M,186)
-source('FA: Depotkosten und Handelsstil einordnen','https://finanz-adjust.de/vergleiche/depot/',M,130)
+source('FA: Depotkosten und Handelsstil einordnen','https://www.finanz-adjust.de/vergleiche/depot/',M,130)
 paragraph('Nur zur Information; keine Anlageberatung, Empfehlung oder Renditeprognose.',M,102,size=9)
 footer(3);can.showPage()
 
@@ -198,9 +198,9 @@ paragraph('Das Arbeitsblatt dient zur allgemeinen Information. Die Varianten sin
 write('Formular und Daten',M,246,15,'FASans-Bold')
 paragraph('Das PDF hat kein Versandformular. Speichere ausgefüllte Felder in einer Kopie auf deinem Gerät. Beim Öffnen externer Links gilt die Datenschutzerklärung der jeweils aufgerufenen Website.',M,224)
 
-source('Risikohinweis','https://finanz-adjust.de/risikohinweis/',M,133)
-source('Datenschutzerklärung','https://finanz-adjust.de/datenschutz/',M,114)
-source('Korrekturhinweise','https://finanz-adjust.de/korrekturen/',M,95)
+source('Risikohinweis','https://www.finanz-adjust.de/risikohinweis/',M,133)
+source('Datenschutzerklärung','https://www.finanz-adjust.de/datenschutz/',M,114)
+source('Korrekturhinweise','https://www.finanz-adjust.de/korrekturen/',M,95)
 footer(4);can.showPage();can.save()
 out=Path(__file__).with_name('fa-funnel-etf-kostencheck.b64')
 out.write_bytes(base64.b64encode(stream.getvalue())+b'\n')
