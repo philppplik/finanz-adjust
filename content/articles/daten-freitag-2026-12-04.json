@@ -1,0 +1,29 @@
+{
+  "slug": "daten-freitag-2026-12-04",
+  "title": "Daten-Freitag: Der US-Arbeitsmarktbericht entscheidet die Woche",
+  "description": "Um 14:30 Uhr kommt der US-Arbeitsmarktbericht für November - das letzte große Signal vor der Fed-Sitzung. Außerdem: Einzelhandel der Eurozone und US-Verbraucherstimmung.",
+  "section": "einordnung",
+  "date": "2026-12-04T07:56:00+01:00",
+  "image": "/images/daten-freitag-2026-12-04.jpg",
+  "body": "<p>Der Freitag bringt den Höhepunkt der Datenwoche: Um 14:30 Uhr veröffentlicht die US-Regierung den Arbeitsmarktbericht für November. Es ist das letzte große Konjunktursignal vor der Zinsentscheidung der Federal Reserve am 8. und 9. Dezember (laut Handelsblatt der letzte große Fingerzeig davor). Hier die Termine im Überblick (Angaben aus dem Dow-Jones-Terminkalender):</p>\n<h2>14:30 Uhr: US-Arbeitsmarktbericht November</h2>\n<p>Ökonomen erwarten 86.000 neue Stellen außerhalb der Landwirtschaft, nach 165.000 im Oktober. Die Arbeitslosenquote soll unverändert bei 4,1 Prozent liegen. Bei den durchschnittlichen Stundenlöhnen wird ein Anstieg von 0,3 Prozent zum Vormonat und 3,0 Prozent zum Vorjahr erwartet (Oktober: plus 0,4 beziehungsweise 3,1 Prozent). Zur Einordnung: Der private ADP-Bericht hatte am Mittwoch 76.000 neue Stellen gemeldet, der Oktober-Wert wurde dabei auf 67.000 nach unten revidiert.</p>\n<h2>Vormittag: Europa im Fokus</h2>\n<p>Um 8:45 Uhr meldet Frankreich die Industrieproduktion für Oktober (Prognose: plus 0,2 Prozent zum Vormonat, nach minus 0,5). Um 11:00 Uhr folgt Eurostat mit den Einzelhandelsumsätzen der Eurozone für Oktober - erwartet wird ein Plus von 0,4 Prozent zum Vormonat, nach einem Rückgang um 0,7 Prozent im September. Die Daten gelten als Indikator für die Konsumlaune. Zeitgleich legt die OECD ihren neuen Wirtschaftsausblick vor.</p>\n<h2>Nachmittag: Verbraucherstimmung und Notenbanker</h2>\n<p>Um 16:00 Uhr veröffentlicht die Universität Michigan ihre erste Dezember-Umfrage zur US-Verbraucherstimmung (Prognose: 52,5 Punkte nach 51,5). Über den Tag verteilt sprechen mehrere europäische Notenbanker: EZB-Vizepräsident Vujcic am Morgen bei einem KI-Gipfel, Chefvolkswirt Lane um 14:00 Uhr auf einer Konferenz und Bundesbank-Präsident Nagel um 16:30 Uhr in einem Fireside Chat - eineinhalb Wochen vor der EZB-Sitzung am 16. und 17. Dezember werden ihre Äußerungen zur Zinspolitik genau verfolgt.</p>",
+  "sources": [
+    {
+      "title": "Finanznachrichten.de (Dow Jones): Tagesvorschau Freitag, 4. Dezember",
+      "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70302715-tagesvorschau-freitag-4-dezember-015.htm"
+    },
+    {
+      "title": "Handelsblatt: Dax und Börse aktuell - Sechs Punkte, die für Anleger heute wichtig sind",
+      "url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dax-und-boerse-aktuell-sechs-punkte-die-fuer-anleger-heute-wichtig-sind/100002161.html"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was erwarten Ökonomen vom US-Arbeitsmarktbericht?",
+      "a": "Für November werden 86.000 neue Stellen außerhalb der Landwirtschaft erwartet (Oktober: 165.000), eine unveränderte Arbeitslosenquote von 4,1 Prozent und ein Lohnanstieg von 0,3 Prozent zum Vormonat (Dow-Jones-Terminkalender)."
+    },
+    {
+      "q": "Warum ist dieser Bericht so wichtig?",
+      "a": "Er gilt laut Handelsblatt als letzter großer Fingerzeig vor der Fed-Zinsentscheidung am 8. und 9. Dezember."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "glossar-verfallstag",
+  "title": "Glossar: Verfallstag - warum an manchen Freitagen die Hexen tanzen",
+  "description": "Vier Mal im Jahr ist großer Verfallstag an der Börse: Dann laufen Futures und Optionen gleichzeitig aus. Was dahintersteckt und warum der Tag auch Hexensabbat heißt.",
+  "section": "glossar",
+  "date": "2026-12-04T07:56:00+01:00",
+  "image": "/images/glossar-verfallstag.jpg",
+  "body": "<p>Am 18. Dezember ist es wieder so weit: Dann ist an den Terminbörsen \"großer Verfallstag\" - im Börsenjargon auch Hexensabbat genannt. An diesem Tag laufen mehrere Arten von Terminkontrakten gleichzeitig aus: Futures und Optionen auf Aktienindizes sowie Optionen und Futures auf einzelne Aktien. Der Termin fällt auf den dritten Freitag der Monate März, Juni, September und Dezember, wie das Börsenlexikon von boersennews.de erklärt.</p>\n<h2>Warum der Tag für Unruhe sorgt</h2>\n<p>Derivate wie Optionen und Futures haben eine feste Laufzeit. Am Verfallstag entscheidet sich, ob sie ausgeübt werden oder wertlos verfallen. Weil am Hexensabbat gleich mehrere Kontraktarten enden, schließen oder verschieben viele Profianleger gleichzeitig ihre Positionen. Das Ergebnis: Das Handelsvolumen springt nach oben, und die Kurse können stärker schwanken als sonst. Der Name Hexensabbat ist nicht offiziell, sondern umgangssprachlich: Er verweist auf die erhöhte Marktaktivität an diesen Tagen, die Beobachter oft als unruhig und schwer durchschaubar erleben.</p>\n<h2>Praktisch relevant auch ohne Derivate</h2>\n<p>Auch wenn du selbst keine Optionen handelst, kannst du den Verfallstag spüren: Die Deutsche Börse zum Beispiel setzt die Indexänderungen dieses Monats nach Handelsschluss am großen Verfallstag um, am 18. Dezember. Dann steigt unter anderem Befesa in den MDax auf (wirksam am 21. Dezember). Indexfonds passen dann ihre Bestände an, was die Kurse der betroffenen Aktien zusätzlich bewegen kann. Der maßgebliche Zeitpunkt ist oft der sogenannte Abrechnungskurs, der zu festgelegten Zeiten ermittelt wird.</p>\n<h2>Was du beachten solltest</h2>\n<p>Für langfristige Anleger ist der Hexensabbat meist nur ein kurzfristiges Rauschen. Wer an solchen Tagen in seinem Depot plötzliche Ausschläge sieht, sollte wissen: Sie sind häufig technisch bedingt und sagen wenig über den Wert der Unternehmen aus. Kurzfristig orientierte Anleger dagegen beobachten den Tag genau - einige reduzieren rund um den Verfallstag sogar bewusst ihre Aktivität, um unerwarteten Schwankungen aus dem Weg zu gehen.</p>",
+  "sources": [
+    {
+      "title": "Börsennews.de Börsenlexikon: Hexensabbat (großer Verfallstag)",
+      "url": "https://www.boersennews.de/lexikon/begriff/hexensabbat-grosser-verfallstag/539/"
+    },
+    {
+      "title": "Finanzen.net Lexikon: Dreifacher Hexensabbat",
+      "url": "https://www.finanzen.net/lexikon/boersenlexikon/dreifacher_hexensabbat"
+    },
+    {
+      "title": "Der Aktionär: DAX-Überprüfung - Kommt jetzt ein Neuer in den DAX 40?",
+      "url": "https://www.deraktionaer.de/artikel/maerkte-forex-zinsen/dax-indexueberpruefung-kommt-jetzt-ein-neuer-in-den-dax-40-20459439.html"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wann ist der nächste große Verfallstag?",
+      "a": "Am Freitag, 18. Dezember 2026. Der große Verfallstag fällt auf den dritten Freitag der Monate März, Juni, September und Dezember."
+    },
+    {
+      "q": "Muss ich als ETF-Anleger am Verfallstag etwas tun?",
+      "a": "Nein. Der Verfallstag betrifft direkt nur Derivate wie Futures und Optionen. ETF-Anleger bemerken ihn höchstens als erhöhte Schwankungen im Kurs - handeln musst du deshalb nicht."
+    }
+  ]
+}
