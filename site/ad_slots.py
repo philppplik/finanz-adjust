@@ -16,6 +16,8 @@ def slot(name):
 
 def with_inline_slot(body_html, after=3):
     """Inline-Platz nach dem n-ten Absatz; bei kuerzeren Texten unveraendert."""
+    if isinstance(body_html, list):  # defekt gespeicherte Artikeldaten (Zeichenliste) reparieren
+        body_html = ''.join(str(c) for c in body_html)
     parts = body_html.split('</p>')
     if len(parts) > after:
         return '</p>'.join(parts[:after]) + '</p>' + slot('inline') + '</p>'.join(parts[after:])
