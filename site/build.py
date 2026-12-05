@@ -130,6 +130,8 @@ def page(path,title,desc,body,ld=None,act='',otype='website',crumbs=None,og=None
     # setzen ihre Plaetze selbst; Kurs-/Tabellen-, Broker-/Vergleichs-, Nachrichten-Detail-
     # (noindex, kein Script) und Service-Seiten bleiben frei (siehe ad_slots.py).
     if path=='/' or path.startswith(('/lernpfade/','/wissen/')):
+        if 'data-ad-slot="top"' not in body:
+            body=_ad_slot('top')+body
         body+=_ad_slot('bottom')+ADS_LOADER
     current = act or path
     if current.startswith(('/aktien/','/krypto/','/heatmap/','/nachrichten/')):
@@ -209,7 +211,7 @@ def _art_body(a):
     src=''
     if a.get('sources'):
         src='<div class="srcl"><b>Quellen:</b> '+' · '.join('<a href="%s" target="_blank" rel="noopener nofollow">%s</a>'%(esc(s['url']),esc(s['title'])) for s in a['sources'])+'</div>'
-    return '''<div class="art"><h1>%s</h1><div class="by">Von der <b>FA Redaktion</b> · %s · <a href="/transparenz/" style="color:inherit;text-decoration:underline">mit KI-Unterstützung erstellt</a> %s</div>%s<div class="body">%s</div>@@SHAREB@@%s%s<div data-ad-slot="bottom"></div></div>%s'''%(esc(a['title']),dt.strftime('%d.%m.%Y, %H:%M Uhr'),chip,img,_with_ad_slots(a['body']),faq,src,ADS_LOADER)
+    return '''<div class="art"><h1>%s</h1><div class="by">Von der <b>FA Redaktion</b> · %s · <a href="/transparenz/" style="color:inherit;text-decoration:underline">mit KI-Unterstützung erstellt</a> %s</div>%s<div data-ad-slot="top"></div><div class="body">%s</div>@@SHAREB@@%s%s<div data-ad-slot="bottom"></div></div>%s'''%(esc(a['title']),dt.strftime('%d.%m.%Y, %H:%M Uhr'),chip,img,_with_ad_slots(a['body']),faq,src,ADS_LOADER)
 
 def art_body(a):
     h=_art_body(a); u=BASE+'/artikel/%s/'%a['slug']

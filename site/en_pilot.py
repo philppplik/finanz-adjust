@@ -59,7 +59,7 @@ def main(OUT, BASE):
         inner = (('<nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">English pilot</a> › <span>%s</span></nav>'
                  '<div class="art"><h1>%s</h1><div class="by">By the <b>FA editorial team</b> · %s · created with AI assistance, editorially reviewed '
                  '· <a href="%s" hreflang="de" lang="de">Deutsche Version</a> <span class="badge">%s</span></div>%s'
-                 '<div class="body">%s</div>%s%s' + slot('bottom') + '</div>' + LOADER)
+                 '<div data-ad-slot="top"></div><div class="body">%s</div>%s%s' + slot('bottom') + '</div>' + LOADER)
                  % (E(a['title']), E(a['title']), dstr, de, E(a.get('section', 'Article')), img, with_inline_slot(a['body']), faq, src))
         ld = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': a['title'], 'description': a.get('description', ''),
                'datePublished': dt.isoformat(), 'dateModified': dt.isoformat(), 'inLanguage': 'en',
