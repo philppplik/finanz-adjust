@@ -1,0 +1,17 @@
+{
+  "slug": "what-is-an-etf",
+  "de_slug": "glossar-etf",
+  "title": "What is an ETF? A simple explanation",
+  "description": "ETFs are exchange-traded funds that usually track an index such as the DAX. How they work, what they cost and what risks they carry.",
+  "section": "Glossary",
+  "date": "2026-11-15T08:15:00+01:00",
+  "image": "/images/glossar-etf.jpg",
+  "body": "<p>ETF stands for Exchange Traded Fund, a fund traded on a stock exchange. Most ETFs track the performance of a stock index, such as Germany's DAX. Instead of picking individual stocks yourself, one ETF share effectively buys the whole index. Because the fund manager makes no investment decisions of their own, this is called passive management.</p><h2>How does an ETF track an index?</h2><p>There are two ways, explains Germany's Federal Financial Supervisory Authority (BaFin): with physical replication the fund actually buys the securities contained in the index. With synthetic replication it mirrors the index through arrangements such as swaps, meaning exchange agreements with a counterparty.</p><h2>Passive or active?</h2><p>Besides classic passive ETFs there are also actively managed ETFs. Here the manager only loosely follows an index and tries to beat it with their own decisions. BaFin points out that the management style alone says nothing about performance: an active ETF can do better, but also worse, than its benchmark index.</p><h2>What does an ETF cost?</h2><p>Because passive ETFs need no active steering, ongoing fees are usually lower than for actively managed funds. You generally do not pay a front-end load, which is common when buying classic funds through a bank; order and custody fees still apply. Before every purchase your bank or adviser must hand you a cost disclosure, whether or not you take advice.</p><h2>What are the risks?</h2><p>An ETF is exposed to market price risk: if the tracked index falls, the ETF falls with it. A passive fund cannot dodge losses, because the manager must replicate the index strictly. And importantly: BaFin does not check whether a fund makes economic sense. The risk is yours alone as the investor.</p><p>You can read more about the principle of spreading risk behind index investing in our explainer on <a href=\"/en/artikel/what-is-diversification/\">diversification</a>. Investing small amounts into ETFs on a regular basis can also be automated; more in our German glossary entry on the <a href=\"/artikel/glossar-sparplan/\" hreflang=\"de\" lang=\"de\">Sparplan</a>.</p>",
+  "faq": [
+    {"q": "What is the difference between an ETF and a classic fund?", "a": "ETFs trade on an exchange throughout the day and usually passively track an index; classic funds are often actively managed and trade once a day through the fund company. That is why ETFs usually charge lower ongoing fees and generally no front-end load (BaFin)."},
+    {"q": "Can I lose money with an ETF?", "a": "Yes. An ETF follows market price risk: if the tracked index falls, the ETF loses value too. A passive fund cannot dodge losses because it replicates the index strictly (BaFin)."}
+  ],
+  "sources": [
+    {"title": "BaFin – Exchange Traded Funds (ETFs) im Überblick", "url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/geldanlage/wertpapiere/etf/etf.html"}
+  ]
+}

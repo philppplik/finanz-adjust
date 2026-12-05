@@ -446,6 +446,13 @@ subprocess.check_call([sys.executable,'../tools/monetization.py',OUT])
 # Static in-article daily-report CTA, after all article renderers and consent passes.
 from report_breaker import main as add_report_breakers
 add_report_breakers(OUT)
+# English pilot (/en/): curated, hand-translated explainers with hreflang, own sitemap and feed.
+# Fail-soft: a pilot problem must never break the daily build.
+try:
+    import en_pilot as _enp
+    _enp.main(OUT, BASE)
+except Exception as _e:
+    print('en pilot skipped:', _e)
 clean_output(OUT)
 # Fail before creating the Pages artifact if a core public journey is broken.
 from fa_release_smoke import verify as verify_release

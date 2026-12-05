@@ -1,0 +1,18 @@
+{
+  "slug": "what-is-diversification",
+  "de_slug": "glossar-diversifikation",
+  "title": "What is diversification? A simple explanation",
+  "description": "Diversification means spreading your money across different investments instead of betting everything on one. How the principle works and where its limits are.",
+  "section": "Glossary",
+  "date": "2026-11-15T08:15:00+01:00",
+  "image": "/images/glossar-diversifikation.jpg",
+  "body": "<p>Diversification means spreading: you do not put your money into a single investment, you distribute it across several. The basic rule of Germany's Federal Financial Supervisory Authority (BaFin) is: do not bet everything on one card; spread your investments across different asset types, horizons and risks. In the best case, gains in one place offset possible losses in another.</p><h2>Why spreading lowers risk</h2><p>If your entire wealth rises and falls with a single stock, every piece of bad news about that one company hits you in full. If you instead hold stakes in many companies, industries or regions, the failure of a single holding has a much softer impact. Limiting risk this way is the core of diversification.</p><h2>Funds as built-in spreading</h2><p>Investment funds apply the principle automatically: they pool the money of many investors and invest it in numerous securities whose composition is adjusted regularly. Because of this spreading, the possible loss is smaller than if you put your money into a single security, BaFin explains. Even with small amounts you can take part in the development of entire markets, for example through index funds (ETFs).</p><h2>The limits of spreading</h2><p>Diversification does not protect against everything. The principle only works as long as an entire asset class is not hit by a downturn: if the whole stock market falls, even a broadly diversified stock fund falls. That is why spreading also means distributing across different asset classes, such as instant-access savings, bonds and stocks, matched to your goals and your risk appetite.</p><p>How strongly an investment fluctuates around its average is described by volatility. And why broadly diversified index investments are usually inexpensive is explained in our guide to <a href=\"/en/artikel/what-is-an-etf/\">ETFs</a>.</p>",
+  "faq": [
+    {"q": "What does diversification do in practice?", "a": "By spreading across many securities, industries and asset types, losses on individual investments have a softer effect. BaFin sums it up in one basic rule: do not bet everything on one card."},
+    {"q": "Does diversification protect against losses?", "a": "No, not completely. As long as only individual holdings fall, others can offset that. But if a downturn hits the entire asset class, even a broadly diversified portfolio loses value (BaFin)."}
+  ],
+  "sources": [
+    {"title": "BaFin – Das Einmaleins der Geldanlage", "url": "https://www.bafin.de/DE/Verbraucher/GeldanlageWertpapiere/Anlegen/Einmaleins/einmaleins_node.html"},
+    {"title": "BaFin – Wertpapierfonds", "url": "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/geldanlage/wertpapiere/wertpapierfonds/wertpapierfonds.html"}
+  ]
+}
