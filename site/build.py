@@ -126,6 +126,11 @@ def page(path,title,desc,body,ld=None,act='',otype='website',crumbs=None,og=None
     body=add_page_sharing(path,title,body,BASE)
     # Section templates can have historical landmarks. The shared shell owns the only main.
     body=re.sub(r'<(/?)main(?=[\s>])',r'<\1div',body,flags=re.I)
+    # Leere Anzeigenplaetze auf weiteren redaktionellen Seiten (Bottom). Artikel und Glossar
+    # setzen ihre Plaetze selbst; Kurs-/Tabellen-, Broker-/Vergleichs-, Nachrichten-Detail-
+    # (noindex, kein Script) und Service-Seiten bleiben frei (siehe ad_slots.py).
+    if path=='/' or path.startswith(('/lernpfade/','/wissen/')):
+        body+=_ad_slot('bottom')+ADS_LOADER
     current = act or path
     if current.startswith(('/aktien/','/krypto/','/heatmap/','/nachrichten/')):
         current='/maerkte/'
@@ -186,15 +191,9 @@ def art_ld(a):
         ld.append({'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':f['q'],'acceptedAnswer':{'@type':'Answer','text':f['a']}} for f in a['faq']]})
     return ld
 # Anzeigenplaetze (m.* Ads Studio): leere Host-Divs. Der Loader auf lp.finanz-adjust.de fuellt sie nur,
-# wenn eine aktive Kampagne laeuft - sonst bleibt der Platz unsichtbar. Bewusst nur auf Artikelseiten,
-# keine Plaetze auf Kurs-/Tabellenseiten (Zusage: keine Anzeigen in Kurstabellen).
-ADS_LOADER='<script async src="https://lp.finanz-adjust.de/_ads/serve.js"></script>'
-def _with_ad_slots(body_html):
-    # Inline-Platz nach dem dritten Absatz; bei kuerzeren Texten nur der Platz unter dem Artikel.
-    parts=body_html.split('</p>')
-    if len(parts)>=4:
-        return '</p>'.join(parts[:3])+'</p><div data-ad-slot="inline"></div>'+'</p>'.join(parts[3:])
-    return body_html
+# wenn eine aktive Kampagne laeuft - sonst bleibt der Platz unsichtbar. Bewusst nur auf redaktionellen
+# Seiten, keine Plaetze auf Kurs-/Tabellenseiten (Zusage: keine Anzeigen in Kurstabellen).
+from ad_slots import LOADER as ADS_LOADER, slot as _ad_slot, with_inline_slot as _with_ad_slots
 def _art_body(a):
     dt=adate(a)
     img=''
@@ -211,6 +210,7 @@ def _art_body(a):
     if a.get('sources'):
         src='<div class="srcl"><b>Quellen:</b> '+' · '.join('<a href="%s" target="_blank" rel="noopener nofollow">%s</a>'%(esc(s['url']),esc(s['title'])) for s in a['sources'])+'</div>'
     return '''<div class="art"><h1>%s</h1><div class="by">Von der <b>FA Redaktion</b> · %s · <a href="/transparenz/" style="color:inherit;text-decoration:underline">mit KI-Unterstützung erstellt</a> %s</div>%s<div class="body">%s</div>@@SHAREB@@%s%s<div data-ad-slot="bottom"></div></div>%s'''%(esc(a['title']),dt.strftime('%d.%m.%Y, %H:%M Uhr'),chip,img,_with_ad_slots(a['body']),faq,src,ADS_LOADER)
+
 def art_body(a):
     h=_art_body(a); u=BASE+'/artikel/%s/'%a['slug']
     return h.replace('<div class="body">',share_block(u,a['title'],'fa',True)+'<div class="body">',1).replace('@@SHAREB@@',share_block(u,a['title'],'fa'),1)

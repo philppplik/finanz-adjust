@@ -7,6 +7,7 @@ import json, re, glob, os, datetime, email.utils, html
 from pathlib import Path
 E = lambda s: html.escape(str(s), quote=True)
 def main(OUT, BASE):
+    from ad_slots import LOADER, slot, with_inline_slot
     out = Path(OUT)
     arts = []
     for f in sorted(glob.glob(str(Path(__file__).resolve().parent.parent / 'content/en/articles/*.json'))):
@@ -55,11 +56,11 @@ def main(OUT, BASE):
         if a.get('sources'):
             src = ('<div class="srcl"><b>Sources:</b> '
                    + ' · '.join('<a href="%s" target="_blank" rel="noopener nofollow">%s</a>' % (E(s['url']), E(s['title'])) for s in a['sources']) + '</div>')
-        inner = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">English pilot</a> › <span>%s</span></nav>'
+        inner = (('<nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">English pilot</a> › <span>%s</span></nav>'
                  '<div class="art"><h1>%s</h1><div class="by">By the <b>FA editorial team</b> · %s · created with AI assistance, editorially reviewed '
                  '· <a href="%s" hreflang="de" lang="de">Deutsche Version</a> <span class="badge">%s</span></div>%s'
-                 '<div class="body">%s</div>%s%s</div>'
-                 % (E(a['title']), E(a['title']), dstr, de, E(a.get('section', 'Article')), img, a['body'], faq, src))
+                 '<div class="body">%s</div>%s%s' + slot('bottom') + '</div>' + LOADER)
+                 % (E(a['title']), E(a['title']), dstr, de, E(a.get('section', 'Article')), img, with_inline_slot(a['body']), faq, src))
         ld = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': a['title'], 'description': a.get('description', ''),
                'datePublished': dt.isoformat(), 'dateModified': dt.isoformat(), 'inLanguage': 'en',
                'mainEntityOfPage': BASE + p, 'translationOfWork': BASE + de,
