@@ -1,0 +1,33 @@
+{
+  "slug": "wochenrueckblick-2026-12-05",
+  "title": "Wochenrückblick: Eine Woche wie ein Stresstest - und der Dax steht besser da",
+  "description": "NSA-Warnung, Bitcoin-Crash, Job-Schock: Diese Börsenwoche hatte alles. Der Dax legte trotzdem 1,9 Prozent zu, während Bitcoin ein Viertel verlor. Der Überblick.",
+  "section": "markt",
+  "date": "2026-12-05T07:56:00+01:00",
+  "image": "/images/wochenrueckblick-2026-12-05.jpg",
+  "body": "<p>Diese Börsenwoche wird in Erinnerung bleiben: Eine Sicherheitswarnung aus Washington ließ den Kryptomarkt einbrechen, ein überraschend schwacher US-Arbeitsmarktbericht verunsicherte die Anleger - und der Dax? Der stieg. Hier die drei Themen, die die Woche geprägt haben.</p>\n<h2>1. Die NSA-Warnung und der Bitcoin-Crash</h2>\n<p>Am Mittwoch forderte die US-Sicherheitsbehörde NSA einen schnelleren Umstieg auf quantensichere Verschlüsselung. Zwar steht in den offiziellen Texten nichts über Kryptowährungen - doch der Markt reagierte panisch. Bitcoin stürzte von rund 60.000 Dollar am Wochenanfang zeitweise bis auf 42.195 Dollar ab, ein Wochenminus von rund 25 Prozent. Allein am Donnerstag realisierten Anleger nach Daten der Analysefirma Glassnode rund 4 Milliarden Dollar Verluste. Die Aktien der Krypto-Branche fielen mit: Coinbase verlor am Freitag 6,2 Prozent, die Bitcoin-Holding Strategy 9,2 Prozent (AktienCheck).</p>\n<h2>2. Der Job-Schock aus den USA</h2>\n<p>Am Freitag dann die zweite Überraschung: Die US-Wirtschaft baute im November 6.000 Stellen ab, während 86.000 neue erwartet worden waren. Die Arbeitslosenquote sank wegen schrumpfender Erwerbsbeteiligung dennoch auf 4,0 Prozent. Die Daten treffen die Fed kurz vor ihrer Zinsentscheidung am Mittwoch - die meisten Beobachter erwarten trotzdem eine Anhebung um 25 Basispunkte.</p>\n<h2>3. Der Dax bleibt stabil</h2>\n<p>Deutschland blieb von den Turbulenzen weitgehend verschont: Der Dax beendete die Woche mit einem Plus von knapp 1,9 Prozent bei 25.917 Punkten (tagesschau). Am Donnerstag hatte die Deutsche Börse die Zusammensetzung ihrer Indizes überprüft - der Dax bleibt unverändert, in den MDax steigt Befesa auf. An der Nasdaq dagegen kehrten die KI-Sorgen zurück: Der Nasdaq 100 verlor am Freitag 2,6 Prozent und kam in der Woche nur auf ein Plus von 0,6 Prozent (dpa-AFX).</p>\n<h2>Was die Woche lehrt</h2>\n<p>Die Börsenwoche zeigt einmal mehr, wie unterschiedlich Anlageklassen auf dieselbe Nachricht reagieren können: Während Kryptowährungen ein Viertel verloren, blieb der deutsche Aktienmarkt stabil. Für langfristig orientierte Anleger ist das ein Argument für Breite im Depot - und dafür, in Panikphasen weder hektisch zu kaufen noch zu verkaufen.</p>",
+  "sources": [
+    {
+      "title": "AktienCheck: Bitcoin-Crash weitet sich aus - Minus 15 Prozent, Glassnode meldet Rekord-Kapitulation",
+      "url": "https://aktiencheck.de/artikel/bitcoin-crash-45000-dollar-glassnode-kapitulation-coinbase-strategy"
+    },
+    {
+      "title": "Tagesschau: Marktbericht - Anleger wagen sich wieder vor",
+      "url": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-anthropic-cybersicherheit-100.html"
+    },
+    {
+      "title": "Yahoo Finanzen (dpa-AFX): Aktien New York Schluss - KI-Sorgen zurück an Nasdaq",
+      "url": "https://de.finance.yahoo.com/nachrichten/aktien-new-york-schluss-ki-212807902.html"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wie hat sich der Dax diese Woche entwickelt?",
+      "a": "Der Dax schloss die Woche mit einem Plus von knapp 1,9 Prozent bei 25.917 Punkten und verfehlte die Marke von 26.000 nur knapp (tagesschau)."
+    },
+    {
+      "q": "Wie stark ist Bitcoin diese Woche gefallen?",
+      "a": "Von rund 60.000 Dollar am Wochenanfang zeitweise bis auf 42.195 Dollar - ein Wochenminus von rund 25 Prozent (AktienCheck/Investing.com)."
+    }
+  ]
+}

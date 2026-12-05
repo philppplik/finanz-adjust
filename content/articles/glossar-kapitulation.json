@@ -1,0 +1,29 @@
+{
+  "slug": "glossar-kapitulation",
+  "title": "Glossar: Kapitulation - wenn Anleger das Handtuch werfen",
+  "description": "In dieser Woche war an den Märkten oft von Kapitulation die Rede. Was der Begriff bedeutet, wie man ihn erkennt - und warum er kein Kaufsignal ist.",
+  "section": "glossar",
+  "date": "2026-12-05T07:56:00+01:00",
+  "image": "/images/glossar-kapitulation.jpg",
+  "body": "<p>Wenn Kurse stark und schnell fallen, taucht in Marktberichten irgendwann das Wort \"Kapitulation\" auf - so wie diese Woche beim Bitcoin-Crash. Das Börsenlexikon von ViaQuanta beschreibt Kapitulation als das Aufgeben enttäuschter Anleger, die nach belastenden Kursverlusten verkaufen. Marktbeobachter deuten solche Verkäufe als Verzicht auf die erhoffte Erholung: Wer kapituliert, glaubt nicht mehr daran, dass sich seine Anlage zeitnah erholt, und verkauft lieber mit Verlust, als weitere Einbußen zu riskieren.</p>\n<h2>Wie erkennt man eine Kapitulation?</h2>\n<p>Typische Anzeichen sind ein stark gestiegenes Handelsvolumen bei gleichzeitig stark fallenden Kursen - viele Anleger drängen gleichzeitig zum Ausgang. Im Kryptomarkt lässt sich das sogar messen: Die Analysefirma Glassnode wertet aus, ob Coins mit Gewinn oder Verlust verkauft werden. Am Donnerstag wurden demnach Verluste von rund 4 Milliarden Dollar \"realisiert\", also durch den Verkauf endgültig festgeschrieben - der höchste Wert, den Glassnode je gemessen hat. Kapitulation nennen Analysten diese Phase, in der Investoren aus Angst vor weiteren Verlusten zu fast jedem Preis verkaufen.</p>\n<h2>Vorsicht: Der Begriff ist eine Deutung</h2>\n<p>Wichtig ist, was das Börsenlexikon dazu anmerkt: Kapitulation ist eine Interpretation des Kursbilds, kein amtlich festgestellter Zeitpunkt. Hinter starken Verkäufen können auch ganz andere Gründe stecken - etwa, dass Fonds Anlegergeld auszahlen müssen, wenn Anleger ihre Anteile zurückgeben. Und selbst wenn sich die Kurse nach einer heftigen Verkaufswelle erholen, beweist das nicht, dass kein neuer Tiefpunkt mehr folgt. Das zeigt sich erst später.</p>\n<h2>Was du daraus mitnehmen solltest</h2>\n<p>Zwei Dinge: Erstens erklärt der Begriff, warum Abverkäufe sich oft selbst verstärken - jeder Verkauf aus Angst drückt den Preis weiter und löst die nächste Verkaufswelle aus. Zweitens: Aus dem Kapitulations-Etikett lässt sich kein verlässlicher Kaufzeitpunkt ableiten. Wer in solchen Phasen investiert ist, sollte wissen, warum er eine Anlage hält - und wer einsteigen will, sollte nicht auf das vermeintliche Tief wetten, sondern in Tranchen denken.</p>",
+  "sources": [
+    {
+      "title": "ViaQuanta Börsenlexikon: Kapitulation einfach erklärt",
+      "url": "https://viaquanta.de/wissenswertes/boersenlexikon/kapitulation/"
+    },
+    {
+      "title": "AktienCheck: Bitcoin-Crash - Glassnode meldet den größten Kapitulationstag der Geschichte",
+      "url": "https://aktiencheck.de/artikel/bitcoin-crash-45000-dollar-glassnode-kapitulation-coinbase-strategy"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist eine Kapitulation an der Börse?",
+      "a": "Kapitulation bezeichnet das Aufgeben enttäuschter Anleger, die nach starken Kursverlusten verkaufen, weil sie nicht mehr an eine Erholung glauben. Typisch sind hohes Handelsvolumen bei stark fallenden Kursen (ViaQuanta Börsenlexikon)."
+    },
+    {
+      "q": "Ist eine Kapitulation ein Kaufsignal?",
+      "a": "Nein. Kapitulation ist eine Deutung des Kursbilds, kein festgestellter Wendepunkt. Auch nach einer heftigen Verkaufswelle können neue Tiefs folgen - das zeigt sich erst im Nachhinein (ViaQuanta Börsenlexikon)."
+    }
+  ]
+}
