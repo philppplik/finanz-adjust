@@ -1,0 +1,38 @@
+[
+ {
+  "slug": "mstr",
+  "old": "MicroStrategy Incorporated",
+  "new": "Strategy Inc",
+  "ticker": "MSTR",
+  "date": "14.08.2025 (Markenauftritt als Strategy seit 05.02.2025)",
+  "reason": "Neuausrichtung der Marke auf die Bitcoin-Strategie des Unternehmens",
+  "source": "https://www.strategy.com/press/strategy-announces-legal-name-change-from-microstrategy-incorporated-to-strategy-inc_08-14-2025"
+ },
+ {
+  "slug": "meta",
+  "old": "Facebook, Inc.",
+  "new": "Meta Platforms, Inc.",
+  "ticker": "META (zuvor FB bis 09.06.2022)",
+  "date": "28.10.2021",
+  "reason": "Neuer Dachname für den Konzern; die Produkte (u. a. Facebook, Instagram) behalten ihre Namen",
+  "source": "https://investor.atmeta.com/investor-news/press-release-details/2022/Meta-Platforms-Inc.-to-Change-Ticker-Symbol-to-META-on-June-9/default.aspx"
+ },
+ {
+  "slug": "googl",
+  "old": "Google Inc. (Muttergesellschaft)",
+  "new": "Alphabet Inc. (Holding)",
+  "ticker": "GOOGL / GOOG",
+  "date": "10.08.2015 angekündigt, 02.10.2015 wirksam",
+  "reason": "Holding-Umbau: Alphabet als neue Muttergesellschaft, Google als größte Tochter",
+  "source": "https://abc.xyz/investor/news/2015/0810/"
+ },
+ {
+  "slug": "heidelberg-materials",
+  "old": "HeidelbergCement AG",
+  "new": "Heidelberg Materials AG",
+  "ticker": "HEI",
+  "date": "20.09.2022 (Markenauftritt)",
+  "reason": "International einheitlicher Markenauftritt; das Geschäft geht über Zement hinaus",
+  "source": "https://www.heidelbergmaterials.com/en/pm-20-09-2022"
+ }
+]
