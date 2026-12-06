@@ -1,0 +1,29 @@
+{
+  "slug": "etf-abfluesse-2026-12-06",
+  "title": "Bitcoin-ETFs: 1,8 Milliarden Dollar Abfluss in einer Woche - was dahintersteckt",
+  "description": "Die US-Bitcoin-ETFs haben in der abgelaufenen Woche 1,8 Milliarden Dollar verloren, Allein am Freitag 535,7 Millionen. Was ETF-Abflüsse bedeuten und warum sie den Kurs drücken.",
+  "section": "einordnung",
+  "date": "2026-12-06T08:15:00+01:00",
+  "image": "/images/etf-abfluesse-2026-12-06.jpg",
+  "body": "<p>Während Bitcoin in der abgelaufenen Woche rund ein Viertel seines Werts verlor, zogen Anleger aus den US-Bitcoin-Spot-ETFs netto 1,8 Milliarden Dollar ab. Das geht aus Daten von Farside Investors hervor, die das Portal crypto.news aufbereitet hat. Allein am Freitag verließen die Fonds 535,7 Millionen Dollar, nach 715,6 Millionen am Donnerstag. Nur am Mittwoch gab es mit 190,2 Millionen Dollar einen Zufluss - getragen von 221,5 Millionen, die in BlackRocks Fonds IBIT strömten. Am Montag und Dienstag hatten die Fonds noch 423,5 beziehungsweise 314,4 Millionen verloren.</p>\n<h2>BlackRock trägt den größten Teil</h2>\n<p>Auffällig ist die Konzentration: IBIT, der größte Bitcoin-ETF der Welt, verlor in der Woche 1,54 Milliarden Dollar - rund 85 Prozent aller Abflüsse. Am Freitag entfielen 528,4 der 535,7 Millionen Dollar Abfluss auf diesen einen Fonds. Fidelitys FBTC verlor wöchentlich 199,5 Millionen, Bitwise' BITB 52,8 Millionen. Grayscales Bitcoin Mini Trust legte mit 19,2 Millionen Zufluss sogar zu. Auch die Ether-ETFs bluteten aus: 364,7 Millionen Dollar Abfluss, und zwar in allen fünf Handelssitzungen der Woche. Bei den Solana-ETFs stand ein kleiner Wochenabfluss von 5,4 Millionen Dollar.</p>\n<h2>Warum Abflüsse den Kurs drücken</h2>\n<p>Ein Spot-ETF hält tatsächlich Bitcoin. Geben Anleger ihre Fondsanteile zurück, muss der Anbieter einen Teil seiner Bestände verkaufen - die Abflüsse erzeugen also echten Verkaufsdruck am Markt. In einem ohnehin nervösen Umfeld verstärkt das die Abwärtsbewegung, wie auch Analysten von Bitfinex gegenüber crypto.news einordneten: Die US-Sicherheitswarnung habe den Ausverkauf ausgelöst, volle Futures-Positionen und hohe ETF-Abflüsse hätten ihn verstärkt.</p>\n<h2>Die Zahlen im größeren Bild</h2>\n<p>So dramatisch die Woche war - aus der Perspektive des Gesamtjahres relativiert sie sich teilweise: Seit ihrer Auflage haben die US-Bitcoin-ETFs kumuliert 49,47 Milliarden Dollar an Nettozuflüssen angezogen (Farside, Stand Freitag). Allerdings: Im November flossen bereits rund 6,2 Milliarden Dollar ab, und die ersten vier Dezembertage addieren weitere 1,38 Milliarden. Ob der Rückzug institutioneller Anleger anhält oder sich die Mittelströme drehen, wird einer der wichtigsten Indikatoren für die kommenden Wochen sein.</p>",
+  "sources": [
+    {
+      "title": "crypto.news (Farside-Daten): Bitcoin ETFs lose $1.8B as BlackRock's rebound lasts one day",
+      "url": "https://crypto.news/bitcoin-etf-outflows-december-4-2026/"
+    },
+    {
+      "title": "Farside Investors: Bitcoin ETF Flow - All Data",
+      "url": "https://farside.co.uk/bitcoin-etf-flow-all-data/"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wie viel Geld ist aus den Bitcoin-ETFs geflossen?",
+      "a": "In der Woche bis zum 4. Dezember 2026 netto 1,8 Milliarden Dollar, davon 535,7 Millionen allein am Freitag. Rund 85 Prozent der Abflüsse entfielen auf BlackRocks Fonds IBIT (Farside-Daten, via crypto.news)."
+    },
+    {
+      "q": "Was passiert bei ETF-Abflüssen?",
+      "a": "Geben Anleger Anteile eines Bitcoin-Spot-ETFs zurück, muss der Anbieter Bitcoin aus seinem Bestand verkaufen. Große Abflüsse erzeugen so zusätzlichen Verkaufsdruck am Kryptomarkt und können Kursverluste verstärken."
+    }
+  ]
+}
