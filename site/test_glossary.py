@@ -34,7 +34,7 @@ class GlossaryTest(unittest.TestCase):
             build_glossary(page,urls,[],d,'https://www.finanz-adjust.de')
             self.assertEqual(len(pages),len(load_entries())+1)
             self.assertIn('DefinedTermSet',json.dumps(pages['/glossar/'][1]))
-            self.assertIn('58 Begriffe',pages['/glossar/'][0])
+            self.assertIn('59 Begriffe',pages['/glossar/'][0])
             for g in load_entries():
                 html=pages['/glossar/'+g['slug']+'/'][0]
                 self.assertIn('FA Redaktion',html)

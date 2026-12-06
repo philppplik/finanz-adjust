@@ -353,6 +353,8 @@ urls.append(page('/kontakt/','Kontakt | finanz adjust','Kontakt zur FA Redaktion
 # ---------- Aktienverzeichnis ----------
 from stocks import build_stock_pages
 build_stock_pages(page,urls,ARTS,OUT,BASE)
+from groessenklassen import build_groessenklassen
+build_groessenklassen(page,urls,OUT,BASE)
 from crypto import build_crypto_pages
 build_crypto_pages(page,urls,ARTS,OUT,BASE,og_jpg,NOW.strftime('%d.%m.%Y %H:%M'))
 from broker import build_broker

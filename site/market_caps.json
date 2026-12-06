@@ -1,0 +1,984 @@
+{
+ "retrieved": "06.12.2026",
+ "source": "CompaniesMarketCap.com",
+ "source_url": "https://companiesmarketcap.com/",
+ "license_note": "Redaktionelle Nutzung mit Quellenangabe (editorial use, ToS Abschnitt 5b, abgerufen 06.12.2026).",
+ "currency": "USD",
+ "entries": {
+  "nvidia": {
+   "cap": 3351845011456,
+   "name": "NVIDIA",
+   "href": "https://companiesmarketcap.com/nvidia/marketcap/"
+  },
+  "apple": {
+   "cap": 5026245771264,
+   "name": "Apple",
+   "href": "https://companiesmarketcap.com/apple/marketcap/"
+  },
+  "msft": {
+   "cap": 3341787594752,
+   "name": "Microsoft",
+   "href": "https://companiesmarketcap.com/microsoft/marketcap/"
+  },
+  "amzn": {
+   "cap": 2752159940608,
+   "name": "Amazon",
+   "href": "https://companiesmarketcap.com/amazon/marketcap/"
+  },
+  "meta": {
+   "cap": 1599440158720,
+   "name": "Meta Platforms (Facebook)",
+   "href": "https://companiesmarketcap.com/meta-platforms/marketcap/"
+  },
+  "avgo": {
+   "cap": 1514099965952,
+   "name": "Broadcom",
+   "href": "https://companiesmarketcap.com/broadcom/marketcap/"
+  },
+  "tsla": {
+   "cap": 1623200104448,
+   "name": "Tesla",
+   "href": "https://companiesmarketcap.com/tesla/marketcap/"
+  },
+  "mu": {
+   "cap": 825188024320,
+   "name": "Micron Technology",
+   "href": "https://companiesmarketcap.com/micron-technology/marketcap/"
+  },
+  "amd": {
+   "cap": 746666328064,
+   "name": "AMD",
+   "href": "https://companiesmarketcap.com/amd/marketcap/"
+  },
+  "wmt": {
+   "cap": 1003745312768,
+   "name": "Walmart",
+   "href": "https://companiesmarketcap.com/walmart/marketcap/"
+  },
+  "jpm": {
+   "cap": 844085526528,
+   "name": "JPMorgan Chase",
+   "href": "https://companiesmarketcap.com/jp-morgan-chase/marketcap/"
+  },
+  "v": {
+   "cap": 804103847936,
+   "name": "Visa",
+   "href": "https://companiesmarketcap.com/visa/marketcap/"
+  },
+  "asml": {
+   "cap": 510042537984,
+   "name": "ASML",
+   "href": "https://companiesmarketcap.com/asml/marketcap/"
+  },
+  "intc": {
+   "cap": 310980640768,
+   "name": "Intel",
+   "href": "https://companiesmarketcap.com/intel/marketcap/"
+  },
+  "pltr": {
+   "cap": 428697812992,
+   "name": "Palantir",
+   "href": "https://companiesmarketcap.com/palantir/marketcap/"
+  },
+  "ko": {
+   "cap": 411778088960,
+   "name": "Coca-Cola",
+   "href": "https://companiesmarketcap.com/coca-cola/marketcap/"
+  },
+  "orcl": {
+   "cap": 304038871040,
+   "name": "Oracle",
+   "href": "https://companiesmarketcap.com/oracle/marketcap/"
+  },
+  "nflx": {
+   "cap": 238084784128,
+   "name": "Netflix",
+   "href": "https://companiesmarketcap.com/netflix/marketcap/"
+  },
+  "baba": {
+   "cap": 212403666944,
+   "name": "Alibaba",
+   "href": "https://companiesmarketcap.com/alibaba/marketcap/"
+  },
+  "crm": {
+   "cap": 143463071744,
+   "name": "Salesforce",
+   "href": "https://companiesmarketcap.com/salesforce/marketcap/"
+  },
+  "dis": {
+   "cap": 222095097856,
+   "name": "Walt Disney",
+   "href": "https://companiesmarketcap.com/walt-disney/marketcap/"
+  },
+  "pep": {
+   "cap": 188289941504,
+   "name": "Pepsico",
+   "href": "https://companiesmarketcap.com/pepsico/marketcap/"
+  },
+  "nvo": {
+   "cap": 181624193024,
+   "name": "Novo Nordisk",
+   "href": "https://companiesmarketcap.com/novo-nordisk/marketcap/"
+  },
+  "adbe": {
+   "cap": 85079121920,
+   "name": "Adobe",
+   "href": "https://companiesmarketcap.com/adobe/marketcap/"
+  },
+  "mstr": {
+   "cap": 27415916544,
+   "name": "Strategy \n (MicroStrategy)",
+   "href": "https://companiesmarketcap.com/microstrategy/marketcap/"
+  },
+  "pypl": {
+   "cap": 47771156480,
+   "name": "PayPal",
+   "href": "https://companiesmarketcap.com/paypal/marketcap/"
+  },
+  "coin": {
+   "cap": 24178196480,
+   "name": "Coinbase",
+   "href": "https://companiesmarketcap.com/coinbase/marketcap/"
+  },
+  "bntx": {
+   "cap": 24272168960,
+   "name": "BioNTech",
+   "href": "https://companiesmarketcap.com/biontech/marketcap/"
+  },
+  "tsm": {
+   "cap": 1858883813376,
+   "name": "TSMC",
+   "href": "https://companiesmarketcap.com/tsmc/marketcap/"
+  },
+  "sap": {
+   "cap": 235988615168,
+   "name": "SAP",
+   "href": "https://companiesmarketcap.com/sap/marketcap/"
+  },
+  "rheinmetall": {
+   "cap": 40394767480,
+   "name": "Rheinmetall",
+   "href": "https://companiesmarketcap.com/rheinmetall/marketcap/"
+  },
+  "allianz": {
+   "cap": 189387253705,
+   "name": "Allianz SE",
+   "href": "https://companiesmarketcap.com/allianz/marketcap/"
+  },
+  "siemens": {
+   "cap": 221681870712,
+   "name": "Siemens",
+   "href": "https://companiesmarketcap.com/siemens/marketcap/"
+  },
+  "csco": {
+   "cap": 431540371456,
+   "name": "Cisco",
+   "href": "https://companiesmarketcap.com/cisco/marketcap/"
+  },
+  "cost": {
+   "cap": 489675653120,
+   "name": "Costco",
+   "href": "https://companiesmarketcap.com/costco/marketcap/"
+  },
+  "lrcx": {
+   "cap": 245462089728,
+   "name": "Lam Research",
+   "href": "https://companiesmarketcap.com/lam-research/marketcap/"
+  },
+  "amat": {
+   "cap": 255220940800,
+   "name": "Applied Materials",
+   "href": "https://companiesmarketcap.com/applied-materials/marketcap/"
+  },
+  "panw": {
+   "cap": 383086788608,
+   "name": "Palo Alto Networks",
+   "href": "https://companiesmarketcap.com/palo-alto-networks/marketcap/"
+  },
+  "txn": {
+   "cap": 257856847872,
+   "name": "Texas Instruments",
+   "href": "https://companiesmarketcap.com/texas-instruments/marketcap/"
+  },
+  "crwd": {
+   "cap": 275488768000,
+   "name": "CrowdStrike",
+   "href": "https://companiesmarketcap.com/crowdstrike/marketcap/"
+  },
+  "klac": {
+   "cap": 189776478208,
+   "name": "KLA",
+   "href": "https://companiesmarketcap.com/kla/marketcap/"
+  },
+  "amgn": {
+   "cap": 262531399680,
+   "name": "Amgen",
+   "href": "https://companiesmarketcap.com/amgen/marketcap/"
+  },
+  "lin": {
+   "cap": 242818580480,
+   "name": "Linde",
+   "href": "https://companiesmarketcap.com/linde/marketcap/"
+  },
+  "mrvl": {
+   "cap": 136715657216,
+   "name": "Marvell Technology",
+   "href": "https://companiesmarketcap.com/marvell/marketcap/"
+  },
+  "shop": {
+   "cap": 182261563392,
+   "name": "Shopify",
+   "href": "https://companiesmarketcap.com/shopify/marketcap/"
+  },
+  "sndk": {
+   "cap": 116631740416,
+   "name": "Sandisk",
+   "href": "https://companiesmarketcap.com/sandisk/marketcap/"
+  },
+  "adi": {
+   "cap": 168980185088,
+   "name": "Analog Devices",
+   "href": "https://companiesmarketcap.com/analog-devices/marketcap/"
+  },
+  "gild": {
+   "cap": 216960024576,
+   "name": "Gilead Sciences",
+   "href": "https://companiesmarketcap.com/gilead-sciences/marketcap/"
+  },
+  "tmus": {
+   "cap": 178137874432,
+   "name": "T-Mobile US",
+   "href": "https://companiesmarketcap.com/t-mobile-us/marketcap/"
+  },
+  "stx": {
+   "cap": 124679225344,
+   "name": "Seagate Technology",
+   "href": "https://companiesmarketcap.com/seagate/marketcap/"
+  },
+  "isrg": {
+   "cap": 146155388928,
+   "name": "Intuitive Surgical",
+   "href": "https://companiesmarketcap.com/intuitive-surgical/marketcap/"
+  },
+  "wdc": {
+   "cap": 118151397376,
+   "name": "Western Digital",
+   "href": "https://companiesmarketcap.com/western-digital/marketcap/"
+  },
+  "ftnt": {
+   "cap": 130962014208,
+   "name": "Fortinet",
+   "href": "https://companiesmarketcap.com/fortinet/marketcap/"
+  },
+  "vrtx": {
+   "cap": 138771316736,
+   "name": "Vertex Pharmaceuticals",
+   "href": "https://companiesmarketcap.com/vertex-pharmaceuticals/marketcap/"
+  },
+  "bkng": {
+   "cap": 111927033856,
+   "name": "Booking Holdings (Booking.com)",
+   "href": "https://companiesmarketcap.com/booking-holdings/marketcap/"
+  },
+  "pdd": {
+   "cap": 119479902208,
+   "name": "PDD Holdings (Pinduoduo)",
+   "href": "https://companiesmarketcap.com/pinduoduo/marketcap/"
+  },
+  "adp": {
+   "cap": 126346698752,
+   "name": "Automatic Data Processing",
+   "href": "https://companiesmarketcap.com/automatic-data-processing/marketcap/"
+  },
+  "sbux": {
+   "cap": 124692733952,
+   "name": "Starbucks",
+   "href": "https://companiesmarketcap.com/starbucks/marketcap/"
+  },
+  "abnb": {
+   "cap": 107688099840,
+   "name": "Airbnb",
+   "href": "https://companiesmarketcap.com/airbnb/marketcap/"
+  },
+  "ceg": {
+   "cap": 87216488448,
+   "name": "Constellation Energy",
+   "href": "https://companiesmarketcap.com/constellation-energy/marketcap/"
+  },
+  "ddog": {
+   "cap": 67348877312,
+   "name": "Datadog",
+   "href": "https://companiesmarketcap.com/datadog/marketcap/"
+  },
+  "mar": {
+   "cap": 108932087808,
+   "name": "Marriott International",
+   "href": "https://companiesmarketcap.com/marriott-international/marketcap/"
+  },
+  "meli": {
+   "cap": 75007942656,
+   "name": "MercadoLibre",
+   "href": "https://companiesmarketcap.com/mercadolibre/marketcap/"
+  },
+  "snps": {
+   "cap": 77890715648,
+   "name": "Synopsys",
+   "href": "https://companiesmarketcap.com/synopsys/marketcap/"
+  },
+  "mrna": {
+   "cap": 102506676224,
+   "name": "Moderna",
+   "href": "https://companiesmarketcap.com/moderna/marketcap/"
+  },
+  "csx": {
+   "cap": 96520331264,
+   "name": "CSX Corporation",
+   "href": "https://companiesmarketcap.com/csx-corporation/marketcap/"
+  },
+  "app": {
+   "cap": 128383991808,
+   "name": "AppLovin",
+   "href": "https://companiesmarketcap.com/applovin/marketcap/"
+  },
+  "mnst": {
+   "cap": 88381669376,
+   "name": "Monster Beverage",
+   "href": "https://companiesmarketcap.com/monster-beverage/marketcap/"
+  },
+  "ctas": {
+   "cap": 88301559808,
+   "name": "Cintas",
+   "href": "https://companiesmarketcap.com/cintas/marketcap/"
+  },
+  "intu": {
+   "cap": 72888795136,
+   "name": "Intuit",
+   "href": "https://companiesmarketcap.com/intuit/marketcap/"
+  },
+  "lite": {
+   "cap": 52404088832,
+   "name": "Lumentum",
+   "href": "https://companiesmarketcap.com/lumentum/marketcap/"
+  },
+  "regn": {
+   "cap": 105396813824,
+   "name": "Regeneron Pharmaceuticals",
+   "href": "https://companiesmarketcap.com/regeneron-pharmaceuticals/marketcap/"
+  },
+  "mdlz": {
+   "cap": 84216225792,
+   "name": "Mondelez International",
+   "href": "https://companiesmarketcap.com/mondelez/marketcap/"
+  },
+  "dash": {
+   "cap": 74721984512,
+   "name": "DoorDash",
+   "href": "https://companiesmarketcap.com/doordash/marketcap/"
+  },
+  "cmcsa": {
+   "cap": 86822100992,
+   "name": "Comcast",
+   "href": "https://companiesmarketcap.com/comcast/marketcap/"
+  },
+  "rost": {
+   "cap": 65497473024,
+   "name": "Ross Stores",
+   "href": "https://companiesmarketcap.com/ross-stores/marketcap/"
+  },
+  "orly": {
+   "cap": 73042575360,
+   "name": "O'Reilly Automotive",
+   "href": "https://companiesmarketcap.com/o-reilly-automotive/marketcap/"
+  },
+  "aep": {
+   "cap": 70614171648,
+   "name": "American Electric Power",
+   "href": "https://companiesmarketcap.com/american-electric-power/marketcap/"
+  },
+  "hon": {
+   "cap": 73862029312,
+   "name": "Honeywell",
+   "href": "https://companiesmarketcap.com/honeywell/marketcap/"
+  },
+  "mpwr": {
+   "cap": 65336438784,
+   "name": "Monolithic Power Systems",
+   "href": "https://companiesmarketcap.com/monolithic-power-systems/marketcap/"
+  },
+  "fast": {
+   "cap": 62332891136,
+   "name": "Fastenal",
+   "href": "https://companiesmarketcap.com/fastenal/marketcap/"
+  },
+  "pcar": {
+   "cap": 59858395136,
+   "name": "Paccar",
+   "href": "https://companiesmarketcap.com/paccar/marketcap/"
+  },
+  "ter": {
+   "cap": 36782993408,
+   "name": "Teradyne",
+   "href": "https://companiesmarketcap.com/teradyne/marketcap/"
+  },
+  "fang": {
+   "cap": 50911838208,
+   "name": "Diamondback Energy",
+   "href": "https://companiesmarketcap.com/diamondback-energy/marketcap/"
+  },
+  "nxpi": {
+   "cap": 67701436416,
+   "name": "NXP Semiconductors",
+   "href": "https://companiesmarketcap.com/nxp-semiconductors/marketcap/"
+  },
+  "bkr": {
+   "cap": 48571465728,
+   "name": "Baker Hughes",
+   "href": "https://companiesmarketcap.com/baker-hughes/marketcap/"
+  },
+  "alab": {
+   "cap": 35206352896,
+   "name": "Astera Labs",
+   "href": "https://companiesmarketcap.com/astera-labs/marketcap/"
+  },
+  "hona": {
+   "cap": 52284891136,
+   "name": "Honeywell Aerospace",
+   "href": "https://companiesmarketcap.com/honeywell-aerospace/marketcap/"
+  },
+  "adsk": {
+   "cap": 50304802816,
+   "name": "Autodesk",
+   "href": "https://companiesmarketcap.com/autodesk/marketcap/"
+  },
+  "xel": {
+   "cap": 52479655936,
+   "name": "Xcel Energy",
+   "href": "https://companiesmarketcap.com/xcel-energy/marketcap/"
+  },
+  "ccep": {
+   "cap": 53002883072,
+   "name": "Coca-Cola European Partners",
+   "href": "https://companiesmarketcap.com/coca-cola-european-partners/marketcap/"
+  },
+  "tri": {
+   "cap": 47797510144,
+   "name": "Thomson Reuters",
+   "href": "https://companiesmarketcap.com/thomson-reuters/marketcap/"
+  },
+  "kdp": {
+   "cap": 50194944000,
+   "name": "Keurig Dr Pepper",
+   "href": "https://companiesmarketcap.com/keurig-dr-pepper/marketcap/"
+  },
+  "wday": {
+   "cap": 41297760256,
+   "name": "Workday",
+   "href": "https://companiesmarketcap.com/workday/marketcap/"
+  },
+  "exc": {
+   "cap": 47563849728,
+   "name": "Exelon Corporation",
+   "href": "https://companiesmarketcap.com/exelon-corporation/marketcap/"
+  },
+  "idxx": {
+   "cap": 56806473728,
+   "name": "IDEXX Laboratories",
+   "href": "https://companiesmarketcap.com/idexx-laboratories/marketcap/"
+  },
+  "mchp": {
+   "cap": 34013976576,
+   "name": "Microchip Technology",
+   "href": "https://companiesmarketcap.com/microchip-technology/marketcap/"
+  },
+  "payx": {
+   "cap": 41396969472,
+   "name": "Paychex",
+   "href": "https://companiesmarketcap.com/paychex/marketcap/"
+  },
+  "odfl": {
+   "cap": 37482774528,
+   "name": "Old Dominion Freight Line",
+   "href": "https://companiesmarketcap.com/old-dominion-freight-line/marketcap/"
+  },
+  "ttwo": {
+   "cap": 43504672768,
+   "name": "Take-Two Interactive",
+   "href": "https://companiesmarketcap.com/take-2-interactive/marketcap/"
+  },
+  "rklb": {
+   "cap": 37639331840,
+   "name": "Rocket Lab",
+   "href": "https://companiesmarketcap.com/rocket-lab-usa/marketcap/"
+  },
+  "rop": {
+   "cap": 48782376960,
+   "name": "Roper Technologies",
+   "href": "https://companiesmarketcap.com/roper-technologies/marketcap/"
+  },
+  "crwv": {
+   "cap": 26660665344,
+   "name": "CoreWeave",
+   "href": "https://companiesmarketcap.com/coreweave/marketcap/"
+  },
+  "axon": {
+   "cap": 29897207808,
+   "name": "Axon Enterprise",
+   "href": "https://companiesmarketcap.com/axon/marketcap/"
+  },
+  "dxcm": {
+   "cap": 27046397952,
+   "name": "DexCom",
+   "href": "https://companiesmarketcap.com/dexcom/marketcap/"
+  },
+  "gehc": {
+   "cap": 38020268032,
+   "name": "GE HealthCare Technologies",
+   "href": "https://companiesmarketcap.com/ge-healthcare-technologies/marketcap/"
+  },
+  "alny": {
+   "cap": 23664089088,
+   "name": "Alnylam Pharmaceuticals",
+   "href": "https://companiesmarketcap.com/alnylam-pharmaceuticals/marketcap/"
+  },
+  "cprt": {
+   "cap": 26290606080,
+   "name": "Copart",
+   "href": "https://companiesmarketcap.com/copart/marketcap/"
+  },
+  "goog": {
+   "cap": 3463834501120,
+   "name": "Alphabet (Google)",
+   "href": "https://companiesmarketcap.com/alphabet-google/marketcap/"
+  },
+  "adidas": {
+   "cap": 31424600795,
+   "name": "Adidas",
+   "href": "https://companiesmarketcap.com/adidas/marketcap/"
+  },
+  "basf": {
+   "cap": 48986557739,
+   "name": "BASF",
+   "href": "https://companiesmarketcap.com/basf/marketcap/"
+  },
+  "bayer": {
+   "cap": 58783695367,
+   "name": "Bayer",
+   "href": "https://companiesmarketcap.com/bayer/marketcap/"
+  },
+  "beiersdorf": {
+   "cap": 19452213004,
+   "name": "Beiersdorf",
+   "href": "https://companiesmarketcap.com/beiersdorf/marketcap/"
+  },
+  "brenntag": {
+   "cap": 8873945403,
+   "name": "Brenntag",
+   "href": "https://companiesmarketcap.com/brenntag/marketcap/"
+  },
+  "commerzbank": {
+   "cap": 36516054737,
+   "name": "Commerzbank",
+   "href": "https://companiesmarketcap.com/commerzbank/marketcap/"
+  },
+  "continental": {
+   "cap": 15984013115,
+   "name": "Continental",
+   "href": "https://companiesmarketcap.com/continental/marketcap/"
+  },
+  "daimler-truck": {
+   "cap": 37399123842,
+   "name": "Daimler Truck",
+   "href": "https://companiesmarketcap.com/daimler-truck/marketcap/"
+  },
+  "deutsche-borse": {
+   "cap": 61435367293,
+   "name": "Deutsche Börse",
+   "href": "https://companiesmarketcap.com/deutsche-boerse/marketcap/"
+  },
+  "deutsche-telekom": {
+   "cap": 142048497402,
+   "name": "Deutsche Telekom",
+   "href": "https://companiesmarketcap.com/deutsche-telekom/marketcap/"
+  },
+  "e-on": {
+   "cap": 54568094170,
+   "name": "E.ON",
+   "href": "https://companiesmarketcap.com/e-on/marketcap/"
+  },
+  "gea-group": {
+   "cap": 12592965947,
+   "name": "GEA Group",
+   "href": "https://companiesmarketcap.com/gea-group/marketcap/"
+  },
+  "hannover-re": {
+   "cap": 38457317798,
+   "name": "Hannover Rück",
+   "href": "https://companiesmarketcap.com/hannover-rueck/marketcap/"
+  },
+  "heidelberg-materials": {
+   "cap": 36095376198,
+   "name": "HeidelbergCement",
+   "href": "https://companiesmarketcap.com/heidelbergcement/marketcap/"
+  },
+  "infineon-technologies": {
+   "cap": 66258469348,
+   "name": "Infineon",
+   "href": "https://companiesmarketcap.com/infineon/marketcap/"
+  },
+  "mercedes-benz-group": {
+   "cap": 38536855267,
+   "name": "Mercedes-Benz",
+   "href": "https://companiesmarketcap.com/mercedes-benz-group/marketcap/"
+  },
+  "mtu-aero-engines": {
+   "cap": 20131458195,
+   "name": "MTU Aero Engines",
+   "href": "https://companiesmarketcap.com/mtu-aero-engines/marketcap/"
+  },
+  "rwe": {
+   "cap": 51503352717,
+   "name": "RWE",
+   "href": "https://companiesmarketcap.com/rwe/marketcap/"
+  },
+  "scout24": {
+   "cap": 6502369973,
+   "name": "Scout24 (ImmoScout24)",
+   "href": "https://companiesmarketcap.com/scout24/marketcap/"
+  },
+  "siemens-energy": {
+   "cap": 119203590089,
+   "name": "Siemens Energy",
+   "href": "https://companiesmarketcap.com/siemens-energy/marketcap/"
+  },
+  "siemens-healthineers": {
+   "cap": 53974098753,
+   "name": "Siemens Healthineers",
+   "href": "https://companiesmarketcap.com/siemens-healthineers/marketcap/"
+  },
+  "symrise": {
+   "cap": 14710612784,
+   "name": "Symrise",
+   "href": "https://companiesmarketcap.com/symrise/marketcap/"
+  },
+  "volkswagen-group": {
+   "cap": 34751837635,
+   "name": "Volkswagen",
+   "href": "https://companiesmarketcap.com/volkswagen/marketcap/"
+  },
+  "vonovia": {
+   "cap": 16616265447,
+   "name": "Vonovia",
+   "href": "https://companiesmarketcap.com/vonovia/marketcap/"
+  },
+  "zalando": {
+   "cap": 7494411555,
+   "name": "Zalando",
+   "href": "https://companiesmarketcap.com/zalando/marketcap/"
+  },
+  "aixtron": {
+   "cap": 3503789489,
+   "name": "Aixtron",
+   "href": "https://companiesmarketcap.com/aixtron/marketcap/"
+  },
+  "aroundtown": {
+   "cap": 2327855223,
+   "name": "Aroundtown",
+   "href": "https://companiesmarketcap.com/aroundtown/marketcap/"
+  },
+  "aurubis": {
+   "cap": 5712750294,
+   "name": "Aurubis",
+   "href": "https://companiesmarketcap.com/aurubis/marketcap/"
+  },
+  "bechtle": {
+   "cap": 4654028921,
+   "name": "Bechtle",
+   "href": "https://companiesmarketcap.com/bechtle/marketcap/"
+  },
+  "bilfinger": {
+   "cap": 2320736471,
+   "name": "Bilfinger",
+   "href": "https://companiesmarketcap.com/bilfinger/marketcap/"
+  },
+  "cts-eventim": {
+   "cap": 6909251909,
+   "name": "CTS Eventim",
+   "href": "https://companiesmarketcap.com/cts-eventim/marketcap/"
+  },
+  "delivery-hero": {
+   "cap": 12425645325,
+   "name": "Delivery Hero",
+   "href": "https://companiesmarketcap.com/delivery-hero/marketcap/"
+  },
+  "lufthansa": {
+   "cap": 11525693308,
+   "name": "Lufthansa",
+   "href": "https://companiesmarketcap.com/lufthansa/marketcap/"
+  },
+  "freenet": {
+   "cap": 3235776460,
+   "name": "Freenet",
+   "href": "https://companiesmarketcap.com/freenet/marketcap/"
+  },
+  "hensoldt": {
+   "cap": 11482441732,
+   "name": "Hensoldt",
+   "href": "https://companiesmarketcap.com/hensoldt/marketcap/"
+  },
+  "hochtief": {
+   "cap": 28934477290,
+   "name": "Hochtief",
+   "href": "https://companiesmarketcap.com/hochtief/marketcap/"
+  },
+  "jenoptik": {
+   "cap": 2298948741,
+   "name": "Jenoptik",
+   "href": "https://companiesmarketcap.com/jenoptik/marketcap/"
+  },
+  "k-s": {
+   "cap": 2366789295,
+   "name": "K+S",
+   "href": "https://companiesmarketcap.com/k-s/marketcap/"
+  },
+  "kion-group": {
+   "cap": 4522327293,
+   "name": "KION Group",
+   "href": "https://companiesmarketcap.com/kion/marketcap/"
+  },
+  "knorr-bremse": {
+   "cap": 17530848729,
+   "name": "Knorr-Bremse",
+   "href": "https://companiesmarketcap.com/knorr-bremse/marketcap/"
+  },
+  "krones": {
+   "cap": 3565855624,
+   "name": "Krones",
+   "href": "https://companiesmarketcap.com/krones/marketcap/"
+  },
+  "lanxess": {
+   "cap": 1060622933,
+   "name": "Lanxess",
+   "href": "https://companiesmarketcap.com/lanxess/marketcap/"
+  },
+  "leg-immobilien": {
+   "cap": 4553305178,
+   "name": "LEG Immobilien",
+   "href": "https://companiesmarketcap.com/leg-immobilien/marketcap/"
+  },
+  "nemetschek": {
+   "cap": 6849134059,
+   "name": "Nemetschek",
+   "href": "https://companiesmarketcap.com/nemetschek/marketcap/"
+  },
+  "nordex": {
+   "cap": 9837521960,
+   "name": "Nordex",
+   "href": "https://companiesmarketcap.com/nordex/marketcap/"
+  },
+  "puma": {
+   "cap": 3787057701,
+   "name": "PUMA",
+   "href": "https://companiesmarketcap.com/puma/marketcap/"
+  },
+  "rational": {
+   "cap": 7943728239,
+   "name": "Rational AG",
+   "href": "https://companiesmarketcap.com/rational-ag/marketcap/"
+  },
+  "rtl-group": {
+   "cap": 4796815470,
+   "name": "RTL Group",
+   "href": "https://companiesmarketcap.com/rtl-group/marketcap/"
+  },
+  "siltronic": {
+   "cap": 1896284622,
+   "name": "Siltronic",
+   "href": "https://companiesmarketcap.com/siltronic/marketcap/"
+  },
+  "talanx": {
+   "cap": 38376316205,
+   "name": "Talanx",
+   "href": "https://companiesmarketcap.com/talanx/marketcap/"
+  },
+  "thyssenkrupp": {
+   "cap": 7589465419,
+   "name": "Thyssenkrupp",
+   "href": "https://companiesmarketcap.com/thyssenkrupp/marketcap/"
+  },
+  "traton": {
+   "cap": 18273397351,
+   "name": "Traton",
+   "href": "https://companiesmarketcap.com/traton/marketcap/"
+  },
+  "tui": {
+   "cap": 3754066089,
+   "name": "TUI",
+   "href": "https://companiesmarketcap.com/tui/marketcap/"
+  },
+  "united-internet": {
+   "cap": 4762761259,
+   "name": "United Internet",
+   "href": "https://companiesmarketcap.com/united-internet/marketcap/"
+  },
+  "wacker-chemie": {
+   "cap": 4226825876,
+   "name": "Wacker Chemie",
+   "href": "https://companiesmarketcap.com/wacker-chemie/marketcap/"
+  },
+  "abbv": {
+   "cap": 511813255168,
+   "name": "AbbVie",
+   "href": "https://companiesmarketcap.com/abbvie/marketcap/"
+  },
+  "abt": {
+   "cap": 179792855040,
+   "name": "Abbott Laboratories",
+   "href": "https://companiesmarketcap.com/abbott-laboratories/marketcap/"
+  },
+  "acn": {
+   "cap": 151600955392,
+   "name": "Accenture",
+   "href": "https://companiesmarketcap.com/accenture/marketcap/"
+  },
+  "axp": {
+   "cap": 207227387904,
+   "name": "American Express",
+   "href": "https://companiesmarketcap.com/american-express/marketcap/"
+  },
+  "ba": {
+   "cap": 134312337408,
+   "name": "Boeing",
+   "href": "https://companiesmarketcap.com/boeing/marketcap/"
+  },
+  "bac": {
+   "cap": 322929786880,
+   "name": "Bank of America",
+   "href": "https://companiesmarketcap.com/bank-of-america/marketcap/"
+  },
+  "bmy": {
+   "cap": 132620288000,
+   "name": "Bristol-Myers Squibb",
+   "href": "https://companiesmarketcap.com/bristol-myers-squibb/marketcap/"
+  },
+  "brk-b": {
+   "cap": 1236364034048,
+   "name": "Berkshire Hathaway",
+   "href": "https://companiesmarketcap.com/berkshire-hathaway/marketcap/"
+  },
+  "c": {
+   "cap": 192980287488,
+   "name": "Citigroup",
+   "href": "https://companiesmarketcap.com/citigroup/marketcap/"
+  },
+  "cat": {
+   "cap": 268351537152,
+   "name": "Caterpillar",
+   "href": "https://companiesmarketcap.com/caterpillar/marketcap/"
+  },
+  "cop": {
+   "cap": 162370076672,
+   "name": "ConocoPhillips",
+   "href": "https://companiesmarketcap.com/conocophillips/marketcap/"
+  },
+  "cvs": {
+   "cap": 110098759680,
+   "name": "CVS Health",
+   "href": "https://companiesmarketcap.com/cvs-health/marketcap/"
+  },
+  "cvx": {
+   "cap": 414270652416,
+   "name": "Chevron",
+   "href": "https://companiesmarketcap.com/chevron/marketcap/"
+  },
+  "emr": {
+   "cap": 91605229568,
+   "name": "Emerson",
+   "href": "https://companiesmarketcap.com/emerson/marketcap/"
+  },
+  "fdx": {
+   "cap": 75946164224,
+   "name": "FedEx",
+   "href": "https://companiesmarketcap.com/fedex/marketcap/"
+  },
+  "gd": {
+   "cap": 101904056320,
+   "name": "General Dynamics",
+   "href": "https://companiesmarketcap.com/general-dynamics/marketcap/"
+  },
+  "gm": {
+   "cap": 71187136512,
+   "name": "General Motors",
+   "href": "https://companiesmarketcap.com/general-motors/marketcap/"
+  },
+  "gs": {
+   "cap": 236372148224,
+   "name": "Goldman Sachs",
+   "href": "https://companiesmarketcap.com/goldman-sachs/marketcap/"
+  },
+  "hd": {
+   "cap": 356023697408,
+   "name": "Home Depot",
+   "href": "https://companiesmarketcap.com/home-depot/marketcap/"
+  },
+  "mmm": {
+   "cap": 99232743424,
+   "name": "3M",
+   "href": "https://companiesmarketcap.com/3m/marketcap/"
+  },
+  "mo": {
+   "cap": 131877273600,
+   "name": "Altria Group",
+   "href": "https://companiesmarketcap.com/altria-group/marketcap/"
+  },
+  "t": {
+   "cap": 154265239552,
+   "name": "AT&T",
+   "href": "https://companiesmarketcap.com/att/marketcap/"
+  },
+  "bmw-xetra": {
+   "cap": 36753764266,
+   "name": "BMW",
+   "href": "https://companiesmarketcap.com/bmw/marketcap/"
+  },
+  "fre-xetra": {
+   "cap": 32487415618,
+   "name": "Fresenius",
+   "href": "https://companiesmarketcap.com/fresenius/marketcap/"
+  },
+  "mrk-xetra": {
+   "cap": 74880504876,
+   "name": "Merck KGaA",
+   "href": "https://companiesmarketcap.com/merck-kgaa/marketcap/"
+  },
+  "hen3-xetra": {
+   "cap": 39143189263,
+   "name": "Henkel",
+   "href": "https://companiesmarketcap.com/henkel/marketcap/"
+  },
+  "pah3-xetra": {
+   "cap": 7692739456,
+   "name": "Porsche SE",
+   "href": "https://companiesmarketcap.com/porsche-se/marketcap/"
+  },
+  "deutsche-bank": {
+   "cap": 60295331840,
+   "name": "Deutsche Bank",
+   "href": "https://companiesmarketcap.com/deutsche-bank/marketcap/"
+  },
+  "fresenius-medical-care": {
+   "cap": 10754067456,
+   "name": "Fresenius Medical Care",
+   "href": "https://companiesmarketcap.com/fresenius-medical-care/marketcap/"
+  },
+  "qiagen": {
+   "cap": 10159629312,
+   "name": "Qiagen",
+   "href": "https://companiesmarketcap.com/qiagen/marketcap/"
+  },
+  "googl": {
+   "cap": 3463834501120,
+   "name": "Alphabet (Google)",
+   "href": "https://companiesmarketcap.com/alphabet-google/marketcap/"
+  }
+ }
+}

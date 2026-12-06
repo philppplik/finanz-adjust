@@ -44,7 +44,9 @@
     "exchange": "Nasdaq",
     "currency": "USD",
     "aliases": [
-      "Alphabet Inc."
+      "Alphabet Inc.",
+      "Google",
+      "Google Inc."
     ],
     "source": "https://www.sec.gov/files/company_tickers_exchange.json",
     "verified": "19.10.2026",
@@ -101,7 +103,9 @@
     "exchange": "Nasdaq",
     "currency": "USD",
     "aliases": [
-      "Meta Platforms, Inc."
+      "Meta Platforms, Inc.",
+      "Facebook",
+      "Facebook Inc."
     ],
     "source": "https://www.sec.gov/files/company_tickers_exchange.json",
     "verified": "19.10.2026",
@@ -462,7 +466,8 @@
     "exchange": "Nasdaq",
     "currency": "USD",
     "aliases": [
-      "Strategy Inc"
+      "Strategy Inc",
+      "MicroStrategy"
     ],
     "source": "https://www.sec.gov/files/company_tickers_exchange.json",
     "verified": "19.10.2026",
@@ -2026,7 +2031,9 @@
     "exchange": "Nasdaq",
     "currency": "USD",
     "aliases": [
-      "Alphabet Inc."
+      "Alphabet Inc.",
+      "Google",
+      "Google Inc."
     ],
     "source": "https://www.sec.gov/files/company_tickers_exchange.json",
     "verified": "19.10.2026",
@@ -2330,7 +2337,8 @@
     "exchange": "Xetra",
     "currency": "EUR",
     "aliases": [
-      "HEIDELBERG MATERIALS AG"
+      "HEIDELBERG MATERIALS AG",
+      "HeidelbergCement"
     ],
     "source": "https://en.wikipedia.org/wiki/DAX",
     "verified": "19.10.2026",

@@ -1960,6 +1960,42 @@
           "a": "Ausschüttungen sind kein kostenloser Zusatzgewinn: Vermögen verlässt den Fonds. Für den Vergleich zählt die Gesamtentwicklung."
         }
       ]
+    },
+    {
+      "slug": "marktkapitalisierung",
+      "term": "Marktkapitalisierung",
+      "category": "Aktien & Börse",
+      "short": "Die Marktkapitalisierung ist der Börsenwert eines Unternehmens: Kurs pro Aktie mal Anzahl der ausstehenden Aktien.",
+      "explain": "Sie ordnet Unternehmen nach Größe ein, etwa als Mega, Large, Mid oder Small Cap. Der Wert verändert sich mit jedem Kurs und sagt nichts über Schulden oder Substanz aus.",
+      "caution": "Die Größenklasse ist eine Einordnung, keine Qualitätsaussage oder Empfehlung. Aktien kleiner Unternehmen schwanken oft stärker und werden dünner gehandelt.",
+      "related": [
+        "was-ist-eine-aktie",
+        "boersenindex",
+        "diversifikation"
+      ],
+      "aliases": [
+        "Börsenwert",
+        "Market Cap"
+      ],
+      "sources": [
+        {
+          "name": "Wiener Börse: Börsenlexikon",
+          "url": "https://www.wienerborse.at/wissen/boersenlexikon/buchstabe-m/marktkapitalisierung/",
+          "section": "Marktkapitalisierung",
+          "checked": "2026-12-06"
+        }
+      ],
+      "verified": "2026-12-06",
+      "faq": [
+        {
+          "q": "Wie wird die Marktkapitalisierung berechnet?",
+          "a": "Kurs pro Aktie mal Anzahl der ausstehenden Aktien."
+        },
+        {
+          "q": "Was sagen Größenklassen wie Large Cap aus?",
+          "a": "Sie ordnen Unternehmen nur der Größe nach ein. Es ist keine Bewertung und keine Empfehlung."
+        }
+      ]
     }
   ]
 }
