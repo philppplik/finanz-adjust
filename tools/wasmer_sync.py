@@ -30,7 +30,11 @@ r = rc('copyto', remote + '/.manifest.json', tmp + '/old.json', check=False)
 if r.returncode == 0 and os.path.exists(tmp + '/old.json'):
     old = json.load(open(tmp + '/old.json'))
 changed = sorted(k for k, v in new.items() if old.get(k) != v)
-deleted = sorted(k for k in old if k not in new)
+# Self-healing: auch Dateien loeschen, die im Bucket liegen, aber im Manifest fehlen
+# (z. B. wenn ein frueherer Lauf nach dem Manifest-Update teilweise fehlschlug).
+r = rc('lsf', remote, '-R', '--files-only', check=False)
+remote_files = set(r.stdout.splitlines()) if r.returncode == 0 else set(old)
+deleted = sorted(k for k in (set(old) | remote_files) if k not in new and k not in SKIP)
 print(f'files {len(new)}, changed/new {len(changed)}, deleted {len(deleted)}', flush=True)
 if dry: sys.exit(0)
 if changed:
@@ -39,6 +43,15 @@ if changed:
 if deleted:
     open(tmp + '/del.txt', 'w').write('\n'.join(deleted) + '\n')
     rc('delete', remote, '--files-from', tmp + '/del.txt', '--transfers', '8', check=False)
+if deleted:
+    # Verify: nach dem Loeschen duerfen keine verbliebenen Dateien fehlen.
+    r = rc('lsf', remote, '-R', '--files-only', check=False)
+    if r.returncode == 0:
+        left = [k for k in r.stdout.splitlines() if k not in new and k not in SKIP]
+        if left:
+            print(f'WARN: {len(left)} orphan files remain, retry delete', flush=True)
+            open(tmp + '/del2.txt', 'w').write('\n'.join(left) + '\n')
+            rc('delete', remote, '--files-from', tmp + '/del2.txt', '--transfers', '8', check=False)
 json.dump(new, open(tmp + '/new.json', 'w'))
 rc('copyto', tmp + '/new.json', remote + '/.manifest.json')
 print('sync done', flush=True)
