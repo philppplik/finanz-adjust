@@ -32,26 +32,50 @@ if r.returncode == 0 and os.path.exists(tmp + '/old.json'):
 changed = sorted(k for k, v in new.items() if old.get(k) != v)
 # Self-healing: auch Dateien loeschen, die im Bucket liegen, aber im Manifest fehlen
 # (z. B. wenn ein frueherer Lauf nach dem Manifest-Update teilweise fehlschlug).
-r = rc('lsf', remote, '-R', '--files-only', check=False)
-remote_files = set(r.stdout.splitlines()) if r.returncode == 0 else set(old)
-deleted = sorted(k for k in (set(old) | remote_files) if k not in new and k not in SKIP)
-print(f'files {len(new)}, changed/new {len(changed)}, deleted {len(deleted)}', flush=True)
-if dry: sys.exit(0)
-if changed:
+# Streaming-Heilung: Listing und Loeschung laufen in Baendern parallel, damit
+# auch bei sehr grossem Bucket (Listing allein kann das Step-Timeout sprengen)
+# jeder Lauf realen Fortschritt macht und der naechste Lauf fortsetzt.
+known = set(new) | SKIP
+remote_seen = set()
+orphan_count = 0
+batch = []
+def flush_delete(batch, tmp, tag):
+    if not batch: return
+    p = os.path.join(tmp, tag + '.txt')
+    open(p, 'w').write('\n'.join(batch) + '\n')
+    rc('delete', remote, '--files-from', p, '--transfers', '32', check=False)
+print(f'files {len(new)}, changed/new {len(changed)}', flush=True)
+if changed and not dry:
     open(tmp + '/list.txt', 'w').write('\n'.join(changed) + '\n')
     rc('copy', out, remote, '--files-from', tmp + '/list.txt', ('--size-only' if not old else '--ignore-times'), '--no-traverse', '--transfers', '8', '--checkers', '8')
-if deleted:
-    open(tmp + '/del.txt', 'w').write('\n'.join(deleted) + '\n')
-    rc('delete', remote, '--files-from', tmp + '/del.txt', '--transfers', '8', check=False)
-if deleted:
-    # Verify: nach dem Loeschen duerfen keine verbliebenen Dateien fehlen.
-    r = rc('lsf', remote, '-R', '--files-only', check=False)
-    if r.returncode == 0:
-        left = [k for k in r.stdout.splitlines() if k not in new and k not in SKIP]
-        if left:
-            print(f'WARN: {len(left)} orphan files remain, retry delete', flush=True)
-            open(tmp + '/del2.txt', 'w').write('\n'.join(left) + '\n')
-            rc('delete', remote, '--files-from', tmp + '/del2.txt', '--transfers', '8', check=False)
+    print('upload done', flush=True)
+if dry: sys.exit(0)
+proc = subprocess.Popen(['rclone', 'lsf', remote, '-R', '--files-only', '--retries', '3'],
+                        env=env, stdout=subprocess.PIPE, text=True)
+bn = 0
+for line in proc.stdout:
+    k = line.rstrip('\n')
+    if not k: continue
+    remote_seen.add(k)
+    if k not in known:
+        orphan_count += 1
+        batch.append(k)
+        if len(batch) >= 500:
+            bn += 1
+            flush_delete(batch, tmp, f'del{bn}')
+            print(f'deleted batch {bn} (500)', flush=True)
+            batch = []
+proc.wait()
+if proc.returncode != 0:
+    print('WARN: lsf abgebrochen, Loeschen der bisherigen Baende bleibt wirksam', flush=True)
+flush_delete(batch, tmp, f'del{bn+1}')
+# Manifest-basierte Reste (aeltere Manifeste), falls Listing unvollstaendig war
+rest = sorted(k for k in set(old) if k not in known and k not in remote_seen)
+if rest:
+    print(f'{len(rest)} orphans from old manifest only, deleting', flush=True)
+    for i in range(0, len(rest), 500):
+        flush_delete(rest[i:i+500], tmp, f'delm{i//500}')
+print(f'orphans deleted this run: {orphan_count + len(rest)}', flush=True)
 json.dump(new, open(tmp + '/new.json', 'w'))
 rc('copyto', tmp + '/new.json', remote + '/.manifest.json')
 print('sync done', flush=True)
