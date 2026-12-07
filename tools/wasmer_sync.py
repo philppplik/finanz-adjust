@@ -69,8 +69,10 @@ if maint and os.path.exists(listf):
     for i in range(0, len(dl), 500):
         p = os.path.join(tmp, f'dellist{i//500}.txt')
         open(p, 'w').write('\n'.join(dl[i:i+500]) + '\n')
-        rc('delete', remote, '--files-from', p, '--transfers', '32', check=False)
-        print(f'list batch {i//500} done', flush=True)
+        r = rc('delete', remote, '--files-from', p, '--no-traverse', '--transfers', '32', check=False)
+        print(f'list batch {i//500} rc={r.returncode}', flush=True)
+        if r.returncode != 0:
+            print((r.stderr or '')[-1500:], flush=True)
 proc = subprocess.run(del_cmd, env=env, capture_output=True, text=True)
 sys.stderr.write(proc.stderr[-4000:])
 print(f'delete rc={proc.returncode}', flush=True)
