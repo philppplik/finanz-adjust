@@ -26,6 +26,7 @@ if os.path.exists('MAINTENANCE'):
     open(OUT+'/index.html','w').write(_m)
     open(OUT+'/404.html','w').write(_m)
     open(OUT+'/CNAME','w').write('finanz-adjust.de\n'); open(OUT+'/.nojekyll','w').write('')
+    open(OUT+'/indexnow-urls.txt','w').write('')
     print('maintenance mode: minimal output written'); raise SystemExit(0)
 
 if os.path.isdir('../images'):
