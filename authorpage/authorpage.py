@@ -7,6 +7,13 @@ Idempotent: safe to run on every build.
 """
 import sys, os, re, json, glob, html, shutil, datetime
 
+# Maintenance mode (Compliance, 07.12.2026): solange site/MAINTENANCE existiert,
+# keine Autorseite erzeugen und keine Artikel verlinken (Wartungsausgabe bleibt namenlos).
+if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site', 'MAINTENANCE')):
+    print('maintenance mode: author page skipped')
+    sys.exit(0)
+
+
 PID = 'https://philipp-paulik.de/#person'
 PORTFOLIO = 'https://philipp-paulik.de/'
 IMG = 'philipp-paulik-portrait-bibliothek-gruene-lampen'
