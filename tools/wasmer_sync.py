@@ -45,21 +45,23 @@ if dry: sys.exit(0)
 # Heilung per purge mit Excludes: purge loescht beim Durchlaufen (streaming),
 # haengt also nicht wie ein gepuffertes Gesamt-Listing. -vv/--stats macht
 # Fortschritt und Fehler im Actions-Log sichtbar.
-purge_cmd = ['rclone', 'purge', remote, '--retries', '3', '--low-level-retries', '2',
-             '--contimeout', '15s', '--timeout', '60s', '--transfers', '32', '--checkers', '32',
-             '-vv', '--stats', '30s', '--stats-one-line']
+# rclone delete loescht nur Dateien, unterstuetzt Excludes und loescht beim
+# Durchlaufen (kein gepuffertes Gesamt-Listing). -vv/--stats zeigt im Log,
+# ob das Wasmer-Listing laeuft oder haengt.
+del_cmd = ['rclone', 'delete', remote, '--retries', '1', '--low-level-retries', '2',
+           '--contimeout', '10s', '--timeout', '45s', '--transfers', '32', '--checkers', '8',
+           '-vv', '--stats', '15s', '--stats-one-line', '--rmdirs']
 for k in keep:
-    purge_cmd += ['--exclude', k]
+    del_cmd += ['--exclude', k]
 if old:
-    # Zusaetzlich Reste aus dem Vorgaenger-Manifest, die evtl. nicht mehr gelistet werden.
     gone = sorted(k for k in old if k not in set(new) and k not in SKIP)
     for i in range(0, len(gone), 500):
         p = os.path.join(tmp, f'delm{i//500}.txt')
         open(p, 'w').write('\n'.join(gone[i:i+500]) + '\n')
         rc('delete', remote, '--files-from', p, '--transfers', '32', check=False)
-proc = subprocess.run(purge_cmd, env=env, capture_output=True, text=True)
+proc = subprocess.run(del_cmd, env=env, capture_output=True, text=True)
 sys.stderr.write(proc.stderr[-4000:])
-print(f'purge rc={proc.returncode}', flush=True)
+print(f'delete rc={proc.returncode}', flush=True)
 json.dump(new, open(tmp + '/new.json', 'w'))
 rc('copyto', tmp + '/new.json', remote + '/.manifest.json')
 print('sync done', flush=True)
