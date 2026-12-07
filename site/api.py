@@ -103,7 +103,7 @@ def api_docs_inner(base):
     ])
     return ('<div class="art"><h1>Partner-API (JSON)</h1>'
             '<p>Die Artikel von finanz adjust stehen Partnern als stabile, statische JSON-Dateien zur Verfügung. '
-            'Die Dateien werden bei jedem Site-Build neu erzeugt. CORS ist offen (<code>Access-Control-Allow-Origin: *</code>), ein API-Schlüssel ist nicht nötig.</p>'
+            'Die Dateien werden bei jedem Site-Build neu erzeugt und sind öffentlich abrufbar, ein API-Schlüssel ist nicht nötig. Serverseitiger Abruf (CMS, Reader, Backend) funktioniert ohne Weiteres; für direkte Browser-Fetches von fremden Webseiten wird derzeit kein CORS-Header gesendet — dafür steht das <a href="/embed-rss-feed/">Einbettungs-Widget</a> bereit.</p>'
             '<h2>Endpunkte (Version 1, eingefroren)</h2><ul>'
             '<li><code><a href="/api/v1/articles.json">/api/v1/articles.json</a></code> - alle Artikel, neueste zuerst.</li>'
             '<li><code><a href="/api/v1/articles-no-overview.json">/api/v1/articles-no-overview.json</a></code> - ohne die Nachrichten-Überblicke (serverseitig ausgeschlossen).</li>'
@@ -138,7 +138,7 @@ def build(arts, page, out, base, pubdate, mdate):
             json.dump(check(pl), f, ensure_ascii=False, indent=1)
             f.write('\n')
     page('/api/', 'Partner-API (JSON) | finanz adjust',
-         'Stabile JSON-Schnittstelle der Artikel von finanz adjust für Partner: /api/v1/articles.json, ohne Überblicke und die fünf neuesten. Version 1 eingefroren, CORS offen.',
+         'Stabile JSON-Schnittstelle der Artikel von finanz adjust für Partner: /api/v1/articles.json, ohne Überblicke und die fünf neuesten. Version 1 eingefroren.',
          api_docs_inner(base), crumbs=[('/api/', 'API')])
     page(EMBED_PATH, 'RSS-Feed einbetten | finanz adjust',
          'Finanznachrichten von finanz adjust einbetten: RSS-Feed-Adresse für Reader und CMS plus skriptfreies iframe-Widget.',
