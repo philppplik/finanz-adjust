@@ -1,0 +1,29 @@
+{
+  "slug": "glossar-rsi",
+  "title": "Glossar: RSI - der Tacho für überhitzte und abgekühlte Märkte",
+  "description": "Beim Bitcoin-Crash fiel der Relative-Stärke-Index auf einen Rekordwert. Was der RSI misst, wie man ihn liest - und warum er kein Kauf- oder Verkaufssignal per se ist.",
+  "section": "glossar",
+  "date": "2026-12-07T08:15:00+01:00",
+  "image": "/images/glossar-rsi.jpg",
+  "body": "<p>Als Bitcoin vergangene Woche abstürzte, war in Marktberichten oft vom RSI die Rede: Der Relative-Stärke-Index der Kryptowährung sei auf den niedrigsten je gemessenen Tageswert gefallen, sagte Matthew Maley, Chefstratege bei Miller Tabak. Was steckt hinter dieser Kennzahl?</p>\n<h2>Was der RSI misst</h2>\n<p>Der Relative Strength Index ist eine Kennzahl der technischen Analyse, die J. Welles Wilder 1978 vorstellte, wie das Gabler Banklexikon erklärt. Er basiert auf Schlusskursen und soll anzeigen, inwieweit ein Markt \"überkauft\" oder \"überverkauft\" ist. Konkret setzt der RSI die durchschnittlichen Kursgewinne eines Zeitraums ins Verhältnis zu den durchschnittlichen Kursverlusten und normiert das Ergebnis auf eine Skala von 0 bis 100. Ein Wert von 50 bedeutet: Gewinne und Verluste halten sich die Waage. Je näher der Wert an 100 rückt, desto stärker dominieren die Gewinner-Tage - je näher an 0, desto stärker die Verlierer.</p>\n<h2>Wie man die Werte liest</h2>\n<p>Als Faustregel gelten laut Gabler die Marken 70 und 30: Liegt der RSI über 70, gilt ein Markt als überkauft - der Anstieg könnte sich überhitzt haben. Liegt er unter 30, gilt er als überverkauft - der Rückgang könnte übertrieben sein. Die Grenzen sind allerdings nicht starr: Bei sehr schwankungsfreudigen Anlagen nutzen Analysten eher 80 und 20, bei ruhigen Werten 60 und 40. Beim Bitcoin-Crash der vergangenen Woche war der RSI weit unter diese Bereiche gefallen - ein Zeichen dafür, wie einseitig der Ausverkauf war. In solchen Phasen sind kräftige Gegenbewegungen häufig, wie der Sprung zurück über 48.000 Dollar am Montagmorgen zeigt.</p>\n<h2>Was der RSI nicht kann</h2>\n<p>Wichtig: Der RSI blickt nur zurück. Er sagt etwas über Tempo und Ausmaß der jüngsten Bewegung, aber nichts über die Zukunft. Ein überverkaufter Markt kann weiter fallen, ein überkaufter weiter steigen - oft lange. Das Gabler Banklexikon weist darauf hin, dass Wilder die Signale vor allem zum Glattstellen bestehender Positionen gedacht hatte, nicht als Einsteigssignal. Für langfristige Anleger ist der RSI ohnehin eher ein Randthema - er richtet sich an kurzfristig orientierte Trader. Aber wenn du das nächste Mal liest, ein Markt sei \"überverkauft\", weißt du: Gemeint ist, dass die Verkäufe zuletzt ungewöhnlich einseitig waren - nicht mehr und nicht weniger.</p>",
+  "sources": [
+    {
+      "title": "Gabler Banklexikon: Relative Strength Index - Definition",
+      "url": "https://www.gabler-banklexikon.de/definition/relative-strength-index-60902"
+    },
+    {
+      "title": "Coinzeitung: Bitcoin springt zurück über 47.000 Dollar",
+      "url": "https://coinzeitung.com/bitcoin-springt-zurueck-ueber-47000-dollar/"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist der RSI?",
+      "a": "Der Relative Strength Index ist eine Kennzahl der technischen Analyse (vorgestellt 1978 von J. Welles Wilder), die Gewinn- und Verlusttage ins Verhältnis setzt und auf einer Skala von 0 bis 100 anzeigt, ob ein Markt als überkauft oder überverkauft gilt (Gabler Banklexikon)."
+    },
+    {
+      "q": "Ab wann gilt ein Markt als überverkauft?",
+      "a": "Als Faustregel gilt ein RSI unter 30 als überverkauft, über 70 als überkauft. Die Grenzen sind nicht starr: Bei sehr schwankungsfreudigen Anlagen nutzen Analysten eher 80 und 20 (Gabler Banklexikon)."
+    }
+  ]
+}

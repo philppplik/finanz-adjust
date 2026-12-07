@@ -1,0 +1,33 @@
+{
+  "slug": "krypto-ecke-2026-12-07",
+  "title": "Krypto-Ecke: Bitcoin springt zurück über 48.000 Dollar - Entwarnung der KI-Labore wirkt",
+  "description": "Nach der schwächsten Woche seit Juni 2022 erholt sich Bitcoin deutlich. Die KI-Firmen OpenAI und Anthropic gaben am Wochenende Entwarnung bei der Verschlüsselung. Die aktuellen Kurse und Hintergründe.",
+  "section": "krypto",
+  "date": "2026-12-07T08:15:00+01:00",
+  "image": "/images/krypto-ecke-2026-12-07.jpg",
+  "body": "<p>Kräftige Gegenbewegung am Kryptomarkt: Am Montagmorgen notierte Bitcoin zum Abrufzeitpunkt um 7:50 Uhr (Datenstand CoinGecko) bei 48.369 US-Dollar - ein Plus von 10,6 Prozent binnen 24 Stunden (24-Stunden-Veränderung auf US-Dollar-Basis). In Euro entspricht das 44.668. Damit setzt sich die Erholung fort, die am Wochenende begonnen hatte: Am Samstag war der Kurs laut CoinDesk noch bis auf 40.844 Dollar gefallen, nach Angaben von CNBC der tiefste Stand seit fast drei Jahren.</p>\n<h2>Ethereum und Solana</h2>\n<p>Ethereum (ETH) stand bei 1.495,63 Dollar (1.381,19 Euro), 7,6 Prozent im Plus, Solana (SOL) bei 62,09 Dollar (57,34 Euro), 6,0 Prozent im Plus. Alle Angaben: CoinGecko, Abruf am 7. Dezember 2026 um 7:50 Uhr.</p>\n<h2>Was die Erholung auslöste</h2>\n<p>Treiber ist eine gemeinsame Erklärung der KI-Firmen OpenAI und Anthropic vom Samstag, wie die Coinzeitung berichtete. Die beiden Unternehmen bestätigten darin, dass ihre noch unveröffentlichten Modelle Schwachstellen in Teilen der Internet-Verschlüsselung gefunden haben - genau jene Funde, auf die sich die Warnung der US-Sicherheitsbehörde NSA vom 2. Dezember bezog. Zugleich stellten sie klar: Die Schwachstellen lägen in der zugrundeliegenden Mathematik und hätten schon immer existiert; sie beträfen nicht die neuen Post-Quanten-Standards der US-Normungsbehörde NIST und seien keine unmittelbare Gefahr für die Öffentlichkeit. Beide Firmen ziehen die Umstellung ihrer eigenen Systeme auf die erste Jahreshälfte 2027 vor.</p>\n<h2>Die Wunde bleibt sichtbar</h2>\n<p>Trotz des Sprungs: Auf Wochensicht liegt Bitcoin laut CoinGecko weiter rund 20 Prozent im Minus. Mit gut 23 Prozent Verlust war die vergangene Woche laut CoinDesk die schwächste seit Juni 2022, als der Krypto-Hedgefonds Three Arrows Capital zusammenbrach. Die Marktkapitalisierung aller Bitcoins rutschte nach Angaben von CoinMarketCap zeitweise unter eine Billion Dollar, nach mehr als 2,5 Billionen in der Spitze (tagesschau). Und das Stimmungsbarometer Fear-and-Greed-Index steht laut Alternative.me bei 6 von 100 - extreme Angst. Hinzu kommt ein neuer Bericht: Die NSA erwägt einem Reuters-Bericht vom Sonntag zufolge Auflagen für KI-Firmen, die an sensibler Kryptografie forschen; die Agentur beruft sich auf zwei anonyme Quellen, offiziell bestätigt ist das nicht.</p>\n<h2>Einordnung für Einsteiger</h2>\n<p>Solche Gegenbewegungen nach einem Crash sind typisch - sie bedeuten aber nicht, dass der Boden erreicht ist. Der nächste Prüfstein kommt schon am Mittwoch mit der Fed-Zinsentscheidung (20:00 Uhr). Höhere Zinsen machen riskante Anlagen tendenziell weniger attraktiv. Rechne mit starken Schwankungen in beide Richtungen und investiere nur Geld, dessen Verlust du verkraften würdest.</p>",
+  "sources": [
+    {
+      "title": "CoinGecko: Aktuelle Kurse von Bitcoin, Ethereum und Solana",
+      "url": "https://www.coingecko.com/"
+    },
+    {
+      "title": "Coinzeitung: Bitcoin springt zurück über 47.000 Dollar - Entwarnung der KI-Labore wirkt",
+      "url": "https://coinzeitung.com/bitcoin-springt-zurueck-ueber-47000-dollar/"
+    },
+    {
+      "title": "Tagesschau: Marktbericht - Fed-Zinsentscheid macht Anleger unruhig",
+      "url": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-bitcoin-fed-zinsentscheid-100.html"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wo steht Bitcoin gerade?",
+      "a": "Am Montagmorgen (7. Dezember 2026, 7:50 Uhr, CoinGecko) notierte Bitcoin bei 48.369 US-Dollar beziehungsweise 44.668 Euro, 10,6 Prozent mehr als 24 Stunden zuvor. Am Samstag lag das Wochenendtief laut CoinDesk bei 40.844 Dollar."
+    },
+    {
+      "q": "Warum erholt sich Bitcoin?",
+      "a": "OpenAI und Anthropic erklärten am Samstag, die von ihren Modellen gefundenen Verschlüsselungsschwächen existierten schon immer, beträfen nicht die neuen Post-Quanten-Standards und seien keine unmittelbare Gefahr. Das nahm der Panik die Spitze (Coinzeitung)."
+    }
+  ]
+}
