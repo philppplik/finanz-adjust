@@ -59,6 +59,18 @@ if old:
         p = os.path.join(tmp, f'delm{i//500}.txt')
         open(p, 'w').write('\n'.join(gone[i:i+500]) + '\n')
         rc('delete', remote, '--files-from', p, '--transfers', '32', check=False)
+# Deterministische Liste (aus Repo-Historie rekonstruiert): loescht bekannte
+# Alt-Pfade ohne Bucket-Listing. Nur im Maintenance-Modus aktiv.
+maint = os.path.exists(os.path.join(os.path.dirname(out), 'MAINTENANCE'))
+listf = os.path.join(os.path.dirname(out), 'maintenance-delpaths.txt')
+if maint and os.path.exists(listf):
+    dl = [l.strip() for l in open(listf) if l.strip() and l.strip() not in set(new) and l.strip() not in SKIP]
+    print(f'maintenance list delete: {len(dl)} paths', flush=True)
+    for i in range(0, len(dl), 500):
+        p = os.path.join(tmp, f'dellist{i//500}.txt')
+        open(p, 'w').write('\n'.join(dl[i:i+500]) + '\n')
+        rc('delete', remote, '--files-from', p, '--transfers', '32', check=False)
+        print(f'list batch {i//500} done', flush=True)
 proc = subprocess.run(del_cmd, env=env, capture_output=True, text=True)
 sys.stderr.write(proc.stderr[-4000:])
 print(f'delete rc={proc.returncode}', flush=True)
