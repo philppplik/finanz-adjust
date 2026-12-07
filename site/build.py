@@ -18,6 +18,16 @@ def mhref(q):
     if h: return h
     return '/maerkte/#devisen' if q['grp']=='FX' else '/maerkte/#%s'%mid(q)
 OUT='out'; shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT+'/berichte')
+# Maintenance mode (Compliance, 07.12.2026): solange site/MAINTENANCE existiert,
+# wird nur eine schlichte Wartungsseite gebaut (alle Pfade -> 404.html bzw. index.html).
+# Rueckschaltung: site/MAINTENANCE loeschen (Revert), normaler Build stellt alles wieder her.
+if os.path.exists('MAINTENANCE'):
+    _m='<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wartungsarbeiten</title><meta name="robots" content="noindex,nofollow,noarchive"></head><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:#f5f5f4;color:#1c1917"><h1 style="font-weight:600">Wartungsarbeiten</h1></body></html>'
+    open(OUT+'/index.html','w').write(_m)
+    open(OUT+'/404.html','w').write(_m)
+    open(OUT+'/CNAME','w').write('finanz-adjust.de\n'); open(OUT+'/.nojekyll','w').write('')
+    print('maintenance mode: minimal output written'); raise SystemExit(0)
+
 if os.path.isdir('../images'):
     from img_opt import copy_images_optimized
     copy_images_optimized('../images',OUT+'/images')
