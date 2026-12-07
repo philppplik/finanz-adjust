@@ -50,7 +50,7 @@ if changed and not dry:
     rc('copy', out, remote, '--files-from', tmp + '/list.txt', ('--size-only' if not old else '--ignore-times'), '--no-traverse', '--transfers', '8', '--checkers', '8')
     print('upload done', flush=True)
 if dry: sys.exit(0)
-proc = subprocess.Popen(['rclone', 'lsf', remote, '-R', '--files-only', '--retries', '3'],
+proc = subprocess.Popen(['rclone', 'lsf', remote, '-R', '--files-only', '--fast-list', '--retries', '3'],
                         env=env, stdout=subprocess.PIPE, text=True)
 bn = 0
 for line in proc.stdout:
