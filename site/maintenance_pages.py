@@ -4,6 +4,7 @@
 # Wird NUR aus dem Maintenance-Zweig von build.py aufgerufen.
 import os
 import newsletter_fa
+import legal_texts
 
 SHELL = ('<!doctype html><html lang="de"><head><meta charset="utf-8">'
  '<meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -38,4 +39,11 @@ def write_nl_pages(out_dir):
            newsletter_fa.CSS + _weekly(newsletter_fa.CONFIRMED))
     _write(out_dir, 'abmelden', 'Wochenbriefing abmelden | finanz adjust',
            newsletter_fa.CSS + newsletter_fa.ABMELDEN)
+    # Rechtsseiten mit ausliefern: der Einwilligungstext verlinkt die
+    # Datenschutzerklaerung (Anker #wochenbriefing), Impressum gehoert dazu.
+    dsg = legal_texts.DSG.replace(
+        '<h2>Ihre Rechte</h2>', newsletter_fa.DSG_SECTION + '<h2>Ihre Rechte</h2>')
+    _write(out_dir, 'datenschutz', 'Datenschutz | finanz adjust',
+           _weekly(dsg))
+    _write(out_dir, 'impressum', 'Impressum | finanz adjust', legal_texts.IMP)
     print('maintenance: newsletter signup pages written')
